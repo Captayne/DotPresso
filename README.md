@@ -8,7 +8,7 @@ Faster than any Windows graphics printout, crisp in Letter Quality, and with the
 
 ![DotPresso with editor and preview](bilder/DotPresso1.png)
 
-[**⬇ Download DotPresso**](../../releases/latest) · Windows 10/11 · Light is free
+[**⬇ Download DotPresso**](../../releases/latest) · Windows 10/11 · Light is free (up to 4 pages at a time)
 
 [![DotPresso in action – watch the video on YouTube](bilder/video_vorschau.jpg)](https://www.youtube.com/watch?v=TxHfdSMYmso)
 
@@ -20,11 +20,27 @@ Windows usually prints to dot matrix printers as graphics: slow, loud and fuzzy.
 
 Formatting is done with **Markdown**: `**bold**`, `*italic*`, headings, lists and tables. On the right, a preview shows the line breaks exactly as they will come out on paper.
 
+## Why a dot matrix printer?
+
+Modern printers are afraid of the paper – the dot matrix printer hammers onto it. That is why it can do things no laser, inkjet or thermal printer can. Dot matrix printers are still being built and sold today.
+
+- **Carbon copies:** it prints by impact and therefore right through multi-part forms – the original and, depending on the model, several copies in one pass. Delivery notes, waybills, workshop orders.
+- **Document-proof:** the ribbon presses the ink into the paper fibre. It doesn't fade like thermal paper, smear like fresh ink or flake off like toner.
+- **Continuous paper:** thousands of pages in one go, without changing paper.
+- **Robust:** no ink that dries up, no drum, no fuser. Dust, cold and workshops hardly bother it; many machines run for decades.
+- **Cheap to run:** a ribbon costing a few euros lasts for a great many pages.
+- **Almost any paper:** thick card, envelopes, small notes, recycled paper – flatbed models even take passbooks.
+- **Ready at once:** no warm-up, no nozzle cleaning.
+
+Its weakness was never the printer but the way to it: Windows treats it like a slow graphics printer. DotPresso speaks its language again – text mode with the built-in fonts, no driver, with Markdown, Copy&Print and calibration for notes and continuous paper. **DotPresso Light already does all of that** – for notes, directions, recipes or an article from the web, up to 4 pages at a time. Pro adds the fine typesetting on top: alignment, columns, typefaces per paragraph or word, frames and tables – and prints documents of any length.
+
+> The dot matrix printer isn't outdated – it was just being addressed the wrong way.
 
 ## Features
 
 - Editor with preview, line and page breaks just like on paper
 - Bold, italic, underline, double width, headings, lists, tables
+- **Lists with levels and your own numbering:** the first marker sets the kind – `1.`, `a)`, `A)`, `i)`, `-`, `*` … DotPresso keeps counting; Tab / Shift+Tab indent and outdent
 - Pitch 10–20 cpi, Draft or Letter Quality (LQ)
 - Images as dot graphics, with adjustable brightness
 - MatrixFont: special characters such as ★ ✓ € ½ that the printer itself doesn't know
@@ -35,7 +51,9 @@ Formatting is done with **Markdown**: `**bold**`, `*italic*`, headings, lists an
 - Print program code 1:1: select it, click `</>`
 - **Columns like a newspaper** (2–6, with a thin rule) and **typefaces per paragraph or word** – Courier, OCR-B, OCR-A, Orator … whatever your printer has
 - Print just a selection, e.g. one page of a long text
-- Zoomable preview that you can fold away
+- Zoomable preview that you can fold away – with Pro also in the **original printer fonts**, scanned character by character from real printouts, in every pitch and with the real line spacing (6 or 8 lines per inch)
+- **Frame around a block:** select text, pick a line style under Draw – done
+- **Open ▾ / Save ▾** with the last folders and files: switch your place of work with one click
 - Interface, help and setup in English and German, switchable with one button
 
 ## What it looks like
@@ -56,15 +74,17 @@ Formatting is done with **Markdown**: `**bold**`, `*italic*`, headings, lists an
 | Your own images, image brightness | ✓ | ✓ |
 | Copy&Print hotkey | ✓ | ✓ |
 | Printing via USB without a driver | ✓ | ✓ |
+| Pages per print | up to 4 | any number |
 | Centered, right-aligned, justified | | ✓ |
 | Pitch and Draft/LQ per paragraph, Draft/LQ per word | | ✓ |
 | Typeface per paragraph or word | | ✓ |
 | Columns (2–6, with rule) | | ✓ |
-| Drawing frames and tables, CSV → framed table | | ✓ |
+| Drawing frames and tables, CSV → framed table, frame around a block | | ✓ |
 | Tidy up: remove blank lines, compact paragraphs | | ✓ |
 | Images from the clipboard and by drag & drop | | ✓ |
 | Network printers (print server, port 9100) | | ✓ |
 | Saving and printing print data as .prn | | ✓ |
+| Original printer fonts in the preview | | ✓ |
 
 Pro is unlocked with a personal license key – offline, without an account and without an internet connection. You enter the key once in the program.
 
