@@ -8,7 +8,7 @@ Schneller als jeder Windows-Grafikdruck, gestochen scharf in LQ und mit dem Klan
 
 ![DotPresso mit Editor und Vorschau](bilder/DotPresso1.png)
 
-[**⬇ DotPresso herunterladen**](../../releases/latest) · Windows 10/11 · Light kostenlos
+[**⬇ DotPresso herunterladen**](../../releases/latest) · Windows 10/11 · Light kostenlos (bis 4 Seiten am Stück)
 
 [![DotPresso in Aktion – Video auf YouTube ansehen](bilder/video_vorschau.jpg)](https://www.youtube.com/watch?v=TxHfdSMYmso)
 
@@ -20,11 +20,27 @@ Windows druckt auf Nadeldruckern meist als Grafik: langsam, laut und unscharf. D
 
 Formatiert wird mit **Markdown**: `**fett**`, `*kursiv*`, Überschriften, Listen und Tabellen. Rechts zeigt eine Vorschau den Umbruch genau so, wie er aufs Papier kommt.
 
+## Warum ein Nadeldrucker?
+
+Moderne Drucker haben Angst vor dem Papier – der Nadeldrucker hämmert drauf. Deshalb kann er Dinge, die kein Laser-, Tinten- oder Thermodrucker kann. Nadeldrucker werden bis heute neu gebaut und verkauft.
+
+- **Durchschläge:** Er druckt mit Anschlag und damit durch mehrlagige Formulare hindurch – Original und, je nach Modell, mehrere Kopien in einem Durchgang. Lieferscheine, Frachtbriefe, Werkstattaufträge.
+- **Dokumentenecht:** Das Farbband presst die Farbe in die Papierfaser. Sie verblasst nicht wie Thermopapier, verwischt nicht wie frische Tinte und lässt sich nicht abkratzen wie Toner.
+- **Endlospapier:** Tausende Seiten am Stück, ohne Papierwechsel.
+- **Robust:** Keine Tinte, die eintrocknet, keine Trommel, kein Fixierer. Staub, Kälte und Werkstatt machen ihm wenig aus, viele Geräte laufen jahrzehntelang.
+- **Billig im Betrieb:** Ein Farbband für wenige Euro reicht für sehr viele Seiten.
+- **Fast jedes Papier:** dicker Karton, Umschläge, kleine Zettel, Recyclingpapier – bei Flachbettmodellen sogar Sparbücher.
+- **Sofort bereit:** kein Aufheizen, keine Düsenreinigung.
+
+Seine Schwäche war nie der Drucker, sondern der Weg dorthin: Windows behandelt ihn wie einen langsamen Grafikdrucker. DotPresso spricht wieder seine Sprache – Textmodus mit den eingebauten Schriften, ohne Treiber, mit Markdown, Copy&Print und Kalibrierung für Zettel und Endlospapier. **Das alles kann schon DotPresso Light** – für Zettel, Wegbeschreibungen, Rezepte oder einen Artikel aus dem Netz, bis zu 4 Seiten am Stück. Pro legt den Feinsatz obendrauf: Ausrichtung, Spalten, Schriften je Absatz oder Wort, Rahmen und Tabellen – und druckt Dokumente beliebiger Länge.
+
+> Der Nadeldrucker ist nicht veraltet – er wurde nur falsch angesprochen.
 
 ## Funktionen
 
 - Editor mit Vorschau, Zeilen- und Seitenumbruch wie auf dem Papier
 - Fett, kursiv, unterstrichen, breit, Überschriften, Listen, Tabellen
+- **Listen mit Ebenen und eigener Zählung:** Das erste Zeichen legt die Art fest – `1.`, `a)`, `A)`, `i)`, `-`, `*` … DotPresso zählt selbst weiter; Tab / Umschalt+Tab rücken ein und aus
 - Zeichendichte 10–20 cpi, Draft oder Schönschrift (LQ)
 - Bilder als Punktgrafik, mit einstellbarer Helligkeit
 - MatrixFont: Sonderzeichen wie ★ ✓ € ½, die der Drucker selbst nicht kennt
@@ -35,7 +51,9 @@ Formatiert wird mit **Markdown**: `**fett**`, `*kursiv*`, Überschriften, Listen
 - Programmcode 1:1 drucken: markieren, `</>` klicken
 - **Spaltensatz wie in der Zeitung** (2–6 Spalten, mit dünner Trennlinie) und **Schriften je Absatz oder Wort** – Courier, OCR-B, OCR-A, Orator … was der Drucker eben hat
 - Nur die Markierung drucken, z. B. eine Seite aus einem langen Text
-- Zoombare Vorschau, die sich wegklappen lässt
+- Zoombare Vorschau, die sich wegklappen lässt – mit Pro auch in den **Originalschriften des Druckers**, Zeichen für Zeichen von echten Ausdrucken eingescannt, in jeder Zeichendichte und mit dem echten Zeilenabstand (6 oder 8 Zeilen/Zoll)
+- **Rahmen um einen Block:** Text markieren, unter Draw eine Linienart wählen – fertig
+- **Öffnen ▾ / Speichern ▾** mit den letzten Ordnern und Dateien: den Arbeitsort mit einem Klick wechseln
 - Oberfläche, Hilfe und Setup auf Deutsch und Englisch, umschaltbar per Knopf
 
 ## So sieht es aus
@@ -56,15 +74,17 @@ Formatiert wird mit **Markdown**: `**fett**`, `*kursiv*`, Überschriften, Listen
 | Eigene Bilder, Bildhelligkeit | ✓ | ✓ |
 | Copy&Print-Hotkey | ✓ | ✓ |
 | Druck über USB ohne Treiber | ✓ | ✓ |
+| Seiten je Druck | bis 4 | beliebig |
 | Zentriert, rechtsbündig, Blocksatz | | ✓ |
 | Zeichendichte und Draft/LQ je Absatz, Draft/LQ wortweise | | ✓ |
 | Schrift je Absatz oder Wort | | ✓ |
 | Spaltensatz (2–6 Spalten, Trennlinie) | | ✓ |
-| Rahmen und Tabellen zeichnen, CSV → Rahmentabelle | | ✓ |
+| Rahmen und Tabellen zeichnen, CSV → Rahmentabelle, Rahmen um einen Block | | ✓ |
 | Aufräumen: Leerzeilen entfernen, Absätze verdichten | | ✓ |
 | Bilder aus der Zwischenablage und per Ziehen | | ✓ |
 | Netzwerkdrucker (Printserver, Port 9100) | | ✓ |
 | Druckdaten als .prn speichern und drucken | | ✓ |
+| Originalschriften in der Vorschau | | ✓ |
 
 Pro wird mit einem persönlichen Lizenzschlüssel freigeschaltet – offline, ohne Konto und ohne Internetverbindung. Den Schlüssel trägt man einmal im Programm ein.
 
