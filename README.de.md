@@ -53,6 +53,10 @@ Seine Schwäche war nie der Drucker, sondern der Weg dorthin: Windows behandelt 
 - Nur die Markierung drucken, z. B. eine Seite aus einem langen Text
 - Zoombare Vorschau, die sich wegklappen lässt – mit Pro auch in den **Originalschriften des Druckers**, Zeichen für Zeichen von echten Ausdrucken eingescannt, in jeder Zeichendichte und mit dem echten Zeilenabstand (6 oder 8 Zeilen/Zoll)
 - **Rahmen um einen Block:** Text markieren, unter Draw eine Linienart wählen – fertig
+- **Formulare ausfüllen** *(neu in 1.5)*: Formular scannen oder als Bild hineinziehen, Felder mit der Maus aufziehen, Text eintippen – DotPresso druckt jede Zeile auf 0,14 mm genau an ihre Stelle. Kästchenfelder (z. B. IBAN), rechtsbündig, zentriert, und in jedem Feld alle Formate und Druckerschriften
+- **Direkt scannen** *(neu in 1.5)*: aus DotPresso heraus, auch mit Netzwerk-Multifunktionsgeräten; den Formularrand setzt ein Klick aufs Papierformat
+- **Etiketten** *(neu in 1.5)*: Zweckform-Bögen und eigene Raster, Startfeld per Doppelklick, Adresslisten aus Excel – ein Etikett je Zeile
+- **Als PDF speichern** *(neu in 1.5)*: genau das, was der Drucker aufs Papier bringt – bei Formularen wahlweise mit dem Formular als Hintergrund
 - **Öffnen ▾ / Speichern ▾** mit den letzten Ordnern und Dateien: den Arbeitsort mit einem Klick wechseln
 - Oberfläche, Hilfe und Setup auf Deutsch und Englisch, umschaltbar per Knopf
 
@@ -66,6 +70,27 @@ Seine Schwäche war nie der Drucker, sondern der Weg dorthin: Windows behandelt 
 
 ![Grundriss mit Draw gezeichnet](bilder/Grundriss.png)
 
+## Formulare ausfüllen
+
+Überweisungen, Lieferscheine, Anträge: Formular einscannen, Felder aufziehen, Text eintippen, drucken. Jedes Zitat (`>`) im Dokument ist ein Feld, der Reihe nach – und in jedem Feld geht alles, was DotPresso auch sonst kann: fett, kursiv, breit, Draft und Schönschrift, 10 bis 20 cpi, andere Druckerschriften, sogar von Zeile zu Zeile. Das mitgelieferte **Musterformular** (*Neu ▾ → Beispiel: ausgefülltes Musterformular*) zeigt alles auf einem Blatt A5:
+
+![DotPresso mit dem ausgefüllten Musterformular](bilder/DotPresso_Formular_de.png)
+
+**Als PDF gespeichert** – links nur das, was der Drucker aufs Papier bringt, rechts mit dem Formular als Hintergrund (in den eingescannten Druckerschriften, Text kopierbar):
+
+| Nur der Text | Mit Formular |
+|:---:|:---:|
+| [<img src="bilder/Musterformular_ohne.png" alt="PDF: nur der eingetragene Text" width="420">](bilder/Musterformular_ohne.pdf) | [<img src="bilder/Musterformular_mit_Hintergrund.png" alt="PDF: Text mit dem Formular als Hintergrund" width="420">](bilder/Musterformular_mit_Hintergrund.pdf) |
+| [PDF öffnen](bilder/Musterformular_ohne.pdf) | [PDF öffnen](bilder/Musterformular_mit_Hintergrund.pdf) |
+
+So geht's:
+1. **Formular holen:** *Neu ▾ → Formular scannen …* – oder einen vorhandenen Scan (PNG, JPEG, TIFF) auf die Vorschau ziehen. FormPrinter-Formulare (`.fmpx`) lassen sich ebenfalls übernehmen.
+2. **Rand setzen:** Rechtsklick → *Formularrand auf Papierformat setzen* (z. B. A6 quer für Überweisungen) – oder die Ecken auf die Papierkanten ziehen.
+3. **Felder aufziehen:** Rechteck mit der Maus ziehen. Rechtsklick aufs Feld: Kästchen, Zeichendichte, Ausrichtung, Breitschrift.
+4. **Ausfüllen und drucken:** *Neu ▾ → Formular* legt das Dokument mit allen Feldern an. Gespeichert wird im Ordner des Formulars.
+
+Die Papier-Kalibration des Druckers wird dabei berücksichtigt; ein Millimeter Innenabstand sorgt dafür, dass auch bei nicht ganz genau eingelegtem Papier nichts auf dem Rahmen landet.
+
 ## Light und Pro
 
 | | Light (kostenlos) | Pro |
@@ -75,6 +100,8 @@ Seine Schwäche war nie der Drucker, sondern der Weg dorthin: Windows behandelt 
 | Copy&Print-Hotkey | ✓ | ✓ |
 | Druck über USB ohne Treiber | ✓ | ✓ |
 | Seiten je Druck | bis 4 | beliebig |
+| Formulare ausfüllen, Formular scannen, Etiketten | ✓ | ✓ |
+| Als PDF speichern | ✓ Courier, bis 4 Seiten | ✓ Druckerschriften |
 | Zentriert, rechtsbündig, Blocksatz | | ✓ |
 | Zeichendichte und Draft/LQ je Absatz, Draft/LQ wortweise | | ✓ |
 | Schrift je Absatz oder Wort | | ✓ |
