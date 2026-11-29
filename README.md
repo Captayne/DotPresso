@@ -153,4 +153,4 @@ Please report bugs, wishes and printer reports in the [Issues](../../issues).
 
 ---
 
-© 2026 Andreas Keibel. DotPresso is not open-source software; this repository is for publication and exchange. The MatrixFont contains glyphs from Terminus Font and GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. DotPresso is not open-source software; this repository is for publication and exchange. The MatrixFont contains glyphs from Terminus Font and GNU Unifont (SIL Open Font License 1.1).
