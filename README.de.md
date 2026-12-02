@@ -6,192 +6,228 @@
 
 <img src="bilder/DotPresso_Banner.png" alt="DotPresso" width="420">
 
-## Das universelle Satzprogramm für Text und Markdown
+## Schreiben. Gestalten. Drucken. Nachrichten austauschen.
 
-Layoutvorschau, schneller Druck auf Nadeldruckern, Formulardruck, verschlüsselter IRC-Chat und Logging auf dem Drucker, Schreibmaschinenmodus – im echten Textmodus, mit reproduzierten Druckerschriften.
+**Ein Markdown-Editor mit präziser Vorschau, schnellem ESC/P-Textdruck und einem eigenen Online-Fernschreibermodus.**
 
-**Version 2.0**
+**Version 2.0** · Windows 10/11
+
+[**⬇ DotPresso herunterladen**](../../releases/latest) · **Light kostenlos** · Pro mit erweitertem Funktionsumfang
 
 </div>
 
-DotPresso ist ein Schreib- und Satzprogramm für **Markdown**-Texte. Wobei Markdown ein einfaches, reines Textformat ist, in dem man die Formatierung einfach mittippt, z. B. `**fett**` für **fett**. Gerade diese Einfachheit macht Markdown immer beliebter. Mit DotPresso schreibt man Texte schnell, sieht sie sofort in einer Vorschau, tauscht sie aus, druckt sie, exportiert sie als PDF oder füllt Formulare und Etikettenbögen aus.
+## Von einem wiederentdeckten Nadeldrucker zu DotPresso
 
-Besonders gut versteht sich DotPresso mit **Nadeldruckern**: Es steuert sie im Textmodus an. Damit drucken sie wieder so schnell wie früher, während sie unter Windows sonst meist nur im langsamen und lauten Grafikmodus Punkt für Punkt angesteuert werden.
+Es begann mit einem wiederentdeckten Nadeldrucker und einer einfachen Frage: Warum soll ein Gerät, das früher unter DOS oder am Atari ST Text erstaunlich schnell druckte, unter Windows plötzlich jeden Buchstaben mühsam als Grafik zu Papier bringen? Ich wollte zurück zum **echten Textmodus** – zu den eingebauten Schriften und der Geschwindigkeit, für die diese Drucker gebaut wurden.
 
-**Neu in 2.0:** Der [Online-Modus](#online-modus--dotpresso-als-fernschreiber) macht DotPresso zum Fernschreiber, der eingehende Chat-Nachrichten sofort druckt – dazu Serien-Druck und ein [dunkler Modus](#dunkler-modus).
+Aus der Idee eines ESC/P-Textmodustreibers wurde nach und nach weit mehr: **DotPresso** ist heute ein Schreib- und Satzprogramm mit erweitertem Markdown-Dialekt, Layoutvorschau, Formular- und Etikettendruck, PDF-Ausgabe und einem verschlüsselten IRC-Chat. Mit **On Air** wird der Nadeldrucker sogar wieder zum Fernschreiber: Eine Nachricht trifft ein, und er beginnt zu rattern.
+
+DotPresso ist also nicht einfach ein Treiber und auch kein nostalgischer Emulator. Es nutzt die besonderen Fähigkeiten echter Nadeldrucker – und gibt ihnen neue Aufgaben.
 
 ![DotPresso mit Editor und Vorschau](bilder/DotPresso1.png)
-
-[**⬇ DotPresso herunterladen**](../../releases/latest) · Windows 10/11 · Light kostenlos (bis 4 Seiten am Stück)
 
 [![DotPresso in Aktion – Video auf YouTube ansehen](bilder/video_vorschau.jpg)](https://www.youtube.com/watch?v=TxHfdSMYmso)
 
 ---
 
-## Was ist DotPresso?
+## DotPresso auf einen Blick
 
-**DotPresso** ist eine Druckvorstufe für Matrixdrucker mit eingebautem Editor, und steuert den Drucker in maximaler Geschwindigkeit an, während Windows auf Nadeldruckern meist als Grafik druckt, was insbesondere bei Text unnötig lange dauert. DotPresso schickt dem Drucker stattdessen **Text und ESC/P-Befehle**. Dieser druckt dann mit seinen eigenen Schriften in Draft- oder Schönschrift (LQ) aus dem internen Speicher, was deutlich schneller vonstattengeht. So wie früher unter DOS oder mit Heimcomputern (ich hatte einen Atari ST 1040).
+| Bereich                    | Was DotPresso bietet                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Schreiben & Satz**       | Markdown-Editor, zusätzliche DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften                |
+| **Schneller Nadeldruck**   | Direkte ESC/P-Ausgabe im Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Druckertreiber und individuelle Papierkalibrierung     |
+| **Online & Fernschreiber** | AES-verschlüsselter IRC-Chat, Einladungen und **On Air**: eingehende Nachrichten sofort auf Papier; auch als lokale Schreibmaschine nutzbar |
+| **Formulare & Etiketten**  | Formulare scannen, Felder präzise platzieren, Etikettenbögen ausfüllen und Adressdaten übernehmen                                           |
+| **Serien-Druck & PDF**     | Platzhalter mit Tabellen-/CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                           |
+| **Für den Alltag**         | **Copy&Print** aus anderen Anwendungen, kleine Zettel, Endlospapier, Aufgabenlisten, dunkler Modus, deutsche und englische Oberfläche       |
 
-Formatiert wird mit **Markdown**: `**fett**`, `*kursiv*`, Überschriften, Listen und Tabellen. Rechts zeigt eine Vorschau den Umbruch genau so, wie er aufs Papier kommt. DotPresso hat weitere Formatierungen proprietär ergänzt, um die Fähigkeiten der Drucker besser nutzen zu können. Diese kann man weiterhin eintippen oder mit den Menübuttons aufrufen.
+**Light** ist kostenlos und druckt bis zu vier Seiten pro Auftrag. **Pro** bietet unter anderem erweiterten Satz, zusätzliche Druck- und PDF-Möglichkeiten sowie unbegrenzte Dokumentlänge. Die Unterschiede stehen in der [Vergleichstabelle](#light-und-pro).
 
-## Warum ein Nadeldrucker?
+### Direkt zum Thema
 
-Moderne Drucker gehen behutsam mit dem Papier um – der Nadeldrucker hämmert drauf. Deshalb kann er Dinge, die kein Laser-, Tinten- oder Thermodrucker kann. Nadeldrucker werden bis heute neu gebaut und verkauft.
+[Editor & Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Online & On Air](#online-chat-und-fernschreiber) · [Formulare](#formulare-ausfüllen) · [Etiketten & Seriendruck](#etiketten-und-serien-druck) · [PDF](#pdf-export) · [Light / Pro](#light-und-pro) · [Installation](#installation-und-erster-ausdruck)
 
-- **Durchschläge:** Er druckt mit Anschlag und damit durch mehrlagige Formulare hindurch – Original und, je nach Modell, mehrere Kopien in einem Durchgang. Lieferscheine, Frachtbriefe, Werkstattaufträge, sogar Tattoo-Schablonen (Stencils)!
-- **Dokumentenecht:** Das Farbband presst die Farbe in die Papierfaser. Sie verblasst nicht wie Thermopapier, verwischt nicht wie frische Tinte und lässt sich nicht abkratzen wie Toner.
-- **Endlospapier:** Hunderte Seiten am Stück, ohne Papierwechsel.
-- **Robust:** Keine Tinte, die eintrocknet, keine Trommel, kein Fixierer. Staub, Kälte und Werkstatt machen ihm wenig aus, viele Geräte laufen aufgrund ihres einfachen Konstruktionsprinzips jahrzehntelang.
-- **Billig im Betrieb:** Ein Farbband für wenige Euro reicht für sehr viele Seiten.
-- **Fast jedes Papier:** Karton, Umschläge, kleine Zettel, Recyclingpapier – bei manchen Flachbettmodellen sogar Sparbücher.
-- **Sofort bereit:** kein Aufheizen, keine Düsenreinigung.
-- **Mitten auf der Seite stehenbleiben** und auf weitere Zeichen warten.
+---
 
-Windows behandelt Nadeldrucker wie langsame Grafikdrucker. DotPresso spricht wieder die direkte Sprache, den Textmodus mit den eingebauten Schriften, ohne Treiber, mit Markdown, Copy&Print und Kalibrierung für Zettel und Endlospapier. **Das alles kann DotPresso Light** – für Zettel, Wegbeschreibungen, Rezepte oder einen Artikel aus dem Netz, bis zu 4 Seiten am Stück. DotPresso Pro legt noch viele weitere Features obendrauf: Ausrichtung (Blocksatz, Rechtsbündig, Zentriert), Spalten, Schriften je Absatz oder Wort, Rahmen und Tabellen – und druckt Dokumente beliebiger Länge. 
+## Funktionen im Detail
 
-In V2.0 ist jetzt noch der Online-Modus dazugekommen, bei dem sich DotPresso mit einem IRC-Kanal verbinden kann und die Meldungen automatisch ausdruckt. Familien können ihren älteren Mitgliedern so Nachrichten wie über einen Telex-Drucker bzw. Fernschreiber schicken, ohne dass sie ein Smartphone in die Hand nehmen müssen. Einfach, indem sie in ihren registrierten Kanal posten. Nach jeder Nachricht spult DotPresso eine definierbare Länge vor, so dass die Nachricht gut lesbar außerhalb des Druckers positioniert wird. Bei der nächsten Nachricht spult DotPresso zurück und fügt sie papiersparend an die vorherige Meldung an. Damit bekommt auch das Endlospapier wieder einen Sinn. Dank der Möglichkeiten der Textformatierung kann man auch große Schrift verwenden, falls die Gegenseite **Sehschwächen** haben sollte. Wo das Handy schon längst ausgefallen ist, kann man mit DotPresso noch weiter kommen, in der Nicht-Echtzeit-Kommunikation. Die (Groß-)Eltern kommen zum Drucker, sehen, was es Neues gibt, und können sich vielleicht zurückmelden -explizit auch direkt mit DotPresso, denn der Eingabeprompt ist die ganze Zeit aktiv und der Fernschreibmodus lässt sich bei jedem aktivieren.   Der Modus kann auch verwendet werden, um Ereignisse zu protokollieren, wenn zum Beispiel ein **Sensor** Auffälligkeiten in den Kanal schreibt. Die Ankopplung zu Home-Automation-Systemen liegt damit sehr nahe, um Ereignisse auf Papier zu loggen. 
+### Editor, Markdown und Layout
 
-> ***Der Nadeldrucker ist somit nicht veraltet – er hat immer noch seine Berechtigung, und DotPresso adressiert sie <u>alle in einem einzigen Programm</u>.***
+Markdown ist einfacher Text mit mitgeschriebener Formatierung: `**fett**`, `*kursiv*`, Überschriften, Aufzählungen oder Tabellen. DotPresso ergänzt diesen Ansatz um eigene Formatierungen, die auf die Fähigkeiten klassischer Drucker zugeschnitten sind. Die Befehle lassen sich eintippen oder über die Oberfläche einsetzen.
 
-## Funktionen
+Die **zoombare, ausblendbare Vorschau** zeigt Zeilen- und Seitenumbrüche so, wie sie später auf dem Papier erscheinen. In Pro können dafür sogar die **Originalschriften des Druckers** dargestellt werden – Zeichen für Zeichen aus echten Ausdrucken reproduziert, passend zu Zeichendichte und Zeilenabstand (6 oder 8 Zeilen pro Zoll).
 
-- Editor mit Vorschau, Zeilen- und Seitenumbruch wie auf dem Papier, fast WYSIWYG
-- Fett, kursiv, unterstrichen, breit, Überschriften, Listen, Tabellen
-- **Listen mit Ebenen und eigener Zählung:** Das erste Zeichen legt die Art fest – `1.`, `a)`, `A)`, `i)`, `-`, `*` … DotPresso zählt selbst weiter; Tab / Umschalt+Tab rücken ein und aus
-- Zeichendichte 10–20 cpi, Draft oder Schönschrift (LQ)
-- Bilder als gerasterte Punktgrafik, mit einstellbarer Helligkeit / Punktedichte
-- MatrixFont: Sonderzeichen wie ★ ✓ € ½, die der Drucker selbst nicht kennt
-- **Copy&Print-Hotkey Strg+Alt+N:** Text in einem beliebigen Programm markieren, die Tasten drücken – DotPresso öffnet sich damit, ein kurzer Blick auf die Vorschau, und es kann sofort gedruckt werden.
-- **Druck über USB ohne Druckertreiber.** DotPresso erkennt geeignete Drucker selbst.
-- Links im Text per Doppelklick öffnen
-- **Kleine Zettel und Endlospapier:** ein ausgedrucktes *Kalibrationsblatt* zeigt, wie weit der Drucker das Format bedrucken kann – die Ränder werden je Drucker und Papierformat eingegeben und gespeichert, eigene Papierformate (z. B. „Zettel (90 x 90)“) stehen ab dann in der Formatauswahl zur Verfügung.
-- Programmcode 1:1 drucken: markieren, `</>` klicken
-- **Spaltensatz wie in der Zeitung** (2–6 Spalten, mit dünner Trennlinie) und **Schriften je Absatz oder Wort** – Courier, OCR-B, OCR-A, Orator … was der Drucker eben hat
-- Mit dem Hotkey "Strg+Alt+N" auf einfachste Weise eine in einer Fremd-Anwendung gesetzte Markierung drucken, z. B. einen interessanten Bereich aus einem langen Text im Browser oder aus einer Email oder Chatverlauf ...
-- Zoombare Vorschau, die sich wegklappen lässt – mit Pro auch in den **Originalschriften des Druckers**, Zeichen für Zeichen von echten Ausdrucken eingescannt, in jeder Zeichendichte und mit dem echten Zeilenabstand (6 oder 8 Zeilen/Zoll)
-- **Rahmen um einen Block:** Text markieren, unter Draw eine Linienart wählen – fertig
-- **Formulare ausfüllen** *(neu in 1.5)*: Formular scannen oder als Bild hineinziehen, Felder mit der Maus aufziehen, Text eintippen – DotPresso druckt jede Zeile auf 0,14 mm genau an ihre Stelle. Kästchenfelder (z. B. IBAN), rechtsbündig, zentriert, und in jedem Feld alle Formate und Druckerschriften
-- **Direkt scannen** *(neu in 1.5)*: aus DotPresso heraus, auch mit Netzwerk-Multifunktionsgeräten (Kombigeräte zum Drucken und Scannen); den Formularrand per Maus festlegen. 
-- **Etiketten** *(neu in 1.5)*: Zweckform-Bögen und eigene Raster, Startfeld per Doppelklick, Adresslisten aus Excel – ein Etikett je Zeile
-- **Als PDF speichern** *(neu in 1.5)*: genau das, was der Drucker aufs Papier bringt – bei Formularen wahlweise mit dem Formular als Hintergrund
-- **Online-Modus – der Fernschreiber** *(neu in 2.0)*: verschlüsselter Chat über IRC direkt im Editor; mit **On Air** wird alles, was ankommt, sofort gedruckt. On Air allein macht DotPresso zur Schreibmaschine
-- **Einladungen** *(neu in 2.0)*: ein fertiger Einladungsbrief mit verschlüsseltem Code landet in der Zwischenablage – in WhatsApp oder eine Mail einfügen, die PIN am Telefon durchgeben
-- **Serien-Druck** *(neu in 1.6)*: Platzhalter wie `{{Vorname}}` aus einer Tabelle oder einer CSV-Datei aus Excel füllen – Karten, Serienbriefe, Etiketten
-- **Dunkler Modus** *(neu in 2.0)*: Papier schwarz, Schrift weiß – jederzeit ein- und ausschaltbar
-- **Strg+N** öffnet ein weiteres Fenster; Aufgabenlisten `[ ]` / `[x]`
-- **Öffnen ▾ / Speichern ▾** mit den letzten Ordnern und Dateien: den Arbeitsort mit einem Klick wechseln
-- Oberfläche, Hilfe und Setup auf Deutsch und Englisch, umschaltbar per Knopf
+Zum Satz gehören insbesondere:
 
-## So sieht es aus
+- **Zeichendichten von 10 bis 20 cpi**, Draft und Schönschrift (LQ), je nach Drucker auch unterschiedliche Schriftfamilien wie Courier, OCR-A, OCR-B oder Orator.
+- **Ausrichtung und Spalten:** zentriert, rechtsbündig, Blocksatz sowie zwei bis sechs Zeitungsspalten mit optionaler Trennlinie (Pro).
+- **Listen mit Ebenen:** beispielsweise `1.`, `a)`, `A)`, `i)`, `-` oder `*`. DotPresso zählt selbst weiter; `Tab` und `Umschalt+Tab` ändern die Einrückung.
+- **Bilder:** Ausgabe als Punktgrafik, mit regelbarer Helligkeit und Punktedichte.
+- **MatrixFont:** Sonderzeichen wie ★, ✓, € oder ½ auch dann, wenn der Drucker sie nicht im eigenen Zeichensatz hat.
+- **Aufgabenlisten** mit `[ ]` und `[x]`, Links per Doppelklick sowie die Möglichkeit, markierten Programmcode unverändert zu drucken (`</>`).
+- **Zeichnen und Rahmen (Pro):** Linien und Rahmen im Text; mit **Draw** lässt sich sogar per Cursortasten ein Grundriss zeichnen.
 
-**Ausdruck auf einem OKI Microline (24 Nadeln):** Eine Gute-Nacht-Geschichte mit Bild als Punktgrafik, zentrierten, rechtsbündigen und Blocksatz-Absätzen, verschiedenen Zeichendichten sowie Draft und Schönschrift auf einer Seite – alles im Textmodus. Den Text dazu gibt es als [Okto_Achti_Mopsi.md](bilder/Okto_Achti_Mopsi.md). Eingescannt vom Ausdruck mit OKI ML 6300FB-SC:
-
-<img src="bilder/Okto_Achti_Mopsi_PrintOut.png" alt="Gescannter Ausdruck der Geschichte Okto, Achti und die letzten Sonnenstrahlen" width="600">
-
-**Rahmen zeichnen (Pro):** Mit „Draw“ lassen sich per Cursortasten Linien und Rahmen direkt im Text zeichnen, der Cursor zieht die Linie hinter sich her  – hier ein Grundriss. Die Vorlage liegt als [Grundriss.md](bilder/Grundriss.md) bei.
+**Beispiel: Rahmen und Linien mit Draw.** Die Vorlage [Grundriss.md](bilder/Grundriss.md) liegt bei.
 
 ![Grundriss mit Draw gezeichnet](bilder/Grundriss.png)
 
-## Online-Modus – DotPresso als Fernschreiber
+Weitere kleine Alltagshilfen: `Strg+N` öffnet ein zusätzliches Fenster; **Öffnen ▾** und **Speichern ▾** bieten schnellen Zugriff auf zuletzt verwendete Dateien und Ordner. Oberfläche, Hilfe und Einstellungen sind auf Deutsch und Englisch verfügbar.
 
-Im Online-Modus wird der Editor zum Fernschreiber: oben das Protokoll, eine rote Linie, darunter wird getippt – **Strg+Enter** sendet. Die Nachrichten laufen über einen gemeinsamen IRC-Kanal und sind mit einem Gruppenpasswort **verschlüsselt**; der Server und alle anderen sehen nur Zeichensalat. Mit **On Air** wird jede eingehende Nachricht sofort gedruckt – auf Endlospapier, auf Wunsch kopfüber, damit das Papier dem Leser entgegenkommt. Ideal für alle, die lieber Papier als Handy lesen, oder zum Protokollieren von Ereignissen aus Sensoren und Hausautomation.
+### ESC/P-Textdruck und Papier
 
-![DotPresso im Online-Modus: Chat mit Anna, On Air, Vorschau des Protokolls](bilder/DotPresso_Online_de.png)
+Der eigentliche Ausgangspunkt von DotPresso ist geblieben: Statt jede Seite als großes Druckbild zu übertragen, schickt DotPresso **Text und ESC/P-Steuerbefehle direkt an den Nadeldrucker**. Dieser verwendet seine eigenen eingebauten Schriften. Gerade bei Text ist das häufig wesentlich schneller als der Grafikdruck über einen gewöhnlichen Windows-Treiber.
 
-So geht's los: *Einstellungen → Online → Kanal einrichten …* legt Konto und Kanal an; *Einladung erstellen …* legt den anderen eine fertige Einladung in die Zwischenablage. On Air allein, ohne Verbindung, macht DotPresso zur Schreibmaschine: Absatz tippen, Strg+Enter – gedruckt.
+DotPresso kann unterstützte Geräte **direkt über USB und ohne installierten Druckertreiber** ansprechen. Pro unterstützt zusätzlich Netzwerk-Printserver über Port 9100 und das Speichern beziehungsweise Ausgeben von `.prn`-Druckdaten.
 
-## Dunkler Modus
+Auch das Papierformat wird ernst genommen: Ein **Kalibrationsblatt** hilft, die tatsächlich bedruckbaren Ränder pro Drucker und Papierformat zu bestimmen. Eigene Formate – beispielsweise ein 90 × 90 mm großer Zettel – lassen sich speichern. Das ist bei kleinen Formularen, Einzelblättern und Endlospapier besonders nützlich.
 
-*Einstellungen → Allgemein → Dunkler Modus*: Papier schwarz, Schrift weiß, dunkle Bedienelemente – schaltet sofort um und genauso zurück. Bilder bleiben, wie sie sind; Druck und PDF ändern sich nicht.
+**So sieht ein echter Ausdruck aus:** Eine Gute-Nacht-Geschichte mit Punktgrafik, verschiedenen Ausrichtungen, Zeichendichten, Draft und LQ – gedruckt auf einem OKI Microline 6300FB-SC (24 Nadeln). Die [Markdown-Vorlage](bilder/Okto_Achti_Mopsi.md) ist enthalten.
 
-![DotPresso im dunklen Modus mit der Testseite](bilder/DotPresso_Dunkel_de.png)
+<img src="bilder/Okto_Achti_Mopsi_PrintOut.png" alt="Eingescannter DotPresso-Ausdruck auf einem OKI Microline 6300FB-SC" width="600">
 
-## Formulare ausfüllen
+#### Warum überhaupt jetzt noch Nadeldrucker?
 
-Überweisungen, Lieferscheine, Anträge: Formular einscannen, Felder aufziehen, Text eintippen, drucken. Jedes Zitat (`>`) im Dokument ist ein Feld, der Reihe nach – und in jedem Feld geht alles außer Bilder, was DotPresso auch sonst kann: fett, kursiv, breit, Draft und Schönschrift, 10 bis 20 cpi, andere Druckerschriften, sogar von Zeile zu Zeile. Das mitgelieferte **Musterformular** (*Neu ▾ → Beispiel: ausgefülltes Musterformular*) zeigt alles auf einem Blatt A5:
+Weil sie ein paar Fähigkeiten besitzen, die bis heute nützlich sind: **Durchschläge auf mehrlagigen Formularen** erzeugen, **Endlospapier** kontinuierlich bedrucken, **auf einer halben Seite anhalten** und später an derselben Stelle weitermachen. Farbbanddruck benötigt weder Tintenpatronen noch Aufheizzeit. Je nach Modell lassen sich auch Umschläge, Karton, kleine Zettel oder spezielle Vordrucke verarbeiten.
 
-![DotPresso mit dem ausgefüllten Musterformular](bilder/DotPresso_Formular_de.png)
+Das macht Nadeldrucker unter anderem für Lieferscheine, Werkstattaufträge, Formulare und – mit dem Online-Modus von DotPresso – fortlaufende Nachrichtenprotokolle interessant. Viele der Geräte sind zudem erstaunlich langlebig. 
 
-**Als PDF gespeichert** – links nur das, was der Drucker aufs Papier bringt, rechts mit dem Formular als Hintergrund (in den eingescannten Druckerschriften, Text kopierbar):
+> ***Der Nadeldrucker ist somit nicht veraltet – er hat immer noch seine Berechtigung, und DotPresso adressiert sie <u>alle in einem einzigen Programm</u>.***
 
-| Nur der Text                                                                                                                  | Mit Formular                                                                                                                                                    |
-|:-----------------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| [<img src="bilder/Musterformular_ohne.png" alt="PDF: nur der eingetragene Text" width="420">](bilder/Musterformular_ohne.pdf) | [<img src="bilder/Musterformular_mit_Hintergrund.png" alt="PDF: Text mit dem Formular als Hintergrund" width="420">](bilder/Musterformular_mit_Hintergrund.pdf) |
-| [PDF öffnen](bilder/Musterformular_ohne.pdf)                                                                                  | [PDF öffnen](bilder/Musterformular_mit_Hintergrund.pdf)                                                                                                         |
+### Copy&Print – aus jeder Anwendung
 
-So geht's:
+Ein interessanter Absatz im Browser, ein Stück E-Mail, ein Rezept oder eine Wegbeschreibung? Text markieren und **`Strg+Alt+N`** drücken. DotPresso übernimmt die Auswahl, zeigt sie in der Vorschau und kann sie direkt drucken.
 
-1. **Formular holen:** *Neu ▾ → Formular scannen …* – oder einen vorhandenen Scan (PNG, JPEG, TIFF) auf die Vorschau ziehen. FormPrinter-Formulare (`.fmpx`) lassen sich ebenfalls übernehmen.
-2. **Rand setzen:** Rechtsklick → *Formularrand auf Papierformat setzen* (z. B. A6 quer für Überweisungen) – oder die Ecken auf die Papierkanten ziehen.
-3. **Felder aufziehen:** Rechteck mit der Maus ziehen. Rechtsklick aufs Feld: Kästchen, Zeichendichte, Ausrichtung, Breitschrift.
-4. **Ausfüllen und drucken:** *Neu ▾ → Formular* legt das Dokument mit allen Feldern an. Gespeichert wird im Ordner des Formulars.
+Das ist gerade für kurze Ausdrucke oft schneller als der übliche Weg über Druckdialog, Seitenlayout und Grafikdruckertreiber.
 
-Die Papier-Kalibration des Druckers wird dabei berücksichtigt; ein Millimeter Innenabstand sorgt dafür, dass auch bei nicht ganz genau eingelegtem Papier nichts auf dem Rahmen landet.
+### Online, Chat und Fernschreiber
+
+**Neu in Version 2.0:** DotPresso kann sich mit einem **IRC-Kanal** verbinden. Mehrere DotPresso-Instanzen tauschen dort Nachrichten aus; der Chat ist direkt in die Anwendung integriert. Die Nachrichteninhalte werden anhand eines gemeinsamen Gruppenpassworts **AES-verschlüsselt** übertragen. Die IRC-Infrastruktur sieht weiterhin Verbindungsdaten wie Kanal- und Benutzernamen.
+
+Ein Teilnehmer kann **On Air** einschalten. Dann werden eintreffende Nachrichten nicht nur im Chat angezeigt, sondern **sofort auf seinem angeschlossenen Nadeldrucker ausgegeben**. Jeder Teilnehmer entscheidet selbst, ob sein Drucker mitläuft. Auf Endlospapier entsteht so ein fortlaufendes Nachrichtenprotokoll – ganz wie bei einem Fernschreiber.
+
+Auf Wunsch kann das Papier nach dem Ausdruck zum Lesen vorfahren und bei der nächsten Nachricht wieder an die vorherige Druckposition zurückkehren. Auch **Kopfüberdruck** ist für passende Druckerkonfigurationen vorgesehen, damit das Papier in der gewünschten Leserichtung herauskommt.
+
+![DotPresso im Online-Modus: Chat mit Anna, On Air und Vorschau](bilder/DotPresso_Online_de.png)
+
+**So geht's los:** Unter *Einstellungen → Online → Kanal einrichten …* hilft ein Assistent bei der Einrichtung. Über *Einladung erstellen …* entsteht ein fertiger Einladungstext mit verschlüsseltem Code für die Zwischenablage; die zugehörige PIN wird getrennt, etwa telefonisch, weitergegeben. Mit **`Strg+Enter`** wird eine Nachricht gesendet.
+
+#### Auch ohne IRC: Schreibmaschinenmodus
+
+**On Air** funktioniert auch ohne Online-Verbindung. Text tippen, **`Strg+Enter`** drücken – und der Drucker schreibt ihn. So lässt sich DotPresso wie eine elektronische Schreibmaschine verwenden.
+
+#### Wozu ein Fernschreiber heute?
+
+In V2.0 ist jetzt der Online-Modus dazugekommen, bei dem sich DotPresso mit einem IRC-Kanal verbinden kann und die einlaufenden Meldungen automatisch ausdruckt. Familien können z.B. ihren älteren Mitgliedern Nachrichten wie über einen Telex-Drucker bzw. Fernschreiber schicken, ohne dass sie ein Smartphone in die Hand nehmen müssen. Einfach, indem sie in ihren registrierten Kanal posten. Nach jeder Nachricht spult DotPresso eine definierbare Länge vor, so dass die Nachricht gut lesbar außerhalb des Druckers positioniert wird. Bei der nächsten Nachricht spult DotPresso zurück und fügt sie papiersparend an die vorherige Meldung an. Damit bekommt auch das Endlospapier wieder einen Sinn. Dank der Möglichkeiten der Textformatierung kann man auch große Schrift verwenden, falls die Gegenseite **Sehschwächen** haben sollte. Wo das Handy schon längst ausgefallen ist, kann man mit DotPresso noch weiter kommen, in der Nicht-Echtzeit-Kommunikation. Die (Groß-)Eltern kommen zum Beispiel zum Drucker, sehen, was es Neues gibt und können sich vielleicht zurückmelden – explizit auch direkt mit DotPresso, denn der Eingabeprompt ist die ganze Zeit aktiv und der Fernschreibmodus lässt sich bei jedem aktivieren. Der Modus kann auch verwendet werden, um Ereignisse zu protokollieren, wenn zum Beispiel ein **Sensor** Auffälligkeiten in den Kanal schreibt. Die Ankopplung zu Home-Automation-Systemen liegt damit sehr nahe, um Ereignisse auf Papier zu loggen, das auch ohne Strom lesbar ist.
+
+### Formulare ausfüllen
+
+Überweisungen, Lieferscheine, Anträge oder andere Vordrucke lassen sich in DotPresso am Bildschirm ausfüllen:
+
+1. **Formular einlesen:** Direkt scannen – auch mit geeigneten Netzwerk-Multifunktionsgeräten – oder einen vorhandenen Scan (PNG, JPEG, TIFF) in die Vorschau ziehen. Auch **FormPrinter-Dateien (`.fmpx`)** können übernommen werden.
+2. **Papier und Formular ausrichten:** Papierformat wählen und den Formularrand an die sichtbaren Papierkanten anpassen.
+3. **Felder platzieren:** Mit der Maus Rechtecke aufziehen; Eigenschaften wie Kästchenfelder, Zeichendichte, Ausrichtung oder Breitschrift einstellen.
+4. **Eintragen und drucken:** Die Druckpositionen werden in feinen Schritten von etwa **0,14 mm** angesteuert. Die zuvor ermittelte Papierkalibrierung wird berücksichtigt.
+
+Die Texte in den Feldern können wiederum DotPresso-Formatierungen und Druckerschriften enthalten. Das mitgelieferte Musterformular (*Neu ▾ → Beispiel: ausgefülltes Musterformular*) demonstriert die Möglichkeiten auf A5.
+
+![DotPresso mit ausgefülltem Musterformular](bilder/DotPresso_Formular_de.png)
+
+Ein Formular kann auch als **PDF** gespeichert werden – nur mit den ausgefüllten Texten oder mit dem gescannten Formular als Hintergrund.
+
+| PDF: nur der eingetragene Text                                                                                              | PDF: mit Formularhintergrund                                                                                                                     |
+|:---------------------------------------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------:|
+| [<img src="bilder/Musterformular_ohne.png" alt="PDF ohne Formularhintergrund" width="420">](bilder/Musterformular_ohne.pdf) | [<img src="bilder/Musterformular_mit_Hintergrund.png" alt="PDF mit Formularhintergrund" width="420">](bilder/Musterformular_mit_Hintergrund.pdf) |
+| [PDF öffnen](bilder/Musterformular_ohne.pdf)                                                                                | [PDF öffnen](bilder/Musterformular_mit_Hintergrund.pdf)                                                                                          |
+
+### Etiketten und Serien-Druck
+
+DotPresso unterstützt **Etikettenbögen** (unter anderem Zweckform) und selbst definierte Etikettenraster. Bei teilweise verbrauchten Bögen kann das Startetikett per Doppelklick ausgewählt werden.
+
+Beim **Serien-Druck** werden Platzhalter wie `{{Vorname}}` mit Daten aus einer Tabelle oder einer CSV-Datei – beispielsweise aus Excel – gefüllt. So entstehen Adressetiketten, Karten oder Serienbriefe, ohne jeden Text einzeln bearbeiten zu müssen.
+
+In Light lässt sich der Serien-Druck in der Vorschau ausprobieren; gedruckt wird der erste Datensatz. Pro druckt die vollständige Serie.
+
+### PDF-Export
+
+DotPresso kann die formatierte Druckausgabe auch **als PDF speichern**. Bei Formularen lässt sich der eingescannte Vordruck wahlweise als Hintergrund ergänzen.
+
+In **Light** erfolgt der PDF-Export mit Courier und bis zu vier Seiten. **Pro** kann die reproduzierten Druckerschriften in die PDF-Ausgabe übernehmen. Die Texte bleiben dabei kopierbar.
+
+### Dunkler Modus
+
+Unter *Einstellungen → Allgemein → Dunkler Modus* lässt sich die Oberfläche jederzeit umschalten: dunkle Bedienelemente, schwarzer Vorschauhintergrund und weiße Schrift. **Druck und PDF-Ausgabe ändern sich dadurch nicht.**
+
+![DotPresso im dunklen Modus](bilder/DotPresso_Dunkel_de.png)
+
+---
 
 ## Light und Pro
 
-|                                                                          | Light (kostenlos)       | Pro                |
-| ------------------------------------------------------------------------ |:-----------------------:|:------------------:|
-| Editor, Vorschau, alle Grundformate                                      | ✓                       | ✓                  |
-| Eigene Bilder, Bildhelligkeit                                            | ✓                       | ✓                  |
-| Copy&Print-Hotkey                                                        | ✓                       | ✓                  |
-| Druck über USB ohne Treiber                                              | ✓                       | ✓                  |
-| Seiten je Druck                                                          | bis 4                   | beliebig           |
-| Formulare ausfüllen, Formular scannen, Etiketten                         | ✓                       | ✓                  |
-| Als PDF speichern                                                        | ✓ Courier, bis 4 Seiten | ✓ Druckerschriften |
-| Online-Modus, On Air, Einladungen                                        | ✓ *(während der Testphase)* | ✓ |
-| Dunkler Modus                                                            | ✓                       | ✓                  |
-| Serien-Druck                                                             | Vorschau, druckt den ersten Datensatz | ✓ |
-| Zentriert, rechtsbündig, Blocksatz                                       |                         | ✓                  |
-| Zeichendichte und Draft/LQ *je Absatz*, Draft/LQ *wortweise*             |                         | ✓                  |
-| Schrift je Absatz oder Wort                                              |                         | ✓                  |
-| Spaltensatz (2–6 Spalten, Trennlinie)                                    |                         | ✓                  |
-| Rahmen und Tabellen zeichnen, CSV → Rahmentabelle, Rahmen um einen Block |                         | ✓                  |
-| Aufräumen: Leerzeilen entfernen, Absätze verdichten                      |                         | ✓                  |
-| Bilder aus der Zwischenablage und per Ziehen                             |                         | ✓                  |
-| Netzwerkdrucker (Printserver, Port 9100)                                 |                         | ✓                  |
-| Druckdaten als .prn speichern und drucken                                |                         | ✓                  |
-| Originalschriften in der Vorschau                                        |                         | ✓                  |
+**DotPresso Light** ist kostenlos. Für kurze Texte, Zettel und erste Experimente mit einem Nadeldrucker ist der Funktionsumfang bereits groß. **DotPresso Pro** schaltet die erweiterten Satz-, Druck- und Exportfunktionen frei.
 
-Pro wird mit einem persönlichen Lizenzschlüssel freigeschaltet – offline, ohne Konto und ohne Internetverbindung. Den Schlüssel trägt man einmal im Programm ein.
+| Funktion                                                     | Light (kostenlos)          | Pro                  |
+| ------------------------------------------------------------ |:--------------------------:|:--------------------:|
+| Editor, Vorschau, Grundformatierungen                        | ✓                          | ✓                    |
+| Eigene Bilder und Bildhelligkeit                             | ✓                          | ✓                    |
+| Copy&Print (`Strg+Alt+N`)                                    | ✓                          | ✓                    |
+| USB-Direktdruck ohne Treiber                                 | ✓                          | ✓                    |
+| Seiten je Druckauftrag                                       | Bis 4                      | Unbegrenzt           |
+| Formulare scannen/ausfüllen und Etiketten                    | ✓                          | ✓                    |
+| PDF-Export                                                   | Courier, bis 4 Seiten      | Mit Druckerschriften |
+| Online-Modus, On Air, Einladungen                            | Während der Testphase ✓    | ✓                    |
+| Dunkler Modus                                                | ✓                          | ✓                    |
+| Serien-Druck                                                 | Vorschau, erster Datensatz | Vollständig          |
+| Zentrieren, rechtsbündig, Blocksatz                          | –                          | ✓                    |
+| Zeichendichte, Draft/LQ und Schriften absatz- oder wortweise | –                          | ✓                    |
+| Spaltensatz (2–6 Spalten)                                    | –                          | ✓                    |
+| Rahmen, Tabellen zeichnen, CSV → Rahmentabelle               | –                          | ✓                    |
+| Text aufräumen (Leerzeilen, Absätze)                         | –                          | ✓                    |
+| Bilder aus Zwischenablage / per Ziehen                       | –                          | ✓                    |
+| Netzwerkdruck über Printserver (Port 9100)                   | –                          | ✓                    |
+| `.prn`-Druckdaten speichern und ausgeben                     | –                          | ✓                    |
+| Original-Druckerschriften in der Vorschau                    | –                          | ✓                    |
 
-**<u> Pro für nur 29€ kaufen</u>:** 
+### Pro freischalten für 29 €
 
-1. Bestellung an a.keibel@systragon.de 
-2. 29€ Zahlung per Paypal an a.keibel@systragon.de  
-3. Lizenzschlüssel auf Klarnamen wird Ihnen schnellstmöglich zugestellt 
-4. Mit Eingabe des Schlüssels ist DotPresso Pro sofort freigeschaltet
+Pro wird durch einen **persönlichen Lizenzschlüssel** freigeschaltet: einmal eingeben, danach ohne Konto und ohne Internetverbindung nutzen.
+
+1. Bestellung per E-Mail an **a.keibel@systragon.de** schicken.
+2. **29 €** per PayPal an **a.keibel@systragon.de** bezahlen.
+3. Der persönliche Lizenzschlüssel wird per E-Mail zugeschickt.
+4. Schlüssel in DotPresso eingeben – Pro ist freigeschaltet.
+
+---
 
 ## Geeignete Drucker
 
-Nadeldrucker mit **Epson-ESC/P-Befehlssatz und 24 Nadeln**, zum Beispiel:
+DotPresso richtet sich vor allem an **24-Nadel-Drucker mit Epson-ESC/P-Befehlssatz**, zum Beispiel:
 
 - Epson LQ-Serie
-- OKI ML-Serie in Epson-Emulation
+- OKI Microline/ML-Serie in Epson-Emulation
 - Star LC-24
 - Panasonic KX-P2xxx
 - NEC Pinwriter
 
-Bei 9-Nadel-Druckern (Epson FX, Star LC-10 …) geht Text meist, Bilder aber nicht. Steht der Drucker auf IBM-Emulation, am Bedienfeld oder per DIP-Schalter auf Epson umstellen.
+Bei **9-Nadel-Druckern** (etwa Epson FX oder Star LC-10) funktioniert Text häufig ebenfalls, die Bildausgabe ist aber eingeschränkt. Steht ein Drucker auf IBM-Emulation, muss er gegebenenfalls am Bedienfeld oder per DIP-Schalter auf Epson umgestellt werden.
 
-Anschluss per **USB**, auch über ein USB-auf-Parallel-Kabel, oder mit Pro über einen **Netzwerk-Printserver**. Ein Druckertreiber ist nicht nötig.
+Der Anschluss erfolgt über **USB** (auch mithilfe eines geeigneten USB-auf-Parallel-Kabels); mit Pro ist zusätzlich ein **Netzwerk-Printserver** möglich. Für den direkten ESC/P-Druck wird kein Windows-Druckertreiber benötigt.
 
-> Dein Drucker läuft mit DotPresso – oder gerade nicht? Erzähl es in den [Issues](../../issues). So entsteht eine Liste geprüfter Drucker.
+**Dein Drucker läuft – oder gerade nicht?** Teile deine Erfahrungen in den [GitHub Issues](../../issues). So kann eine Liste tatsächlich getesteter Geräte entstehen.
 
-## Installation
+## Installation und erster Ausdruck
 
-1. [`DotPresso-…-Setup.exe`](../../releases/latest) herunterladen und starten.
-2. Drucker per USB anschließen und einschalten.
-3. DotPresso starten. Der Drucker erscheint in der Auswahl als `⚡ USB00x direkt – Hersteller Modell`.
-4. Zuerst **Schriftprobe drucken**: Sie zeigt, welche Schriften der Drucker wirklich hat.
-5. Dann die mitgelieferte **Testseite** öffnen und drucken.
+1. Die aktuelle [`DotPresso-…-Setup.exe`](../../releases/latest) herunterladen und installieren.
+2. Den Drucker anschließen und einschalten.
+3. DotPresso starten und den Drucker auswählen. Geeignete Geräte erscheinen beispielsweise als `⚡ USB00x direkt – Hersteller Modell`.
+4. Zunächst eine **Schriftprobe** drucken: Sie zeigt, welche eingebauten Schriften der Drucker unterstützt.
+5. Die mitgelieferte **Testseite** öffnen und drucken. Bei Bedarf anschließend die Papierkalibrierung durchführen.
 
-Windows meldet beim ersten Start vielleicht „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass das Programm (noch) nicht digital signiert ist. Mit „Weitere Informationen“ → „Trotzdem ausführen“ geht es weiter.
+**Hinweis zu Windows SmartScreen:** Weil DotPresso derzeit nicht digital signiert ist, kann Windows beim ersten Start eine Schutzmeldung anzeigen. Installiere Software grundsätzlich nur aus Quellen, denen du vertraust; die aktuellen Downloads stehen auf der [GitHub-Release-Seite](../../releases/latest).
 
-## Fragen und Fehler
+## Fragen, Fehler und Ideen
 
-Fehler, Wünsche und Druckerberichte bitte in die [Issues](../../issues).
+Bugreports, Funktionswünsche und Drucker-Kompatibilitätsberichte sind in den [GitHub Issues](../../issues) willkommen.
 
 ---
 
-© 2026 Dr.-Ing. Andreas Keibel. DotPresso ist keine Open-Source-Software; dieses Repository dient der Veröffentlichung und dem Austausch. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. **DotPresso ist keine Open-Source-Software.** Dieses Repository dient der Veröffentlichung und dem Austausch. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont (SIL Open Font License 1.1).
