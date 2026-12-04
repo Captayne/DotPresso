@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Dr.-Ing. Andreas Keibel
+# SPDX-License-Identifier: Apache-2.0
+
+name: DotPresso Connect
+on:
+  push:
+    paths: ['DotPresso-Connect/**', '.github/workflows/connect-ci.yml']
+  pull_request:
+    paths: ['DotPresso-Connect/**', '.github/workflows/connect-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Android SDK
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"'
+      - name: Transport, Android tests, APK and Lint
+        working-directory: DotPresso-Connect/connectors/android
+        run: sh gradlew --no-daemon :connect-transport:test :connect-transport:jar :connect-transport:sourcesJar :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+      - name: Runnable sender example
+        working-directory: DotPresso-Connect
+        run: |
+          sh transport-kotlin/gradlew --no-daemon -p examples/kotlin-cli installDist
+          examples/kotlin-cli/build/install/dotpresso-send/bin/dotpresso-send --help
+      - name: Independent crypto vectors
+        working-directory: DotPresso-Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/connect-verify"
+          "$RUNNER_TEMP/connect-verify/bin/pip" install -r tools/requirements-verification.txt
+          "$RUNNER_TEMP/connect-verify/bin/python" tools/verify-vectors.py
+      - name: Build artifacts and reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dotpresso-connect-build
+          path: |
+            DotPresso-Connect/connectors/android/app/build/outputs/apk/debug/*.apk
+            DotPresso-Connect/connectors/android/app/build/reports/
+            DotPresso-Connect/transport-kotlin/build/libs/*.jar
+            DotPresso-Connect/transport-kotlin/build/reports/
+            DotPresso-Connect/examples/kotlin-cli/build/install/

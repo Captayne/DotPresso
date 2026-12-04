@@ -1,0 +1,14 @@
+DotPresso Connect
+Copyright (c) 2026 Dr.-Ing. Andreas Keibel
+Contact: info@systragon.de
+
+The Apache License, Version 2.0 applies to the Connect source code,
+documentation, examples and build files in DotPresso-Connect, except where
+third-party files retain their own license and notices.
+
+DotPresso Core for Windows is a separate, proprietary product. Its source,
+binaries, private keys and development repository history are not covered
+by this Connect license grant and are not included in this source package.
+The DotPresso name and product marks remain subject to their owner's rights.
+
+Third-party components retain their licenses; see THIRD-PARTY-NOTICES.md.

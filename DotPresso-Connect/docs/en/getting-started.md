@@ -1,0 +1,52 @@
+# Getting started
+
+[Deutsch](../de/getting-started.md) · [Build](build.md) · [Security](security.md)
+
+## Windows host
+
+Install [DotPresso](https://github.com/Captayne/DotPresso) on Windows 10/11 and
+configure its online channel. Connect needs the same TLS IRC server, channel and
+shared group password, plus its own nickname. Optional personal IRC/SASL account
+credentials are separate from that group password. Keep the host running and
+connected. Enable **On Air** and configure its printer for automatic printing.
+
+## Android
+
+1. Install a Connect APK on Android 8/API 26 or newer. When updating, Android
+   requires the same signing certificate; self-built APKs normally use a different
+   developer certificate from downloaded APKs.
+2. Open **Einrichtung**. Scan, paste or open a DPINV1 invitation and enter its PIN.
+   Choose **Einladung übernehmen**, check your own nickname and save. Alternatively
+   enter the server, TLS port, channel and group password manually.
+3. Choose **Verbinden**. Wait for the IRC light to turn green.
+4. Under **Messenger**, authorize **Benachrichtigungszugriff freigeben** in Android.
+5. Enable a Messenger and select exact chat/contact names, one per line, or
+   explicitly select all chats. Choose **Auswahl speichern**.
+6. Receive a new text in a selected chat while its Messenger is in the background.
+   Connect forwards available notification text. The message should appear in
+   Connect's history after its IRC socket writes complete.
+
+**Red** means forwarding is blocked or off. Tap the light for its reason.
+**Amber** means a required connection is being established. **Green** means the
+configured notification-to-IRC route is ready; it is not the Messenger account's
+online-presence indicator and not a printer receipt.
+
+WhatsApp, WhatsApp Business, Signal, Threema/Work/Libre and Telegram package
+families are recognized. Only actual WhatsApp text forwarding has a confirmed
+physical device/print test so far. Core QR/PIN invitation import was also confirmed
+by the user in the maintainer handoff. Hidden previews, muted chats, foreground chats,
+app lock and provider-specific notification formats can affect available text.
+
+The QR scanner currently delegates scanning to Google Play services; an initial
+module download may be needed. Paste and text-file import remain alternatives.
+The QR/PIN is a DotPresso invitation, not a WhatsApp or other Messenger login.
+
+## Your own application
+
+Use the [Kotlin/JVM API](../../transport-kotlin/README.md) or build the
+[CLI example](../../examples/kotlin-cli/README.md). Both send through the same
+transport. You can implement the [open wire format](protocol.md) in other languages.
+
+Core versions with quiet hours can retain received messages until printing is
+allowed again. Check the host's On-Air status and quiet-hours settings if Connect
+shows a successful send but no immediate print appears.

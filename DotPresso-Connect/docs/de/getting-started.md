@@ -1,0 +1,52 @@
+# Schnellstart
+
+[English](../en/getting-started.md) · [Bauen](build.md) · [Sicherheit](security.md)
+
+## Windows-Host
+
+[DotPresso](https://github.com/Captayne/DotPresso) unter Windows 10/11 installieren
+und den Online-Kanal einrichten. Connect braucht denselben TLS-IRC-Server, Kanal
+und dasselbe Gruppenpasswort sowie einen eigenen Nick. Persönliche IRC-/SASL-
+Zugangsdaten sind vom Gruppenpasswort getrennt. Der Host muss laufen und verbunden
+sein. Für automatischen Druck den Drucker einrichten und **On Air** einschalten.
+
+## Android
+
+1. Connect-APK auf Android 8/API 26 oder neuer installieren. Android verlangt für
+   Updates dasselbe Signaturzertifikat. Selbst gebaute APKs verwenden normalerweise
+   ein anderes Entwicklerzertifikat als heruntergeladene APKs.
+2. **Einrichtung** öffnen. DPINV1-Einladung scannen, einfügen oder als Textdatei
+   öffnen und die PIN eingeben. **Einladung übernehmen**, eigenen Nick prüfen und
+   speichern. Alternativ Server, TLS-Port, Kanal und Gruppenpasswort eintragen.
+3. **Verbinden** wählen und auf die grüne IRC-Ampel warten.
+4. Unter **Messenger → Benachrichtigungszugriff freigeben** die Android-Freigabe erteilen.
+5. Messenger einschalten und genaue Chat-/Kontaktnamen zeilenweise eintragen oder
+   ausdrücklich alle Chats auswählen. **Auswahl speichern** wählen.
+6. Eine neue Textnachricht in einem freigegebenen Chat empfangen, während der
+   Messenger im Hintergrund ist. Connect übernimmt verfügbaren Benachrichtigungstext.
+   Nach erfolgreichem Schreiben an IRC erscheint die Nachricht im Connect-Verlauf.
+
+**Rot** heißt ausgeschaltet oder blockiert; Antippen zeigt den Grund. **Gelb**
+steht für laufenden Verbindungsaufbau. **Grün** zeigt die Bereitschaft der
+Benachrichtigungsweiterleitung. Es ist weder der Kontostatus des Messengers noch
+eine Druckbestätigung.
+
+Erkannt werden WhatsApp/Business, Signal, Threema/Work/Libre und Telegram. Bisher
+ist die echte WhatsApp-Textweiterleitung bis zum physischen Ausdruck bestätigt.
+Auch QR-/PIN-Import aus Core wurde vom Nutzer in der Entwicklerübergabe bestätigt.
+Verborgene Vorschauen, stumme oder geöffnete Chats, App-Sperren und unterschiedliche
+Benachrichtigungsformate können den verfügbaren Text einschränken.
+
+Der QR-Scanner nutzt derzeit Google Play Services; anfangs kann ein Moduldownload
+nötig sein. Einfügen und Textdatei-Import bleiben Alternativen. QR-Code und PIN
+gehören zur DotPresso-Einladung und nicht zur Anmeldung eines Messenger-Kontos.
+
+## Eigene Anwendung
+
+Die [Kotlin/JVM-API](../../transport-kotlin/README.md) und das
+[CLI-Beispiel](../../examples/kotlin-cli/README.md) nutzen dieselbe Transportbibliothek.
+Andere Sprachen können das [offene Übertragungsformat](protocol.md) implementieren.
+
+Core-Versionen mit Ruhezeiten können empfangene Nachrichten bis zum nächsten
+Druckzeitraum zurückhalten. Wenn Connect erfolgreich gesendet hat, aber kein
+sofortiger Ausdruck erscheint, On-Air-Status und Ruhezeiten am Host prüfen.

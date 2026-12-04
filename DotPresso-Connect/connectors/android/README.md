@@ -1,0 +1,242 @@
+# DotPresso Connect for Android
+
+Version 0.3.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+to forward selected text notifications or manually shared text to a DotPresso IRC
+channel. An online Windows receiver with On Air enabled can print those messages.
+
+The original Samsung S26 Ultra → encrypted IRC → Windows → printer path was
+verified on a real device with version 0.1.0. Two On-Air Windows instances caused
+the observed duplicate prints; a single receiver produced one print. Version
+0.2.0 adds the interface and notification bridge described below.
+
+## Interface
+
+The header's **DotPresso für Windows entdecken** link opens the host product
+information and its public GitHub repository, releases and Windows setup download.
+The same information is available from Setup. It explains the Windows host and
+On-Air workflow and introduces the free Light edition and optional Pro features.
+The promotion is hidden while typing. The setup button opens the latest Core
+release page. Connect releases are previews and must never be marked latest,
+so this link follows future Windows host updates. Public product links live in
+`DotPressoHost.kt`. Core versions supporting quiet hours may delay printing until
+the configured period ends, even after Connect has forwarded a message.
+
+- **Nachrichten (Messages):** in-memory history and a text composer anchored above
+  the software keyboard. The optional connection log shows timestamps and DP1 IDs.
+- **Messenger:** explicit source and conversation selection.
+- **Einrichtung (Setup):** manual connection settings and Windows invitation import.
+
+With the keyboard open in Messages, the title, provider overview, tab buttons and
+log toggle temporarily hide to leave room for the conversation. The IRC row stays
+visible in portrait; in landscape the entire header hides. Dismiss the keyboard
+to show these controls again. Both history and log use a viewport above the
+composer and keyboard. Long drafts grow within the available height and then
+scroll internally; moving the cursor keeps its line accessible above the keyboard.
+The latest history entries remain at the bottom when the viewport resizes.
+Input fields request an inline keyboard rather than the IME's fullscreen extract
+editor, keeping the application's composer and Send button available.
+
+## Connection lights
+
+The header shows a light for IRC and a compact overview for each Messenger. Tap
+an indicator for its reason. The Messenger page also shows the full status next
+to each provider's selection controls.
+
+| Light | Forwarding state |
+| --- | --- |
+| Red | Unavailable or off: app missing/disabled, source or chats not selected, notification access missing/disconnected, or IRC offline |
+| Amber | Required access is present and the notification listener or IRC session is actually connecting |
+| Green | Selected notification forwarding is ready: app available, chats selected, notification access granted and listener connected, IRC joined |
+
+The labels and accessibility descriptions explain the state independently of the
+color. Indicators use the saved selection; editing checkboxes becomes effective
+with **Auswahl speichern**. Permission revocation overrides a previously connected
+listener. A pending notification-service bind times out after 15 seconds rather
+than remaining amber indefinitely. IRC failures retain their reason until the
+next connection attempt.
+
+These are **Connect forwarding states**. Android notification access does not
+expose whether a WhatsApp, Signal, Threema or Telegram account is logged in or
+connected to its provider. The Messenger app itself remains authoritative for
+that account status; a green light does not promise a notification or a print.
+
+The connection belongs to a visible foreground messaging service, so changing
+tabs, rotating the screen or leaving the activity does not close it. Use
+**Trennen (Disconnect)** in the app or ongoing notification to stop it.
+
+Credentials are stored locally using AES-GCM and Android Keystore. Preference
+backups and device transfers are excluded. Message previews and the short live
+send queue stay in memory and are not written to storage. Diagnostic logs do not
+include passwords or message bodies.
+
+## Connect to DotPresso
+
+Enter the same TLS IRC server, channel and group password used by the Windows
+receiver. Choose a separate nickname for the phone. Optional SASL account
+credentials are distinct from the shared group password.
+
+Alternatively, import the existing **DPINV1** invitation produced by Windows:
+
+1. Scan a QR code containing the DPINV1 token, paste the invitation/e-mail text,
+   or open a text invitation file.
+2. Enter the invitation PIN, such as ABC-234, and choose **Einladung übernehmen**.
+3. Check your own nickname, save the setup and connect.
+
+The importer reads the existing name, server list, channel and group secret. The
+first server entry is selected; the Android transport always uses TLS. Invitations
+do not contain the recipient's personal IRC account password. A copied group
+password can also be pasted directly into its setup field.
+
+The QR scanner uses Google Play services' code scanner. Its scanner module may
+need an initial download. Paste and text-file import remain available when the
+scanner is unavailable. These are **DotPresso invitation codes**, not Messenger
+account-login QR codes.
+
+Sharing text to DotPresso Connect prepares a message, invitation or explicitly
+selected group password. It never automatically sends shared text.
+
+## Enable Messenger forwarding
+
+The supported package families are:
+
+| Messenger | Android packages |
+| --- | --- |
+| WhatsApp / Business | com.whatsapp, com.whatsapp.w4b |
+| Signal | org.thoughtcrime.securesms |
+| Threema / Work / Libre | ch.threema.app, ch.threema.app.work, ch.threema.app.libre |
+| Telegram / direct APK | org.telegram.messenger, org.telegram.messenger.web |
+
+1. Keep the Messenger installed and signed in on the same Android device.
+2. Open **Messenger → Benachrichtigungszugriff freigeben** and authorize DotPresso
+   Connect in Android's notification-access settings.
+3. Enable the desired app. Enter exact chat/contact names, one per line, or
+   explicitly enable **Alle Chats dieser App (All chats)**.
+4. Save the selection and connect DotPresso.
+
+All sources are disabled by default. Names are matched exactly, ignoring case and
+surrounding spaces. A contact rule matches the notification conversation title;
+a group needs its group name. Selecting an app without selecting conversations
+does not implicitly enable every chat.
+
+The bridge reads Android MessagingStyle notifications and message-category text
+fallbacks. It skips grouped summary notifications and own MessagingStyle replies
+without a sender. Sender, chat, source and timestamp are included in a literal
+Markdown code block so notification text is not interpreted as image links or
+formatting by the existing receiver. If a body contains both supported closing
+fence styles, a backslash is added to a conflicting fence line.
+
+The bridge uses the already authenticated Messenger apps. It does not sign in to
+Messenger accounts, read their databases, download attachments or fetch complete
+chat histories. Redacted previews, absent notifications and app-specific
+notification formats may limit available content. Device tests are required for
+each Messenger/version; an enabled package is not proof of complete API coverage.
+
+## Delivery behavior
+
+- Forwarding starts with new messages after connection/source-rule activation.
+- Repeated notification histories are filtered using source, conversation,
+  sender, text and timestamp. Identical text with a new timestamp is allowed.
+- A bounded, in-memory queue serializes live notifications. The transport applies
+  its flood-control delay across messages as well as fragments.
+- There is no offline storage, automatic reconnect or resend. Restart the
+  connection manually after a failure.
+- An IRC send receipt confirms socket writes, not printing. Multiple independent
+  On-Air receivers can each print the same message.
+
+Only use one On-Air Windows instance for a single intended print on a shared
+printer.
+
+## Build and tests
+
+Use JDK 17+ with Android SDK 35 and Build Tools 36.0.0:
+
+~~~powershell
+.\gradlew.bat :connect-transport:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+~~~
+
+APK: app/build/outputs/apk/debug/app-debug.apk. The transport is included as a
+composite build; no private Windows source is packaged into the app.
+
+A debug update must use the same developer keystore as the installed APK. A
+different Windows build account can select a different default debug keystore,
+which Android rejects as an incompatible update.
+
+For source files on a network share, use local generated outputs:
+
+~~~powershell
+$env:DOTPRESSO_BUILD_ROOT = "$env:LOCALAPPDATA/Temp/DotPressoConnect-build-local"
+.\gradlew.bat --project-cache-dir "$env:LOCALAPPDATA/Temp/DotPressoConnect-cache-local" :connect-transport:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+~~~
+
+The APK is then under the selected root's android-app/outputs/apk/debug directory.
+Source files stay in the original working directory.
+
+Tests cover independent DP1 vectors and the Python decoder, a real local TLS-IRC
+exchange, existing Python-generated DPINV1 invitations, source/conversation
+consent rules, repeated histories, activation windows, literal message bodies and
+connection-light behavior when access is revoked or a required link is missing.
+The Android Lint task checks the application and manifest. These checks do not
+replace a hardware test of the keyboard, scanner, Android permissions and each
+Messenger's real notification payload.
+
+### Device checks completed on 4 December 2026
+
+Version 0.2.1 was installed on the Samsung S26 Ultra (SM-S948B). With the Samsung
+keyboard open, the composer and Send button remained visible in both portrait
+and landscape. A synthetic, unsent draft survived rotation and was then cleared.
+The original automatic-rotation settings were restored after the test. Local
+screenshots are saved in Connect/Testordner and are excluded from Git.
+
+The device's earlier 0.1.0 APK and legacy preferences were backed up before
+replacing the differently signed test installation. The existing host, port,
+nickname, channel and optional account settings were restored byte-for-byte;
+that version did not persist passwords. Subsequent 0.2.0 to 0.2.1 installation
+worked as an ordinary in-place update.
+
+Core QR/PIN invitation import was confirmed by the user in the maintainer handoff.
+The remaining Messenger providers still require their acceptance checks below. All sources are disabled on a fresh
+installation until explicitly selected.
+
+Version 0.3.0 was also checked on the S26: the provider overview displayed the
+actual blocking reason and opened its explanation when tapped. Android reported
+Threema and Telegram as disabled-until-used, which is shown as **App öffnen** rather
+than incorrectly saying they are not installed. No provider apps were enabled by
+the test. A 32-line unsent draft kept its entire text across rotation; its first
+and last lines were reachable above the Samsung keyboard in portrait and
+landscape. The composer, Send button and history viewport stayed above the
+keyboard. Test text was cleared and rotation settings restored afterwards.
+
+**First real WhatsApp forwarding and print confirmed:** at 20:46 on 4 December
+2026, incoming WhatsApp text on the S26 Ultra was forwarded by Connect 0.3.0 over
+encrypted IRC to Windows Core in On-Air mode and printed on the dot-matrix
+printer. The user's photo in the local Testordner shows the sender, timestamp
+and message body on paper. This verifies the actual WhatsApp notification path
+in addition to the earlier manual-send test. Private message text and the photo
+are not included in the repository documentation.
+
+## Device acceptance checklist
+
+1. Install the APK and open Messages. Open the keyboard in portrait and landscape;
+   the active composer and Send button must remain above it.
+2. Import a real Windows invitation by paste, text file and QR code. Check that
+   the recipient chooses their own nickname; verify a wrong PIN is rejected.
+3. Connect and send a manual text. Confirm one Windows protocol entry and one
+   physical print with one On-Air receiver.
+4. For each installed Messenger, grant notification access, select one chat and
+   receive a new text in it. Receive another text in an unselected chat; it must
+   not be forwarded.
+5. Receive consecutive messages while the activity is in the background. Repeated
+   notification histories must not replay old entries.
+6. Disconnect. Further messages must not become an offline backlog.
+
+No Windows application source is modified by this connector. Protocol changes
+remain coordinated with the Windows owner through the existing IRC and
+invitation contracts.
+
+## References
+
+- [Android notification listeners](https://developer.android.com/reference/android/service/notification/NotificationListenerService)
+- [Software keyboard insets](https://developer.android.com/develop/ui/views/layout/sw-keyboard)
+- [Keyboard fullscreen options](https://developer.android.com/reference/android/view/inputmethod/EditorInfo#IME_FLAG_NO_FULLSCREEN)
+- [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
+- [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)

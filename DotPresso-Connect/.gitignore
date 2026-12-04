@@ -1,0 +1,10 @@
+Testordner/
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+.publication/
+**/*.keystore
+**/*.jks
+**/secrets.properties
+**/.env
