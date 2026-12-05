@@ -40,14 +40,14 @@
     },
     {
       "path": "README.de.md",
-      "bytes": 3526,
-      "sha256": "5854f77cedc2987ad25999e997ba142b5158e0fc71da16c6cb6fd2da7350f076",
+      "bytes": 3680,
+      "sha256": "f3dc41e20025f5408d068c592433f956f385fd4d202370e87ed8e16848b3bc85",
       "git_mode": "100644"
     },
     {
       "path": "README.md",
-      "bytes": 3564,
-      "sha256": "5647c1546c8987639eee65a43ac6f0ab4bf3ce1758fd121b3268d532b57cb5a0",
+      "bytes": 9442,
+      "sha256": "d776c42248ac15be7dd72c4488ab43690bdb34fef58d23f3f48c0073126845b7",
       "git_mode": "100644"
     },
     {
@@ -70,14 +70,20 @@
     },
     {
       "path": "connectors/android/README.md",
-      "bytes": 15009,
-      "sha256": "215f8eb9bb6d3bd7ab8bcd1909e21fc6f507d15b5aabd42960eadbfb687a423d",
+      "bytes": 15179,
+      "sha256": "6cffacc82acbe7e2e0d813106c708741b5f5986ec0d61611ab8ea78be87b17b9",
       "git_mode": "100644"
     },
     {
       "path": "connectors/android/app/build.gradle.kts",
       "bytes": 1290,
       "sha256": "542bc28e2f48a6bb23bd75c3761546d74d83aedf081ad8117b4f4c9d2fab0b3e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "connectors/android/app/src/androidTest/java/de/dotpresso/connect/DocumentationScreenshots.kt",
+      "bytes": 12679,
+      "sha256": "51a5176eb8c94f8653dfe6bec40137e35d3d27f09ca62050e3e71abc0bdfa7cc",
       "git_mode": "100644"
     },
     {
@@ -369,6 +375,12 @@
       "git_mode": "100644"
     },
     {
+      "path": "docs/en/android-guide.md",
+      "bytes": 11635,
+      "sha256": "f06dc1f5ca36c25f5d6771e183be135a5756443bf9556fcb43f959ecd35b0015",
+      "git_mode": "100644"
+    },
+    {
       "path": "docs/en/build.md",
       "bytes": 2444,
       "sha256": "8fe5bc77d87d63f7dd3738a2ca1dba7d67504a199dc9441a8533a2877ce8ce74",
@@ -388,8 +400,8 @@
     },
     {
       "path": "docs/en/getting-started.md",
-      "bytes": 4708,
-      "sha256": "1927ee4aefd90f42a23f119041fedc3f3ca799c7bfb2cc1f381eaaae7988c700",
+      "bytes": 4867,
+      "sha256": "c74e98100b9b9c507bf43c599bf904c68530a9d491302f30d6ea214e0890c27e",
       "git_mode": "100644"
     },
     {
@@ -423,9 +435,51 @@
       "git_mode": "100644"
     },
     {
+      "path": "docs/en/screenshots.md",
+      "bytes": 4031,
+      "sha256": "b4334d5a2237d84a2d596ff47fac1ddcfe8efaac2f35bdbcb27ce2d564328176",
+      "git_mode": "100644"
+    },
+    {
       "path": "docs/en/security.md",
       "bytes": 3561,
       "sha256": "3a3d5ef0a4406430e30324e32fb290f7e14d923bfdcd59fd8b7444ce2b5f75bf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/01-messages.png",
+      "bytes": 177227,
+      "sha256": "f244ca308c14f18f304800656e74cda0b4cc4cc7d18047ca0558f230ac6a9cd7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/02-invitation.png",
+      "bytes": 135026,
+      "sha256": "aa4c2fa13eafa8f1601413216a14904bc7d6ce7056dc679cc34026f0d45f4b85",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/03-connection-details.png",
+      "bytes": 154291,
+      "sha256": "3fec88b7145e9a80da1007f8554e2e5dd4e590527b837d3cb155a903eb6f011c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/04-notification-access.png",
+      "bytes": 198100,
+      "sha256": "42c29fa151b4638bdb8eb2c89f66ef87c2bdc2eb405c9abbb381db5fbc92caed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/05-chat-selection.png",
+      "bytes": 205371,
+      "sha256": "46a6795947ce55840196e6a6b8addb86e98bfa52b3c68ee7ae3e60c3a39c77c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/images/en/06-outbox.png",
+      "bytes": 187000,
+      "sha256": "1f5e237d6c052ffbcdb0566a3e6d1265da3d72effd5b0d44e96ecdcbec764340",
       "git_mode": "100644"
     },
     {

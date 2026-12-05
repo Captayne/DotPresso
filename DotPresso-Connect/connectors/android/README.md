@@ -1,5 +1,8 @@
 # DotPresso Connect for Android
 
+[Illustrated English user guide](../../docs/en/android-guide.md) ·
+[English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
+
 Version 0.5.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.

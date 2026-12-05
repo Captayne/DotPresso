@@ -1,60 +1,161 @@
 # DotPresso Connect
 
-[Deutsch](README.de.md) · [Getting started](docs/en/getting-started.md) ·
-[Build from source](docs/en/build.md) · [Developer guide](transport-kotlin/README.md)
+**Your messages. Real paper.**
 
-**Your messages. Real paper.** Connect forwards selected Android Messenger text
-notifications or your own application's text to a DotPresso IRC channel.
-[DotPresso for Windows](https://github.com/Captayne/DotPresso) receives the messages
-and can print them automatically in **On Air** mode.
+Forward selected messages from your Android phone to **DotPresso for Windows**,
+and let your printer put them on paper. Use WhatsApp, Signal, Threema or Telegram
+notifications, write a message in Connect, or build your own connector with the
+included Kotlin/JVM library.
 
-[Core releases](https://github.com/Captayne/DotPresso/releases) ·
-[Current Windows setup](https://github.com/Captayne/DotPresso/releases/latest)
+[Download Android APK](https://github.com/Captayne/DotPresso/releases/download/connect-v0.5.0/DotPresso-Connect-0.5.0-preview.apk) ·
+[Illustrated Android guide](docs/en/android-guide.md) · [Deutsch](README.de.md) ·
+[Build from source](docs/en/build.md)
 
-DotPresso Light is free; Pro adds extended features. **Core is a separate,
-proprietary product.** This Connect source package contains no Core source and
-needs no Core source to build, test or send messages.
+| Messages | Choose your chats | Set up your printer connection |
+| :---: | :---: | :---: |
+| <img src="docs/images/en/01-messages.png" width="250" alt="English Messages screen with example WhatsApp and Signal messages and a manual draft"> | <img src="docs/images/en/05-chat-selection.png" width="250" alt="English Messenger selection with two approved example WhatsApp chats"> | <img src="docs/images/en/02-invitation.png" width="250" alt="English Setup screen with DotPresso invitation import options"> |
 
-## What's included
+Screenshots show Connect **0.5.0** on a Samsung S26 Ultra, in English. Names,
+messages, connection details and connection/permission states are synthetic
+documentation examples. They do not show a live chat or print receipt.
+[All screenshots and reproduction instructions](docs/en/screenshots.md).
 
-| Component | Purpose |
+## How it works
+
+```text
+Selected Android text notifications / your own message
+                         ↓
+                DotPresso Connect
+                         ↓
+              encrypted DP1 over TLS IRC
+                         ↓
+              DotPresso for Windows
+                         ↓
+              printer, when On Air
+```
+
+Your Messenger apps stay signed in on your phone. You choose which apps and
+chats Connect may forward. Connect uses Android notification access; it does
+not need your Messenger passwords or sign in as a linked Messenger device.
+
+**DotPresso Core is a separate, proprietary product.** This open-source package
+contains no Core source. To receive and print messages, install the
+[Windows host and setup](https://github.com/Captayne/DotPresso/releases/latest).
+Keep the host running, connected to the same channel, and **On Air** for automatic
+printing. Configure its printer and any printing schedule on Windows.
+
+## Get started
+
+1. Install and configure [DotPresso for Windows](https://github.com/Captayne/DotPresso).
+   Create an invitation for your printer connection, or have the matching IRC
+   server, TLS port, channel and group password ready.
+2. Install the [Connect 0.5.0 preview APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0)
+   on **Android 8 or newer**. For updates, install over the existing app using
+   an APK with the same signing certificate; uninstalling removes local settings
+   and pending messages.
+3. Use **DE / EN** at the top right to choose English. Open **Setup**, scan or paste
+   your DotPresso invitation, enter its PIN, and choose **Import invitation**.
+   Check your phone's own nickname and choose **Save setup**.
+4. A valid saved setup connects automatically. Wait for the IRC light to turn
+   green. Type a short message under **Messages** and choose **Send**. Check the
+   Windows host and printer.
+5. Open **Messengers → Allow notification access** and authorize Connect in
+   Android. Enable a Messenger, enter the exact chat/contact names you want,
+   and scroll down to **Save selection**. All sources start disabled.
+6. Put that Messenger in the background and receive a new text in an approved
+   chat. Connect forwards the available notification text to your Windows host.
+
+The invitation QR code connects **Connect to DotPresso**. It is not a WhatsApp,
+Signal, Threema or Telegram login code. For each screen and its controls, see the
+[illustrated Android guide](docs/en/android-guide.md).
+
+## Features
+
+- **Select what reaches paper:** approve individual chats or explicitly allow all
+  chats from a selected Messenger.
+- **See what is ready:** IRC and per-Messenger lights explain blocked, connecting
+  and ready states. Tap a light for its reason.
+- **Write directly:** send a message from Connect or prepare shared text from
+  another Android app. Shared text is sent only after you choose to send it.
+- **Recover after connection loss:** reconnect automatically and forward waiting
+  entries from the encrypted persistent outbox.
+- **Keep available formatting:** forward a bold source/sender/time header,
+  preserve available Markdown, and convert WhatsApp text emphasis. New messages
+  have no extra blank line between their header and body.
+- **Use either language:** switch between German and English without losing your
+  draft or unsaved setup fields. The composer resizes above the keyboard.
+- **Build other connectors:** reuse the documented transport and cryptography
+  without access to proprietary Core code.
+
+## Connection lights and delivery
+
+| Light | Meaning |
 | --- | --- |
-| [Android connector](connectors/android/README.md) | Selected WhatsApp, Signal, Threema and Telegram notification forwarding; manual messages; invitations; connection lights |
-| [Kotlin/JVM transport](transport-kotlin/README.md) | Reusable TLS IRC sender, DP1 encryption, DPINV1 importer, tests, JAR and local Maven publication |
-| [Runnable CLI example](examples/kotlin-cli/README.md) | Send one UTF-8 file or stdin message using environment-based connection settings |
-| [Independent vector checker](tools/verify-vectors.py) | Verify DP1/DPINV1 using Python cryptography without Core source |
-| [Protocol and cryptography](docs/en/protocol.md) | Documented wire format and synthetic interoperability vectors |
+| Red | Forwarding is off or blocked. Tap for the actual reason. |
+| Amber | A required connection is being established or retried. |
+| Green | The configured route is ready for available approved notifications. |
 
-## Start here
+A green light describes forwarding readiness. A successful send confirms IRC
+socket writes; check Windows for receipt and printing. Use one intended On-Air
+receiver per printer to avoid multiple instances printing the same message.
 
-1. Install and configure DotPresso on your Windows host; keep it connected and
-   enable On Air if messages should print automatically.
-2. Build/install Connect or use the Connect APK from its GitHub release.
-3. Import a DotPresso invitation with its PIN, choose your own nickname and connect.
-4. On Android, grant notification access and explicitly select the Messenger and
-   chats to forward. Sources are off by default.
+Unexpected connection loss triggers retries. **Disconnect** pauses sending and
+retries for the current app session; reopening a configured app attempts to connect
+again. Approved notifications continue to be captured locally while disconnected.
+Disable a source and save to stop its capture.
 
-The Android source is version **0.5.0**; the transport library is **0.2.0**.
-The first actual WhatsApp notification-to-printer test succeeded on the Samsung
-S26 Ultra on 4 December 2026. The user also confirmed Core QR/PIN invitation import through the maintainer
-handoff. The user also confirmed real Signal-to-printer forwarding on 5 December 2026 with Connect 0.4.0. Other Messenger notification formats still need their individual device checks. See [delivery limits and security](docs/en/security.md).
+The **Outbox** explains waiting, held and uncertain entries. An uncertain message
+may already have arrived: check Windows before retrying it to avoid a duplicate
+print. The queue is bounded to 500 entries / 4 MiB, with up to 32 KiB of UTF-8
+body per entry. See [reconnection and delivery](docs/en/delivery.md).
 
-Android 0.5.0 adds a persistent DE/EN interface switch and automatic connection
-on opening a configured app. It preserves [Messenger formatting](docs/en/formatting.md) without an
-outer code block, with text-only guards for older receivers.
+## Supported sources and current limits
 
-## License
+| Source | Recognized Android apps | Practical validation |
+| --- | --- | --- |
+| WhatsApp | WhatsApp, WhatsApp Business | Real WhatsApp notification-to-printer forwarding confirmed |
+| Signal | Signal | Real Signal notification-to-printer forwarding confirmed |
+| Threema | Threema, Work, Libre | Package support implemented; individual device checks still needed |
+| Telegram | Telegram, direct APK package | Package support implemented; individual device checks still needed |
 
-DotPresso Connect is licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE)
-for its scope and attribution. This applies only to the Connect package.
-DotPresso Core remains proprietary and is not included. Third-party components
-retain their own licenses.
+Connect captures **incoming text exposed in Android notifications**. Hidden
+previews, muted chats, foreground conversations or app-specific notification
+behavior can leave no text to capture. Your own messages sent inside another
+Messenger, full chat histories and attachments are not captured by this bridge.
+WeChat is not currently implemented.
 
-Public source: [DotPresso-Connect](https://github.com/Captayne/DotPresso/tree/main/DotPresso-Connect).
+Settings and pending messages are encrypted locally with Android Keystore keys;
+DP1 encrypts message bodies before they enter IRC. IRC routing metadata remains
+visible to the server. Members with the shared group password can decrypt group
+messages. Read the [security and privacy details](docs/en/security.md).
 
-See [contributing](CONTRIBUTING.md), [third-party dependencies](THIRD-PARTY-NOTICES.md)
-and the [changelog](CHANGELOG.md). Android reconnects automatically and keeps an encrypted persistent outbox. See [recovery and delivery](docs/en/delivery.md).
+## Documentation and developer tools
 
-## Contact
+| Resource | Purpose |
+| --- | --- |
+| [Illustrated Android guide](docs/en/android-guide.md) | Installation, invitations, chats, messages, lights, outbox and troubleshooting |
+| [Getting started](docs/en/getting-started.md) | Concise setup reference for Android and other applications |
+| [Android implementation](connectors/android/README.md) | Recognized packages, architecture and device acceptance checks |
+| [Kotlin/JVM transport](transport-kotlin/README.md) | Reusable TLS IRC sender, DP1 encryption, DPINV1 importer, JAR and API examples |
+| [Runnable CLI example](examples/kotlin-cli/README.md) | Send a UTF-8 file or stdin using environment-based connection settings |
+| [Protocol and cryptography](docs/en/protocol.md) | Open wire format and synthetic interoperability vectors |
+| [Build and verification](docs/en/build.md) | Android, library, CLI and independent vector checks |
+| [Message formatting](docs/en/formatting.md) | Markdown conversion, text guards and receiver compatibility |
+| [Delivery and recovery](docs/en/delivery.md) | Reconnection, queue limits and interrupted sends |
+| [Screenshot sources](docs/en/screenshots.md) | Image provenance and reproducible, isolated capture instructions |
+
+Android app: **0.5.0** · transport library: **0.2.0** ·
+[Release notes](docs/en/release-notes-0.5.0.md) · [Changelog](CHANGELOG.md)
+
+## License and contact
+
+DotPresso Connect is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE),
+[third-party notices](THIRD-PARTY-NOTICES.md), [contributing](CONTRIBUTING.md) and
+[security reporting](SECURITY.md). This license applies to the Connect package;
+DotPresso Core remains proprietary. Third-party components retain their licenses.
 
 Dr.-Ing. Andreas Keibel · [info@systragon.de](mailto:info@systragon.de)
+
+[Public Connect source](https://github.com/Captayne/DotPresso/tree/main/DotPresso-Connect) ·
+[Windows information](https://github.com/Captayne/DotPresso) ·
+[Windows setup](https://github.com/Captayne/DotPresso/releases/latest)

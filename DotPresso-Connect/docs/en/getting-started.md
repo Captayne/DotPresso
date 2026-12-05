@@ -1,6 +1,7 @@
 # Getting started
 
-[Deutsch](../de/getting-started.md) · [Build](build.md) · [Security](security.md)
+[Deutsch](../de/getting-started.md) · [Illustrated Android guide](android-guide.md) ·
+[Build](build.md) · [Security](security.md)
 
 ## Windows host
 
@@ -15,13 +16,13 @@ connected. Enable **On Air** and configure its printer for automatic printing.
 1. Install a Connect APK on Android 8/API 26 or newer. When updating, Android
    requires the same signing certificate; self-built APKs normally use a different
    developer certificate from downloaded APKs.
-2. Open **Einrichtung**. Scan, paste or open a DPINV1 invitation and enter its PIN.
-   Choose **Einladung übernehmen**, check your own nickname and save. Alternatively
+2. Select English with **DE / EN** and open **Setup**. Scan, paste or open a DPINV1 invitation and enter its PIN.
+   Choose **Import invitation**, check your own nickname and **Save setup**. Alternatively
    enter the server, TLS port, channel and group password manually.
-3. Choose **Verbinden**. Wait for the IRC light to turn green.
-4. Under **Messenger**, authorize **Benachrichtigungszugriff freigeben** in Android.
+3. A valid saved setup connects automatically. If paused, choose **Connect**. Wait for the IRC light to turn green.
+4. Under **Messengers**, choose **Allow notification access** and authorize Connect in Android.
 5. Enable a Messenger and select exact chat/contact names, one per line, or
-   explicitly select all chats. Choose **Auswahl speichern**.
+   explicitly select all chats. Scroll down and choose **Save selection**.
 6. Receive a new text in a selected chat while its Messenger is in the background.
    Connect forwards available notification text. The message should appear in
    Connect's history after its IRC socket writes complete.
@@ -55,8 +56,8 @@ shows a successful send but no immediate print appears.
 ## Reconnection and queued messages
 
 Android retains selected notifications while disconnected and reconnects after
-unexpected failures. **Warteschlange** shows pending/uncertain entries. Explicit
-**Trennen** pauses sending; disable and save a Messenger rule to stop capture.
+unexpected failures. **Outbox** shows pending/uncertain entries. Explicit
+**Disconnect** pauses sending; disable and save a Messenger rule to stop capture.
 Manual drafts clear after durable queue acceptance, not after a printing receipt.
 See [recovery, capacity and delivery limits](delivery.md).
 
