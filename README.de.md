@@ -141,9 +141,15 @@ Was in den Einstellungen nach einem harmlosen Häkchen aussieht, hat mich über 
 
 Du möchtest einfach nur etwas tippen und sofort auf Papier sehen? **On Air geht auch ganz ohne IRC-Verbindung.** Text eingeben, **`Strg+Enter`** drücken – und der Nadeldrucker schreibt mit. Fast wie eine elektronische Schreibmaschine, nur mit den Möglichkeiten von DotPresso.
 
-#### Und was kommt als Nächstes?
+#### Für den Alltag (seit 2.1)
 
-Auch technische Ereignisse oder Statusmeldungen könnten über einen IRC-Kanal hereinkommen und als fortlaufendes Protokoll ausgedruckt werden. Anbindungen an Hausautomatisierung, Sensoren oder weitere Nachrichtendienste sind **Ideen für spätere Erweiterungen**. Der verschlüsselte Chat zwischen DotPresso-Instanzen funktioniert bereits ohne solche Bridges.
+**Ruhezeiten:** Nachts druckt nichts – was ankommt, wartet unter der roten Linie und kommt morgens aufs Papier; der On-Air-Knopf leuchtet dann gelb. **Mit Windows starten:** DotPresso verbindet sich bei der Anmeldung von selbst und schaltet On Air ein. **Einladung per QR-Code:** einfach mit dem Handy scannen.
+
+#### Neu: DotPresso Connect – WhatsApp & Co. auf Papier
+
+Die Android-App **[DotPresso Connect](DotPresso-Connect/)** leitet ausgewählte Messenger-Benachrichtigungen – zum Beispiel aus WhatsApp oder Signal – verschlüsselt in den DotPresso-Kanal weiter. Die Familie schreibt wie gewohnt im Messenger, und beim Empfänger rattert der Nadeldrucker. Connect ist **Open Source (Apache 2.0)** und liegt als Vorschau-Version unter [connect-v0.4.0](../../releases/tag/connect-v0.4.0).
+
+Auch technische Ereignisse oder Statusmeldungen – Hausautomatisierung, Sensoren – können so als fortlaufendes Protokoll ausgedruckt werden.
 
 ### Formulare ausfüllen
 
@@ -258,4 +264,4 @@ Ein Drucker verhält sich anders als erwartet? Dir fehlt eine Funktion? Du hast 
 
 ---
 
-© 2026 Dr.-Ing. Andreas Keibel. **DotPresso ist keine Open-Source-Software.** Dieses Repository dient der Veröffentlichung und dem Austausch. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. **DotPresso für Windows ist keine Open-Source-Software.** Dieses Repository dient der Veröffentlichung und dem Austausch. Ausnahme: **DotPresso Connect** im Ordner [`DotPresso-Connect`](DotPresso-Connect/) steht unter der Apache License 2.0. Kontakt: info@systragon.de. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont (SIL Open Font License 1.1).
