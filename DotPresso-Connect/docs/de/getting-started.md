@@ -31,8 +31,9 @@ steht für laufenden Verbindungsaufbau. **Grün** zeigt die Bereitschaft der
 Benachrichtigungsweiterleitung. Es ist weder der Kontostatus des Messengers noch
 eine Druckbestätigung.
 
-Erkannt werden WhatsApp/Business, Signal, Threema/Work/Libre und Telegram. Bisher
-ist die echte WhatsApp-Textweiterleitung bis zum physischen Ausdruck bestätigt.
+Erkannt werden WhatsApp/Business, Signal, Threema/Work/Libre und Telegram. Echte
+WhatsApp- und Signal-Textweiterleitung bis zum physischen Ausdruck wurden vom Nutzer
+am 4. bzw. 5. Dezember 2026 bestätigt.
 Auch QR-/PIN-Import aus Core wurde vom Nutzer in der Entwicklerübergabe bestätigt.
 Verborgene Vorschauen, stumme oder geöffnete Chats, App-Sperren und unterschiedliche
 Benachrichtigungsformate können den verfügbaren Text einschränken.
@@ -60,3 +61,10 @@ unklare Sendungen. **Trennen** pausiert das Senden; zum Beenden der Erfassung di
 Messenger-Weiterleitung ausschalten und speichern. Manuelle Entwürfe werden nach
 sicherer Aufnahme in die Warteschlange geleert, nicht nach einer Druckbestätigung.
 Siehe [Nachlieferung, Kapazität und Grenzen](delivery.md).
+
+## Messenger-Formatierung
+
+Neu übernommene Nachrichten erhalten vorhandenes Markdown ohne äußere Tilden.
+WhatsApp-Auszeichnungen werden umgesetzt; Code, Links und Formeln bleiben von der
+Stilübersetzung ausgenommen. Siehe [Formatierung und Verträglichkeit](formatting.md).
+Eigene aus anderen Messengern gesendete Nachrichten erfasst diese Empfangsbrücke nicht.

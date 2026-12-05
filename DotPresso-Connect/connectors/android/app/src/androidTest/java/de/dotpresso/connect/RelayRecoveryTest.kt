@@ -119,10 +119,12 @@ class RelayRecoveryTest {
             peer.get()?.close()
             await("Unexpected disconnect did not schedule reconnect") { !BridgeState.ready && BridgeState.connecting }
             val postedAt = System.currentTimeMillis()
+            val whatsappRaw = "*offline-whatsapp* ~strike~ `*literal*`"
+            val signalRaw = "**offline-signal** x^2^ H<sub>2</sub>O"
             main {
-                postSynthetic("com.whatsapp", "offline-whatsapp", postedAt)
-                postSynthetic("org.thoughtcrime.securesms", "offline-signal", postedAt + 1)
-                postSynthetic("com.whatsapp", "offline-whatsapp", postedAt)
+                postSynthetic("com.whatsapp", whatsappRaw, postedAt)
+                postSynthetic("org.thoughtcrime.securesms", signalRaw, postedAt + 1)
+                postSynthetic("com.whatsapp", whatsappRaw, postedAt)
                 postSynthetic("com.whatsapp", "before-upgrade", BridgeState.captureSince - 1)
                 postSynthetic("com.whatsapp", "unapproved-chat", postedAt + 2, "Other Chat")
             }
@@ -134,6 +136,10 @@ class RelayRecoveryTest {
             val signal = checkNotNull(bodies.poll(15, TimeUnit.SECONDS))
             assertTrue(whatsapp.contains("WhatsApp") && whatsapp.contains("offline-whatsapp"))
             assertTrue(signal.contains("Signal") && signal.contains("offline-signal"))
+            assertTrue(whatsapp.endsWith("\n\n**offline-whatsapp** ~~strike~~ `*literal*`"))
+            assertTrue(signal.endsWith("\n\n$signalRaw"))
+            assertFalse(whatsapp.startsWith("~~~"))
+            assertFalse(signal.endsWith("\n~~~"))
             await("Sent entry remained queued") { BridgeState.queuedCount == 0 }
             assertTrue("Service never reconnected", connections.get() >= 2)
 

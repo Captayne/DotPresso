@@ -1,6 +1,6 @@
 # DotPresso Connect for Android
 
-Version 0.4.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.5.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -120,10 +120,12 @@ does not implicitly enable every chat.
 
 The bridge reads Android MessagingStyle notifications and message-category text
 fallbacks. It skips grouped summary notifications and own MessagingStyle replies
-without a sender. Sender, chat, source and timestamp are included in a literal
-Markdown code block so notification text is not interpreted as image links or
-formatting by the existing receiver. If a body contains both supported closing
-fence styles, a backslash is added to a conflicting fence line.
+without a sender. Sender, chat, source and timestamp form a protected bold header.
+New notifications preserve Markdown without an outer code fence. WhatsApp emphasis
+and monospace are converted outside code/links/math; other providers retain their
+available text. A text-only guard neutralizes resource/page directives and raw
+controls for older Core releases. See [formatting and compatibility](../../docs/en/formatting.md).
+Already-stored outbox entries keep their original payload.
 
 The bridge uses the already authenticated Messenger apps. It does not sign in to
 Messenger accounts, read their databases, download attachments or fetch complete
@@ -177,7 +179,7 @@ Source files stay in the original working directory.
 
 Tests cover independent DP1 vectors and the Python decoder, a real local TLS-IRC
 exchange, existing Python-generated DPINV1 invitations, source/conversation
-consent rules, repeated histories, activation windows, literal message bodies and
+consent rules, repeated histories, activation windows, Messenger formatting and
 connection-light behavior when access is revoked or a required link is missing.
 The Android Lint task checks the application and manifest. These checks do not
 replace a hardware test of the keyboard, scanner, Android permissions and each

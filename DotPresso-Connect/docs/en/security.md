@@ -32,6 +32,16 @@ The current QR scanner is delegated to Google Play services. This dependency is
 not part of the published Connect implementation; see third-party notices.
 Paste and file import do not require that scanner.
 
+## Formatted notification text
+
+Android 0.5.0 preserves available Markdown and neutralizes image/resource/page
+directives plus raw printer controls before queueing notification text. The guard
+applies even in nested/code examples for compatibility with older parsers.
+Metadata is escaped independently. See [formatting scope and limits](formatting.md).
+Other IRC participants, the raw library/CLI and deliberately authored manual
+messages require receiver-side protection; Core 2.1.0 predates the new online filter.
+Existing outbox entries are not rewritten.
+
 ## What delivery does not guarantee
 
 - Android reconnects and drains its encrypted persistent outbox; see [delivery](delivery.md).

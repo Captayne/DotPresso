@@ -32,8 +32,8 @@ configured notification-to-IRC route is ready; it is not the Messenger account's
 online-presence indicator and not a printer receipt.
 
 WhatsApp, WhatsApp Business, Signal, Threema/Work/Libre and Telegram package
-families are recognized. Only actual WhatsApp text forwarding has a confirmed
-physical device/print test so far. Core QR/PIN invitation import was also confirmed
+families are recognized. Real WhatsApp and Signal text forwarding have user-confirmed
+physical print tests (4 and 5 December 2026 respectively). Core QR/PIN invitation import was also confirmed
 by the user in the maintainer handoff. Hidden previews, muted chats, foreground chats,
 app lock and provider-specific notification formats can affect available text.
 
@@ -59,3 +59,10 @@ unexpected failures. **Warteschlange** shows pending/uncertain entries. Explicit
 **Trennen** pauses sending; disable and save a Messenger rule to stop capture.
 Manual drafts clear after durable queue acceptance, not after a printing receipt.
 See [recovery, capacity and delivery limits](delivery.md).
+
+## Messenger formatting
+
+Newly captured messages preserve available Markdown without outer tildes. WhatsApp
+emphasis is translated; code, links and math are excluded from style conversion.
+See [formatting, safety and receiver compatibility](formatting.md). Messages you
+send inside another Messenger are not captured by this incoming-notification bridge.

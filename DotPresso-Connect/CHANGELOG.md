@@ -1,5 +1,17 @@
 # Changelog / Änderungen
 
+## Android 0.5.0 / transport unchanged at 0.2.0
+
+- Preserves available Messenger Markdown with a protected bold header and no outer
+  tilde fence. Converts WhatsApp emphasis/monospace while retaining code, links and
+  math during style conversion.
+- Text-only compatibility guard for images/resources, page directives, printer
+  control characters and metadata. Applies to new captures; stored outbox entries
+  retain their original payload. DP1/DPINV1 and Core source unchanged.
+- Vorhandene Messenger-Formatierung ohne äußeren Tildenrahmen; WhatsApp-Auszeichnungen
+  passend umsetzen. Gezielter Textschutz für ältere Core-Versionen. Bereits
+  vorgemerkte Texte bleiben erhalten.
+
 ## Android 0.4.0 / transport 0.2.0
 
 - Automatic reconnect with bounded backoff and network-change detection; encrypted,

@@ -34,6 +34,16 @@ Der QR-Scanner nutzt derzeit Google Play Services. Diese Fremdabhängigkeit geh�
 nicht zur veröffentlichten Connect-Implementierung; siehe Drittanbieterhinweise.
 Einfügen und Datei-Import benötigen diesen Scanner nicht.
 
+## Formatierter Benachrichtigungstext
+
+Android 0.5.0 erhält verfügbares Markdown und entschärft Bild-/Ressourcen-/
+Seitenanweisungen sowie rohe Drucker-Steuerzeichen vor dem Vormerken. Der Schutz
+gilt für ältere Parser auch in verschachtelten Blöcken und Codebeispielen.
+Metadaten werden separat maskiert. Siehe [Umfang und Grenzen](formatting.md).
+Andere IRC-Absender, rohe Bibliothek/CLI und bewusst verfasste manuelle Nachrichten
+brauchen Schutz am Empfänger. Core 2.1.0 hat den neuen Online-Filter noch nicht.
+Vorhandene Outbox-Texte werden nicht umgeschrieben.
+
 ## Grenzen der Zustellung
 
 - Android verbindet erneut und leert seine verschlüsselte dauerhafte Warteschlange;

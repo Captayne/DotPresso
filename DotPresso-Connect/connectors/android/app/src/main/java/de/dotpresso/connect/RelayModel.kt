@@ -57,13 +57,7 @@ class LiveMessageFilter(private val capacity: Int = 1024) {
 fun IncomingText.printableText(): String {
     val time = Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault())
         .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
-    fun singleLine(value: String) = value.replace('\r', ' ').replace('\n', ' ').take(200)
+    fun singleLine(value: String) = MessengerMarkdown.metadata(value)
     val who = if (sender == chat) singleLine(sender) else "${singleLine(sender)} · ${singleLine(chat)}"
-    val lines = ("${source.title} · $who · $time\n$text").replace("\r\n", "\n")
-        .replace('\r', '\n').lines()
-    // The existing receiver recognizes three-character fences, not variable-length fences.
-    val fence = if (lines.any { it.trimStart().startsWith("~~~") } &&
-        lines.none { it.trimStart().startsWith("```") }) "```" else "~~~"
-    val literal = lines.joinToString("\n") { if (it.trimStart().startsWith(fence)) "\\$it" else it }
-    return "$fence\n$literal\n$fence"
+    return "**${source.title} · $who · $time**\n\n${MessengerMarkdown.body(source, text)}"
 }

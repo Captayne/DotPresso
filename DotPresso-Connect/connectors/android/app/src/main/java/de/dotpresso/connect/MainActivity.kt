@@ -281,6 +281,7 @@ class MainActivity : Activity() {
         pageViews.add(scroll)
         label(content, "Nachrichten auswählen", 20f)
         label(content, "Deine Messenger bleiben wie gewohnt angemeldet. Connect leitet nur freigegebene Text-Benachrichtigungen an DotPresso weiter.")
+        label(content, "Textformatierung wird übernommen, sofern sie in der Benachrichtigung enthalten ist. Bildverweise werden zu Textplatzhaltern.")
         label(content, "Freigegebene Nachrichten werden verschlüsselt vorgemerkt, auch bei getrennter IRC-Verbindung. Nach dem Verbinden werden sie nachgeliefert. Zum Beenden der Erfassung die jeweilige Weiterleitung ausschalten und speichern.")
         label(content, "Ampeln für die Weiterleitung: Rot = nicht bereit, Gelb = Verbindung wird aufgebaut, Grün = online. Den Kontostatus zeigt die jeweilige Messenger-App.")
         accessStatus = label(content, "")

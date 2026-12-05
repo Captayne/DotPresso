@@ -52,16 +52,18 @@ class RelayModelTest {
         assertNull(Messenger.forPackage("com.unapproved.whatsapp"))
     }
 
-    @Test fun notificationTextIsWrappedAsLiteralFencedText() {
+    @Test fun notificationTextPreservesMarkdownWithoutAnOuterFence() {
         val printable = message(text = "# Heading\n![image](file:///private)\n\n**literal**").printableText()
-        assertTrue(printable.startsWith("~~~\n"))
-        assertTrue(printable.endsWith("\n~~~"))
-        assertTrue(printable.contains("\n**literal**\n"))
+        assertTrue(printable.startsWith("**WhatsApp · Alice · "))
+        assertFalse(printable.startsWith("~~~"))
+        assertFalse(printable.endsWith("\n~~~"))
+        assertTrue(printable.endsWith("\n**literal**"))
+        assertFalse(printable.contains("file:///private"))
     }
 
-    @Test fun chatContentCannotCloseItsSurroundingCodeFence() {
+    @Test fun userCodeFencesRemainAvailableAndResourcesAreNeutralized() {
         val printable = message(text = "~~~\n```\n![image](file:///private)").printableText()
-        assertEquals(2, printable.lines().count { it.trimStart().startsWith("~~~") })
-        assertTrue(printable.contains("\\~~~"))
+        assertEquals(1, printable.lines().count { it.trimStart().startsWith("~~~") })
+        assertTrue(printable.contains("\\[Bild: image\\]"))
     }
 }
