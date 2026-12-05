@@ -50,3 +50,12 @@ transport. You can implement the [open wire format](protocol.md) in other langua
 Core versions with quiet hours can retain received messages until printing is
 allowed again. Check the host's On-Air status and quiet-hours settings if Connect
 shows a successful send but no immediate print appears.
+
+
+## Reconnection and queued messages
+
+Android retains selected notifications while disconnected and reconnects after
+unexpected failures. **Warteschlange** shows pending/uncertain entries. Explicit
+**Trennen** pauses sending; disable and save a Messenger rule to stop capture.
+Manual drafts clear after durable queue acceptance, not after a printing receipt.
+See [recovery, capacity and delivery limits](delivery.md).

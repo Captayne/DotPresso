@@ -4,6 +4,7 @@
 package de.dotpresso.connect.transport
 
 import java.io.File
+import java.io.IOException
 import java.net.InetAddress
 import java.nio.file.Files
 import java.security.KeyStore
@@ -12,6 +13,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -116,7 +118,8 @@ class IrcClientTest {
 
             // More than one fragment keeps the first transfer active during the second call.
             val text = "Grüße vom Smartphone 🌍\n".repeat(30)
-            assertTrue(connection.send(text))
+            val finalMarkers = AtomicInteger()
+            assertTrue(connection.send(text) { finalMarkers.incrementAndGet() })
             assertFalse("A second submission during an active send must be rejected", connection.send(text))
             val first = checkNotNull(receipts.poll(5, TimeUnit.SECONDS)) { "Missing send receipt: $errors" }
             val firstWire = checkNotNull(wire.poll(5, TimeUnit.SECONDS))
@@ -124,6 +127,7 @@ class IrcClientTest {
             assertEquals(first.id, firstWire.id)
             assertEquals(first.parts, firstWire.parts)
             assertEquals(text, decrypt(firstWire.blob))
+            assertEquals("Exactly one final-write marker per message", 1, finalMarkers.get())
             assertNull("Unexpected duplicate message", wire.poll(200, TimeUnit.MILLISECONDS))
 
             // Intentionally sending identical text again is valid; no content/time heuristic drops it.
@@ -136,6 +140,11 @@ class IrcClientTest {
             assertNull("Unexpected third message", wire.poll(200, TimeUnit.MILLISECONDS))
             assertNull("Unexpected extra callback", receipts.poll())
             assertTrue("Client reported errors: $errors", errors.isEmpty())
+            // A failed durable commit must prevent the final fragment from reaching the wire.
+            assertTrue(connection.send("Must remain queued") { throw IOException("Journal unavailable") })
+            assertEquals("Journal unavailable", errors.poll(5, TimeUnit.SECONDS))
+            assertNull("Final fragment escaped a failed journal commit", wire.poll(200, TimeUnit.MILLISECONDS))
+            assertNull("Failed journal produced a receipt", receipts.poll())
             connection.close()
             peer.get(5, TimeUnit.SECONDS)
         } finally {

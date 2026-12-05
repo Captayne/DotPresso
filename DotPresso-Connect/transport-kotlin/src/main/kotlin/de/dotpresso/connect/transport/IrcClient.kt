@@ -29,12 +29,14 @@ class IrcClient(
     private val onError: (String) -> Unit = {}
 ) : AutoCloseable {
     private val sender = Executors.newSingleThreadExecutor()
+    private val heartbeat = Executors.newSingleThreadScheduledExecutor()
     private val lock = Any()
     private val sending = AtomicBoolean(false)
     private val started = AtomicBoolean(false)
     @Volatile private var running = true
     @Volatile private var ready = false
     @Volatile private var socket: Socket? = null
+    @Volatile private var rawSocket: Socket? = null
     private var writer: BufferedWriter? = null
     private var codec: Dp1Codec? = null
     private var lastDataLineAt = 0L // Accessed only by the sender executor.
@@ -48,6 +50,7 @@ class IrcClient(
                 codec = Dp1Codec(config.groupPassword, config.channel, config.options.maxMessageBytes)
                 if (!running) return@Thread
                 val raw = Socket()
+                rawSocket = raw
                 socket = raw
                 if (!running) { raw.close(); return@Thread }
                 raw.connect(InetSocketAddress(config.host, config.port), config.options.connectTimeoutMillis)
@@ -67,6 +70,14 @@ class IrcClient(
                     if (protocol.ready && !ready) {
                         ready = true
                         tls.soTimeout = config.options.idleTimeoutMillis
+                        val interval = minOf(30000L, (config.options.idleTimeoutMillis / 3L).coerceAtLeast(1L))
+                        heartbeat.scheduleAtFixedRate({
+                            if (running && ready) try { write("PING :DotPresso-Connect") }
+                            catch (error: Exception) {
+                                if (running) onError(error.message ?: "IRC heartbeat failed.")
+                                close()
+                            }
+                        }, interval, interval, TimeUnit.MILLISECONDS)
                         onState(ConnectionStatus(ConnectionState.READY, "Connected as ${protocol.nick} in ${config.channel}"))
                     }
                 }
@@ -78,12 +89,18 @@ class IrcClient(
                 try { socket?.close() } catch (_: IOException) {}
                 synchronized(lock) { writer = null }
                 sender.shutdownNow()
+                heartbeat.shutdownNow()
                 onState(ConnectionStatus(ConnectionState.DISCONNECTED, "Disconnected"))
             }
         }, "DotPresso-IRC").start()
     }
 
-    fun send(text: String): Boolean {
+    /**
+     * [beforeFinalWrite] runs on the sender thread before the last fragment can reach IRC.
+     * A durable outbox can journal an uncertain outcome here and remove it in [onSent].
+     * If journalling throws, the final fragment is not written. This is not a receiver ACK.
+     */
+    fun send(text: String, beforeFinalWrite: () -> Unit = {}): Boolean {
         if (!running || !ready || sender.isShutdown) return false
         if (!sending.compareAndSet(false, true)) return false
         return try {
@@ -92,13 +109,14 @@ class IrcClient(
                 val receipt = try {
                     val encoded = checkNotNull(codec).encode(text)
                     val parts = encoded.lines
-                    parts.forEach { part ->
+                    parts.forEachIndexed { index, part ->
                         if (lastDataLineAt != 0L) {
                             val delay = TimeUnit.MILLISECONDS.toNanos(config.options.sendPauseMillis) -
                                 (System.nanoTime() - lastDataLineAt)
                             if (delay > 0) TimeUnit.NANOSECONDS.sleep(delay)
                         }
-                        check(ready && running) { "Connection interrupted; the message was not retried." }
+                        check(ready && running) { "Connection interrupted." }
+                        if (index == parts.lastIndex) beforeFinalWrite()
                         write("PRIVMSG ${config.channel} :$part")
                         lastDataLineAt = System.nanoTime()
                     }
@@ -145,7 +163,11 @@ class IrcClient(
     override fun close() {
         running = false
         ready = false
-        try { socket?.close() } catch (_: IOException) {}
+        // Closing TLS directly can send close_notify and trigger Android's main-thread
+        // network guard. Abort the underlying TCP socket here; the reader's finally
+        // block disposes of TLS on its transport thread.
+        try { rawSocket?.close() } catch (_: IOException) {}
         sender.shutdownNow()
+        heartbeat.shutdownNow()
     }
 }

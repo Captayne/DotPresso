@@ -25,9 +25,9 @@ fun providerHealth(app: ProviderAppState, rule: SourceRule, accessGranted: Boole
     !rule.allChats && rule.chats.none { it.isNotBlank() } ->
         LinkHealth(StatusLight.RED, "Chat fehlt", "Es ist noch kein Chat freigegeben.")
     !accessGranted -> LinkHealth(StatusLight.RED, "Zugriff fehlt", "Bitte den Benachrichtigungszugriff für DotPresso Connect freigeben.")
-    irc == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, "IRC offline", "Bitte zuerst mit dem DotPresso-IRC-Kanal verbinden.")
+    irc == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, "IRC pausiert", "Zum Nachliefern mit dem DotPresso-IRC-Kanal verbinden. Freigegebene Benachrichtigungen werden lokal vorgemerkt.")
     listener == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, "Zugriff getrennt", "Der Android-Benachrichtigungsdienst ist nicht verbunden. Den Zugriff prüfen und die App erneut öffnen.")
     listener == LinkPhase.CONNECTING || irc == LinkPhase.CONNECTING ->
-        LinkHealth(StatusLight.AMBER, "Verbinde …", "Die Weiterleitung wird verbunden. Neue Nachrichten können danach übernommen werden.")
+        LinkHealth(StatusLight.AMBER, "Verbinde …", "Die Verbindung wird aufgebaut oder erneut versucht. Freigegebene Benachrichtigungen werden verschlüsselt vorgemerkt.")
     else -> LinkHealth(StatusLight.GREEN, "Online", "Die Weiterleitung ist bereit für neue Text-Benachrichtigungen aus freigegebenen Chats. Den Kontostatus zeigt die Messenger-App selbst.")
 }

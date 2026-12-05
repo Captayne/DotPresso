@@ -8,6 +8,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import de.dotpresso.connect.transport.IrcConfig
+import de.dotpresso.connect.transport.TransportOptions
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.KeyStore
@@ -22,7 +23,8 @@ data class AppConfig(
     val account: String = "", val accountPassword: String = "",
     val rules: Map<Messenger, SourceRule> = Messenger.entries.associateWith { SourceRule() }
 ) {
-    fun transport() = IrcConfig(host, port, nick, channel, groupPassword, account, accountPassword,
+    fun transport(options: TransportOptions = TransportOptions()) = IrcConfig(host, port, nick, channel, groupPassword, account, accountPassword,
+        options = options,
         clientName = "DotPresso Connect Android")
     override fun toString() = "AppConfig(redacted)"
 }
@@ -60,7 +62,9 @@ class ConfigStore(context: Context) {
         cipher.init(Cipher.ENCRYPT_MODE, key())
         cipher.updateAAD(aad)
         val encrypted = cipher.iv + cipher.doFinal(toJson(config).toString().toByteArray(Charsets.UTF_8))
-        preferences.edit().putString("encrypted", Base64.encodeToString(encrypted, Base64.NO_WRAP)).apply()
+        check(preferences.edit().putString("encrypted", Base64.encodeToString(encrypted, Base64.NO_WRAP)).commit()) {
+            "Settings could not be persisted."
+        }
     }
 
     private fun legacy(): AppConfig {

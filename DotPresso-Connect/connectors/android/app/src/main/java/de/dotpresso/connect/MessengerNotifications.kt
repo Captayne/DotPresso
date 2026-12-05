@@ -24,15 +24,18 @@ class MessengerNotifications : NotificationListenerService() {
         BridgeState.initialize(this)
         BridgeState.notificationState(LinkPhase.READY)
         BridgeState.addLog("Benachrichtigungszugriff ist aktiv.")
+        recoverVisible()
     }
 
     override fun onListenerDisconnected() {
+        if (current === this) current = null
         BridgeState.notificationState(LinkPhase.OFFLINE)
         BridgeState.addLog("Benachrichtigungszugriff wurde getrennt.")
         super.onListenerDisconnected()
     }
 
     override fun onDestroy() {
+        if (current === this) current = null
         BridgeState.notificationState(LinkPhase.OFFLINE)
         super.onDestroy()
     }
@@ -49,14 +52,38 @@ class MessengerNotifications : NotificationListenerService() {
             BridgeState.addLog(source.title + ": Benachrichtigung konnte nicht gelesen werden.")
             return
         }
-        BridgeState.filter.consume(messages, rule, BridgeState.liveSince).forEach { message ->
-            val accepted = ConnectionService.current?.submit(BridgeState.token(), message.printableText(),
-                source.title, "${message.sender} · ${message.chat}\n${message.text}") == true
-            if (!accepted) BridgeState.addLog("${source.title}: Keine sendebereite Verbindung oder Live-Warteschlange voll.")
-        }
+        messages.filter { it.timestamp >= maxOf(rule.enabledSince, BridgeState.captureSince) &&
+            it.text.isNotBlank() && rule.allows(it.chat) }
+            .forEach { message ->
+                val accepted = BridgeState.enqueue(message.printableText(), source.title,
+                    "${message.sender} · ${message.chat}\n${message.text}", message)
+                if (!accepted) BridgeState.addLog("${source.title}: Nicht übernommen. Einrichtung und Warteschlange prüfen.")
+            }
+    }
+
+    private fun recoverVisible() {
+        current = this
+        // Android exposes only currently visible notifications, not the Messenger's chat archive.
+        try { activeNotifications?.sortedBy { it.postTime }?.forEach(::onNotificationPosted) }
+        catch (_: Exception) { BridgeState.addLog("Sichtbare Benachrichtigungen konnten nicht erneut geprüft werden.") }
     }
 
     companion object {
+        private var current: MessengerNotifications? = null
+        fun recoverVisibleNotifications() { current?.recoverVisible() }
+        fun olderVisibleNotifications(): List<IncomingText> {
+            val listener = current ?: return emptyList()
+            return try {
+                listener.activeNotifications.orEmpty().flatMap { sbn ->
+                    val source = Messenger.forPackage(sbn.packageName) ?: return@flatMap emptyList()
+                    val rule = BridgeState.config.rules[source] ?: return@flatMap emptyList()
+                    if (!rule.enabled || sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0)
+                        return@flatMap emptyList()
+                    NotificationText.read(source, sbn).filter { it.timestamp < BridgeState.captureSince &&
+                        it.timestamp >= rule.enabledSince && rule.allows(it.chat) && it.text.isNotBlank() }
+                }.distinctBy { it.fingerprint() }.sortedBy { it.timestamp }
+            } catch (_: Exception) { emptyList() }
+        }
         fun ensureBound(context: Context) {
             val granted = NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
             if (!granted) {

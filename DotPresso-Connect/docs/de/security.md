@@ -13,8 +13,12 @@ Absender- und Chatnamen sind keine persönlichen digitalen Signaturen.
 Android speichert Einstellungen per AES-GCM mit einem Schlüssel aus Android
 Keystore. Sicherung und Geräteübertragung der Einstellungen sind ausgeschlossen.
 Einladungs-PIN und Gruppenpasswort sind von optionalen IRC-/SASL-Zugangsdaten
-getrennt. Die Bibliothek speichert keine Zugangsdaten auf Platte. Nachrichtenvorschau
-und kurze Live-Warteschlange bleiben im Prozessspeicher. Diagnoseprotokolle
+getrennt. Die Bibliothek speichert keine Zugangsdaten auf Platte. Android 0.4.0
+speichert Warteschlange, Nachrichtentexte, Vorschauen und Benachrichtigungsfingerabdrücke
+atomar per AES-GCM unter noBackupFilesDir mit eigenem Android-Keystore-Schlüssel.
+Gesendeter Verlauf bleibt im Prozessspeicher. Sicherung und Geräteübertragung sind
+ausgeschlossen. Deinstallation oder Löschen der App-Daten entfernt Warteschlange
+und Schlüssel. Diagnoseprotokolle
 enthalten keine Passwörter oder Nachrichtentexte. Auf Papier steht Klartext.
 
 ## Benachrichtigungszugriff
@@ -32,12 +36,16 @@ Einfügen und Datei-Import benötigen diesen Scanner nicht.
 
 ## Grenzen der Zustellung
 
-- Keine Offline-Speicherung, automatische Neuverbindung oder automatische Wiederholung.
+- Android verbindet erneut und leert seine verschlüsselte dauerhafte Warteschlange;
+  siehe [Nachlieferung](delivery.md). Bibliothek und CLI bleiben Einzelverbindungen.
 - Wiederholt angezeigte Benachrichtigungsverläufe werden anhand Quelle, Unterhaltung,
   Absender, Text und Zeitstempel gefiltert. Sie ersetzen keine vollständige Chat-API.
-- Das Schreiben an IRC wird nicht vom Empfänger oder Drucker quittiert. Ein nach
-  einigen Fragmenten abgebrochener Transfer hat einen unklaren Zustellstatus.
-  Deshalb nicht ungeprüft erneut senden.
+- IRC-Schreibvorgänge werden weder vom Empfänger noch vom Drucker quittiert.
+  Vor dem letzten Fragment abgebrochene Sendungen werden automatisch wiederholt.
+  Vor dessen Schreibversuch wird der unklare Zustand dauerhaft gespeichert.
+  Nur der erfolgreiche Schreib-Callback entfernt den Eintrag. Bleibt sein Status
+  unklar, ist vor Wiederholung eine Nutzerprüfung nötig. Ein erfolgreicher
+  Socket-Schreibvorgang beweist weiterhin keinen Empfang und keinen Ausdruck.
 - Mehrere unabhängige On-Air-Empfänger können dieselbe Nachricht jeweils drucken.
 - Verborgene Vorschauen, App-Sperren und fehlende Benachrichtigungen begrenzen Inhalte.
 

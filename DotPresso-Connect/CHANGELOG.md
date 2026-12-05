@@ -1,5 +1,18 @@
 # Changelog / Änderungen
 
+## Android 0.4.0 / transport 0.2.0
+
+- Automatic reconnect with bounded backoff and network-change detection; encrypted,
+  atomic persistent outbox for notifications and manual messages. Visible Android
+  notifications can be recovered; persisted fingerprints prevent history replays.
+  Explicit Disconnect pauses sending; source rules control capture.
+- Final-fragment journal callback and IRC heartbeat in the reusable transport.
+  Uncertain writes require review; changed destinations and revoked rules are held.
+  DP1/DPINV1 and the proprietary Windows Core remain unchanged.
+- Automatische Wiederverbindung, verschlüsselte dauerhafte Warteschlange,
+  Nachlieferung und wiederanlauffester Duplikatfilter. Unklare Sendungen benötigen
+  Prüfung. Trennen pausiert das Senden; Messenger-Auswahl steuert die Erfassung.
+
 ## Android 0.3.1
 
 - DotPresso Windows host information, product promotion and public repository,

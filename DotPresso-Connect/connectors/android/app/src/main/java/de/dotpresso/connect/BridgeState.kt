@@ -12,7 +12,6 @@ import java.time.format.DateTimeFormatter
 data class HistoryItem(val title: String, val text: String, val time: Long, val id: String)
 sealed class BridgeEvent {
     data object Changed : BridgeEvent()
-    data class SendFinished(val token: Long, val success: Boolean) : BridgeEvent()
 }
 
 /** All state mutations and listener callbacks run on the main looper. No history is persisted. */
@@ -31,12 +30,16 @@ object BridgeState {
     var notificationPhase = LinkPhase.OFFLINE
         private set
     private var notificationAttempt = 0
-    var liveSince = Long.MAX_VALUE
+    var outbox: DurableOutbox? = null
+        private set
+    var outboxError: String? = null
+        private set
+    var captureSince = Long.MAX_VALUE
+        private set
+    val queuedCount: Int get() = outbox?.snapshot()?.size ?: 0
+    val uncertainCount: Int get() = outbox?.snapshot()?.count { it.state == DeliveryState.UNCERTAIN } ?: 0
     val log = ArrayDeque<String>()
     val history = ArrayDeque<HistoryItem>()
-    val completed = linkedMapOf<Long, Boolean>()
-    val filter = LiveMessageFilter()
-    private var nextToken = 0L
 
     fun initialize(context: Context) {
         if (store != null) return
@@ -44,15 +47,56 @@ object BridgeState {
         try { config = checkNotNull(store).load() } catch (_: Exception) {
             addLog("Gespeicherte Zugangsdaten konnten nicht geöffnet werden. Bitte erneut eingeben.")
         }
+        try {
+            val session = context.getSharedPreferences("connect-session", Context.MODE_PRIVATE)
+            captureSince = session.getLong("capture-since", 0).takeIf { it > 0 } ?: System.currentTimeMillis().also {
+                check(session.edit().putLong("capture-since", it).commit())
+            }
+            val storage = OutboxStore(context.applicationContext)
+            outbox = DurableOutbox(storage::load, storage::save)
+        } catch (_: Exception) {
+            outboxError = "Warteschlange konnte nicht geöffnet werden. Gespeicherte Nachrichten bleiben unangetastet."
+            addLog(checkNotNull(outboxError))
+        }
     }
 
     fun save(value: AppConfig) {
         checkNotNull(store).save(value)
         config = value
         changed()
+        ConnectionService.current?.requestPump()
     }
 
-    fun token(): Long = ++nextToken
+    fun enqueue(text: String, title: String, preview: String = text,
+                incoming: IncomingText? = null): Boolean {
+        if (text.isBlank() || text.toByteArray(Charsets.UTF_8).size > 32768) return false
+        if (incoming != null) {
+            val rule = config.rules[incoming.source] ?: return false
+            if (!rule.allows(incoming.chat) || incoming.timestamp < rule.enabledSince) return false
+        }
+        try { config.transport().validate() } catch (_: IllegalArgumentException) { return false }
+        val queue = outbox ?: return false
+        return try {
+            when (queue.enqueue(OutboxItem(DurableOutbox.id(), config.outboxRoute(), text, title,
+                preview.take(4000), incoming?.timestamp ?: System.currentTimeMillis(),
+                incoming?.fingerprint().orEmpty(), incoming?.source?.name.orEmpty(), incoming?.chat.orEmpty()))) {
+                EnqueueResult.FULL -> {
+                    addLog("Warteschlange voll (höchstens 500 Nachrichten / 4 MiB). Nachricht nicht übernommen.")
+                    false
+                }
+                EnqueueResult.STORED -> {
+                    addLog("$title: Verschlüsselt vorgemerkt · $queuedCount wartend")
+                    ConnectionService.current?.requestPump()
+                    true
+                }
+                EnqueueResult.DUPLICATE -> true
+            }
+        } catch (_: Exception) {
+            addLog("Nachricht konnte nicht sicher gespeichert werden und wurde nicht übernommen.")
+            false
+        }
+    }
+
     fun listen(listener: (BridgeEvent) -> Unit) { listeners.add(listener) }
     fun remove(listener: (BridgeEvent) -> Unit) { listeners.remove(listener) }
     fun emit(event: BridgeEvent) { listeners.toList().forEach { it(event) } }
@@ -68,12 +112,6 @@ object BridgeState {
                 addLog("Benachrichtigungszugriff konnte nicht verbunden werden. Bitte die Android-Freigabe prüfen.")
             }
         }, 15000)
-    }
-
-    fun finishSend(token: Long, success: Boolean) {
-        completed[token] = success
-        while (completed.size > 100) completed.remove(completed.keys.first())
-        emit(BridgeEvent.SendFinished(token, success))
     }
 
     fun addLog(message: String) {

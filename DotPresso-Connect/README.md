@@ -34,7 +34,7 @@ needs no Core source to build, test or send messages.
 4. On Android, grant notification access and explicitly select the Messenger and
    chats to forward. Sources are off by default.
 
-The Android source is version **0.3.1**; the transport library is **0.1.1**.
+The Android source is version **0.4.0**; the transport library is **0.2.0**.
 The first actual WhatsApp notification-to-printer test succeeded on the Samsung
 S26 Ultra on 4 December 2026. The user also confirmed Core QR/PIN invitation import through the maintainer
 handoff. Other Messenger notification formats still need their individual device checks. See [delivery limits and security](docs/en/security.md).
@@ -49,7 +49,7 @@ retain their own licenses.
 Public source: [DotPresso-Connect](https://github.com/Captayne/DotPresso/tree/main/DotPresso-Connect).
 
 See [contributing](CONTRIBUTING.md), [third-party dependencies](THIRD-PARTY-NOTICES.md)
-and the [changelog](CHANGELOG.md). Offline delivery remains deferred.
+and the [changelog](CHANGELOG.md). Android reconnects automatically and keeps an encrypted persistent outbox. See [recovery and delivery](docs/en/delivery.md).
 
 ## Contact
 

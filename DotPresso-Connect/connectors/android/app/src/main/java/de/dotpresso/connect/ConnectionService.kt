@@ -10,21 +10,42 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import de.dotpresso.connect.transport.ConnectionState
 import de.dotpresso.connect.transport.IrcClient
+import de.dotpresso.connect.transport.TransportOptions
 
-/** A user-started, visible messaging session. The queue exists only while connected. */
+/** A user-started, visible relay session. Unexpected failures reconnect; explicit Stop does not. */
 class ConnectionService : Service() {
-    private data class Request(val token: Long, val text: String, val title: String, val preview: String)
     private var client: IrcClient? = null
     private var generation = 0
-    private val pending = ArrayDeque<Request>()
-    private var active: Request? = null
+    private var active: OutboxItem? = null
     private var config = AppConfig()
     private var sentCount = 0
+    private var wanted = false
+    private var retry: Runnable? = null
+    private val backoff = ReconnectBackoff()
+    private var networkRegistered = false
+    val hasActiveSend: Boolean get() = active != null
+    private val networks = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            BridgeState.handler.post {
+                if (wanted && retry != null) {
+                    cancelRetry()
+                    connect()
+                }
+            }
+        }
+        override fun onLost(network: Network) {
+            BridgeState.handler.post {
+                if (wanted && client != null) recover("Netzwerkverbindung unterbrochen.")
+            }
+        }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -32,101 +53,131 @@ class ConnectionService : Service() {
         super.onCreate()
         BridgeState.initialize(this)
         current = this
-        val channel = NotificationChannel(CHANNEL, "DotPresso-Verbindung", NotificationManager.IMPORTANCE_LOW)
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL, "DotPresso-Verbindung", NotificationManager.IMPORTANCE_LOW))
         val notification = notification("Verbindung wird vorbereitet …")
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(NOTIFICATION, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING)
         } else startForeground(NOTIFICATION, notification)
+        try {
+            getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(networks)
+            networkRegistered = true
+        } catch (_: Exception) { /* Timed reconnect still works without network callbacks. */ }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == STOP) {
-            stopSelf()
+            stopExplicitly()
             return START_NOT_STICKY
         }
-        if (intent?.action == CONNECT && client == null) {
+        if (!wanted && (intent?.action == CONNECT || sessionPreferences(this).getBoolean("wanted", false))) {
             config = pendingConfig ?: BridgeState.config
             pendingConfig = null
+            try { config.transport().validate() } catch (_: IllegalArgumentException) {
+                BridgeState.connectionError = "Verbindungseinstellungen sind unvollständig oder ungültig."
+                BridgeState.addLog(checkNotNull(BridgeState.connectionError))
+                stopExplicitly()
+                return START_NOT_STICKY
+            }
+            if (BridgeState.outbox == null) {
+                BridgeState.connectionError = BridgeState.outboxError
+                stopExplicitly()
+                return START_NOT_STICKY
+            }
+            wanted = true
+            sessionPreferences(this).edit().putBoolean("wanted", true).commit()
             connect()
         }
-        return START_NOT_STICKY
+        if (!wanted) stopSelf()
+        return if (wanted) START_STICKY else START_NOT_STICKY
     }
 
     private fun connect() {
+        if (!wanted) return
+        cancelRetry()
         val session = ++generation
-        try { config.transport().validate() } catch (_: IllegalArgumentException) {
-            BridgeState.connectionError = "Verbindungseinstellungen sind unvollständig oder ungültig."
-            BridgeState.addLog(checkNotNull(BridgeState.connectionError))
-            stopSelf()
-            return
-        }
+        client?.close()
+        active = null
         BridgeState.connecting = true
         BridgeState.ready = false
-        BridgeState.liveSince = Long.MAX_VALUE
         BridgeState.status = "Verbinde mit ${config.name} …"
         BridgeState.changed()
-        client = IrcClient(config.transport(),
+        val transport = config.transport(TransportOptions(idleTimeoutMillis = 90000))
+        client = IrcClient(transport,
             onState = { state -> BridgeState.handler.post {
-                if (session != generation) return@post
-                BridgeState.ready = state.isReady
-                BridgeState.connecting = state.state == ConnectionState.CONNECTING
-                BridgeState.status = when (state.state) {
-                    ConnectionState.CONNECTING -> "Verbinde mit ${config.name} …"
-                    ConnectionState.READY -> "Verbunden · ${config.name}"
-                    ConnectionState.DISCONNECTED -> "Nicht verbunden"
+                if (session != generation || !wanted) return@post
+                if (state.state == ConnectionState.READY) {
+                    BridgeState.ready = true
+                    BridgeState.connecting = false
+                    BridgeState.connectionError = null
+                    BridgeState.status = "Verbunden · ${config.name}"
+                    backoff.reset()
+                    BridgeState.addLog(state.message)
+                    MessengerNotifications.recoverVisibleNotifications()
+                    requestPump()
+                } else if (state.state == ConnectionState.DISCONNECTED) {
+                    recover("Der IRC-Server hat die Verbindung geschlossen.")
                 }
-                if (state.isReady) BridgeState.liveSince = System.currentTimeMillis()
-                BridgeState.addLog(state.message)
                 updateNotification()
-                if (state.state == ConnectionState.DISCONNECTED) stopSelf()
             } },
             onSent = { receipt -> BridgeState.handler.post {
-                if (session != generation) return@post
+                if (session != generation || !wanted) return@post
                 val done = active ?: return@post
+                try { checkNotNull(BridgeState.outbox).complete(done.id) }
+                catch (_: Exception) {
+                    recover("Sendung geschrieben, Abschluss konnte nicht gespeichert werden. Status bleibt unklar.")
+                    return@post
+                }
                 active = null
                 ++sentCount
                 BridgeState.addHistory(HistoryItem(done.title, done.preview, System.currentTimeMillis(), receipt.id))
                 BridgeState.addLog("${done.title}: An IRC gesendet · ID ${receipt.id} · ${receipt.parts} Teile")
-                BridgeState.finishSend(done.token, true)
                 updateNotification()
-                pump()
+                requestPump()
             } },
             onError = { error -> BridgeState.handler.post {
-                if (session != generation) return@post
-                BridgeState.connectionError = error
-                BridgeState.ready = false
-                BridgeState.connecting = false
-                BridgeState.liveSince = Long.MAX_VALUE
-                BridgeState.status = "Nicht verbunden"
-                BridgeState.addLog("Verbindungsfehler: $error")
-                stopSelf()
+                if (session == generation && wanted) recover(error)
             } })
         client?.connect()
+        updateNotification()
     }
 
-    fun submit(token: Long, text: String, title: String, preview: String = text): Boolean {
-        if (!BridgeState.ready || pending.size >= 100 || text.isBlank() ||
-            text.toByteArray(Charsets.UTF_8).size > config.transport().options.maxMessageBytes) return false
-        pending.addLast(Request(token, text, title, preview))
-        pump()
-        return true
+    private fun recover(error: String) {
+        if (!wanted || retry != null) return
+        ++generation
+        client?.close()
+        client = null
+        active = null
+        BridgeState.connectionError = error
+        BridgeState.ready = false
+        BridgeState.connecting = true
+        val delay = backoff.nextMillis()
+        BridgeState.status = "Erneuter Versuch in ${delay / 1000} s"
+        BridgeState.addLog("Verbindung unterbrochen: $error · ${BridgeState.status}")
+        if (BridgeState.uncertainCount > 0) {
+            BridgeState.addLog("Sendestatus unklar: Diese Nachricht wird zur Vermeidung von Doppeldruck zurückgehalten. Warteschlange prüfen.")
+        }
+        retry = Runnable { retry = null; connect() }.also { BridgeState.handler.postDelayed(it, delay) }
+        updateNotification()
     }
 
-    private fun pump() {
-        if (active != null || !BridgeState.ready || pending.isEmpty()) return
-        val next = pending.removeFirst()
+    private fun cancelRetry() {
+        retry?.let(BridgeState.handler::removeCallbacks)
+        retry = null
+    }
+
+    /** One outstanding send; uncertain, changed-target and revoked entries remain held for review. */
+    fun requestPump() {
+        updateNotification()
+        if (!wanted || !BridgeState.ready || active != null) return
+        val queue = BridgeState.outbox ?: return
+        val next = queue.snapshot().firstOrNull {
+            it.state == DeliveryState.WAITING && it.allowedBy(config) && it.allowedBy(BridgeState.config)
+        } ?: return
         active = next
-        if (client?.send(next.text) != true) {
+        if (client?.send(next.text, beforeFinalWrite = { queue.beforeFinalWrite(next.id) }) != true) {
             active = null
-            BridgeState.finishSend(next.token, false)
-            BridgeState.connectionError = "Senden war nicht möglich. Die Nachricht wird nicht automatisch wiederholt."
-            BridgeState.ready = false
-            BridgeState.connecting = false
-            BridgeState.liveSince = Long.MAX_VALUE
-            BridgeState.status = "Nicht verbunden"
-            BridgeState.addLog(checkNotNull(BridgeState.connectionError))
-            stopSelf()
+            recover("Die Verbindung ist nicht mehr sendebereit. Nachricht bleibt vorgemerkt.")
         }
     }
 
@@ -143,23 +194,28 @@ class ConnectionService : Service() {
 
     private fun updateNotification() {
         getSystemService(NotificationManager::class.java).notify(NOTIFICATION,
-            notification("${BridgeState.status} · $sentCount gesendet"))
+            notification("${BridgeState.status} · ${BridgeState.queuedCount} wartend · $sentCount gesendet"))
+        BridgeState.changed()
+    }
+
+    private fun stopExplicitly() {
+        wanted = false
+        sessionPreferences(this).edit().putBoolean("wanted", false).commit()
+        stopSelf()
     }
 
     override fun onDestroy() {
+        wanted = false
+        cancelRetry()
         ++generation
         client?.close()
         client = null
-        (listOfNotNull(active) + pending.toList()).forEach {
-            BridgeState.finishSend(it.token, false)
-        }
-        pending.clear()
         active = null
+        if (networkRegistered) getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networks)
         if (current === this) current = null
         pendingConfig = null
         BridgeState.ready = false
         BridgeState.connecting = false
-        BridgeState.liveSince = Long.MAX_VALUE
         BridgeState.status = "Nicht verbunden"
         BridgeState.changed()
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -174,6 +230,8 @@ class ConnectionService : Service() {
         private var pendingConfig: AppConfig? = null
         var current: ConnectionService? = null
             private set
+        private fun sessionPreferences(context: Context) = context.getSharedPreferences("connect-session", Context.MODE_PRIVATE)
+
         fun start(context: Context, config: AppConfig) {
             check(current == null && !BridgeState.connecting) { "A connection is already active." }
             pendingConfig = config
@@ -192,7 +250,10 @@ class ConnectionService : Service() {
                 throw e
             }
         }
+
         fun stop(context: Context) {
+            sessionPreferences(context).edit().putBoolean("wanted", false).commit()
+            current?.wanted = false
             context.stopService(Intent(context, ConnectionService::class.java))
             if (current == null) {
                 pendingConfig = null

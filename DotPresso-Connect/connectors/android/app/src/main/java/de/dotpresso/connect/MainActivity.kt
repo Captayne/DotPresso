@@ -49,6 +49,7 @@ class MainActivity : Activity() {
     private lateinit var providerOverview: LinearLayout
     private lateinit var tabRow: LinearLayout
     private lateinit var protocolToggle: Button
+    private lateinit var queueButton: Button
     private lateinit var pages: FrameLayout
     private lateinit var status: TextView
     private lateinit var ircDot: View
@@ -73,15 +74,10 @@ class MainActivity : Activity() {
     private val overviewIndicators = linkedMapOf<Messenger, ConnectionIndicator>()
     private var keyboardVisible = false
     private var selectedTab = 0
-    private var pendingToken = 0L
-    private var pendingDraft: String? = null
     private var pendingPermissionConfig: AppConfig? = null
     private var shownHistoryCount = -1
     private var shownHistoryId = ""
-    private val listener: (BridgeEvent) -> Unit = { event ->
-        if (event is BridgeEvent.SendFinished) finishManualSend(event.token, event.success)
-        render()
-    }
+    private val listener: (BridgeEvent) -> Unit = { render() }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -142,6 +138,7 @@ class MainActivity : Activity() {
             if (::providerOverview.isInitialized) providerOverview.visibility = if (keyboardVisible) View.GONE else View.VISIBLE
             if (::tabRow.isInitialized) tabRow.visibility = if (compact || typingMessage) View.GONE else View.VISIBLE
             if (::protocolToggle.isInitialized) protocolToggle.visibility = if (typingMessage) View.GONE else View.VISIBLE
+            if (::queueButton.isInitialized) queueButton.visibility = if (typingMessage) View.GONE else View.VISIBLE
             if (::chatPage.isInitialized) chatPage.post {
                 fitComposer()
                 scrollConversationToEnd()
@@ -216,8 +213,6 @@ class MainActivity : Activity() {
         buildSetup()
         pageViews.forEach { pages.addView(it, FrameLayout.LayoutParams(-1, -1)) }
         message.setText(savedInstanceState?.getString("draft").orEmpty())
-        pendingToken = savedInstanceState?.getLong("pendingToken") ?: 0
-        pendingDraft = savedInstanceState?.getString("pendingDraft")
         selectTab(savedInstanceState?.getInt("tab") ?: 0)
         if (savedInstanceState == null) acceptIntent(intent)
         render()
@@ -227,6 +222,9 @@ class MainActivity : Activity() {
         val page = column().apply { setPadding(dp(12), 0, dp(12), dp(8)) }
         chatPage = page
         pageViews.add(page)
+        queueButton = button(page, "Warteschlange") { showQueue() }.apply {
+            textSize = 12f; minHeight = 0; minimumHeight = 0
+        }
         val viewport = FrameLayout(this)
         page.addView(viewport, LinearLayout.LayoutParams(-1, 0, 1f))
         history = column()
@@ -262,7 +260,8 @@ class MainActivity : Activity() {
     private fun fitComposer() {
         if (!::message.isInitialized || chatPage.height == 0) return
         val available = chatPage.height - chatPage.paddingTop - chatPage.paddingBottom -
-            if (protocolToggle.visibility == View.VISIBLE) protocolToggle.height else 0
+            (if (protocolToggle.visibility == View.VISIBLE) protocolToggle.height else 0) -
+            (if (queueButton.visibility == View.VISIBLE) queueButton.height else 0)
         val cap = minOf(dp(200), maxOf(dp(48), (available * 0.45f).toInt()))
         val padding = message.compoundPaddingTop + message.compoundPaddingBottom
         val lines = ((cap - padding) / message.lineHeight.coerceAtLeast(1)).coerceAtLeast(1)
@@ -282,6 +281,7 @@ class MainActivity : Activity() {
         pageViews.add(scroll)
         label(content, "Nachrichten auswählen", 20f)
         label(content, "Deine Messenger bleiben wie gewohnt angemeldet. Connect leitet nur freigegebene Text-Benachrichtigungen an DotPresso weiter.")
+        label(content, "Freigegebene Nachrichten werden verschlüsselt vorgemerkt, auch bei getrennter IRC-Verbindung. Nach dem Verbinden werden sie nachgeliefert. Zum Beenden der Erfassung die jeweilige Weiterleitung ausschalten und speichern.")
         label(content, "Ampeln für die Weiterleitung: Rot = nicht bereit, Gelb = Verbindung wird aufgebaut, Grün = online. Den Kontostatus zeigt die jeweilige Messenger-App.")
         accessStatus = label(content, "")
         button(content, "Benachrichtigungszugriff freigeben") {
@@ -424,25 +424,83 @@ class MainActivity : Activity() {
     }
 
     private fun sendManual() {
-        if (pendingToken != 0L) return
         val text = message.text.toString()
         if (text.isBlank()) return
-        pendingToken = BridgeState.token()
-        pendingDraft = text
-        if (ConnectionService.current?.submit(pendingToken, text, "Du") != true) {
-            pendingToken = 0
-            pendingDraft = null
-            toast("Bitte zuerst verbinden. Eine Nachricht darf höchstens 32 KiB UTF-8-Text enthalten.")
+        if (BridgeState.enqueue(text, "Du")) {
+            message.text.clear()
+            toast("Sicher vorgemerkt. Die Nachricht wird bei bestehender Verbindung gesendet.")
+        } else {
+            toast("Nicht vorgemerkt. Einrichtung, Warteschlange und die Grenze von 32 KiB UTF-8 prüfen. Dein Entwurf bleibt erhalten.")
         }
         render()
     }
 
-    private fun finishManualSend(token: Long, success: Boolean) {
-        if (token != pendingToken) return
-        if (success && message.text.toString() == pendingDraft) message.text.clear()
-        pendingToken = 0
-        pendingDraft = null
-        if (!success) toast("Nicht gesendet. Dein Entwurf bleibt erhalten.")
+    private fun showQueue() {
+        val queue = BridgeState.outbox
+        if (queue == null) {
+            AlertDialog.Builder(this).setTitle("Warteschlange")
+                .setMessage(BridgeState.outboxError ?: "Warteschlange ist nicht verfügbar.")
+                .setPositiveButton("OK", null).show()
+            return
+        }
+        val items = queue.snapshot()
+        val uncertain = items.count { it.state == DeliveryState.UNCERTAIN }
+        val held = items.count { !it.allowedBy(BridgeState.config) }
+        val explanation = "${items.size} Nachrichten gespeichert.\n$uncertain mit unklarem Sendestatus.\n" +
+            "$held durch andere Ziele oder geänderte Messenger-Freigaben zurückgehalten.\n\n" +
+            "Wartende Nachrichten werden automatisch nachgeliefert. Bei unklarem Status könnte die Nachricht bereits angekommen sein. " +
+            "Bitte zuerst auf der Windows-Seite prüfen. Eine erneute Freigabe kann doppelt drucken.\n\n" +
+            "„Trennen“ pausiert das Senden. Ausgewählte Messenger werden weiter lokal gesammelt."
+        val dialog = AlertDialog.Builder(this).setTitle("Verschlüsselte Warteschlange")
+            .setMessage(explanation).setPositiveButton("Schließen", null)
+        if (uncertain > 0) dialog.setNeutralButton("Unklare erneut freigeben") { _, _ ->
+            changeQueue("Unklare Sendungen erneut freigeben?", "Bereits angekommene Nachrichten könnten doppelt gedruckt werden.") {
+                queue.retryUncertain()
+            }
+        } else dialog.setNeutralButton("Ältere prüfen …") { _, _ -> reviewOlderNotifications() }
+        if (items.isNotEmpty()) dialog.setNegativeButton("Alle verwerfen …") { _, _ ->
+            changeQueue("Gespeicherte Nachrichten verwerfen?", "Alle ${items.size} vorgemerkten Nachrichten werden auf diesem Gerät gelöscht.") {
+                queue.discard()
+            }
+        }
+        dialog.show()
+    }
+
+    private fun reviewOlderNotifications() {
+        val older = MessengerNotifications.olderVisibleNotifications()
+        if (older.isEmpty()) {
+            toast("Keine älteren, noch sichtbaren und freigegebenen Benachrichtigungen verfügbar.")
+            return
+        }
+        val selected = BooleanArray(older.size)
+        val labels = older.map {
+            val time = Instant.ofEpochMilli(it.timestamp).atZone(ZoneId.systemDefault())
+                .format(DateTimeFormatter.ofPattern("dd.MM. HH:mm"))
+            "${it.source.title} · $time · ${it.sender}\n${it.chat}: ${it.text.take(160)}"
+        }.toTypedArray()
+        AlertDialog.Builder(this).setTitle("Ältere Nachrichten könnten schon gedruckt sein")
+            .setMultiChoiceItems(labels, selected) { _, index, checked -> selected[index] = checked }
+            .setNegativeButton("Abbrechen", null).setPositiveButton("Auswahl nachholen") { _, _ ->
+                var accepted = 0
+                older.forEachIndexed { index, item ->
+                    if (selected[index] && BridgeState.enqueue(item.printableText(), item.source.title,
+                        "${item.sender} · ${item.chat}\n${item.text}", item)) accepted++
+                }
+                toast("$accepted ausgewählte Nachrichten übernommen. Bereits gesendete könnten erneut drucken.")
+            }.show()
+    }
+
+    private fun changeQueue(title: String, detail: String, action: () -> Unit) {
+        AlertDialog.Builder(this).setTitle(title).setMessage(detail)
+            .setNegativeButton("Abbrechen", null).setPositiveButton("Bestätigen") { _, _ ->
+                if (ConnectionService.current?.hasActiveSend == true) {
+                    toast("Bitte die laufende Sendung abwarten oder zuerst trennen.")
+                } else try {
+                    action()
+                    BridgeState.changed()
+                    ConnectionService.current?.requestPump()
+                } catch (_: Exception) { toast("Warteschlange konnte nicht sicher geändert werden.") }
+            }.show()
     }
 
     private fun selectTab(index: Int, hideKeyboard: Boolean = false) {
@@ -481,7 +539,10 @@ class MainActivity : Activity() {
             overviewIndicators.getValue(source).update(sourceHealth)
         }
         connect.text = if (BridgeState.ready || BridgeState.connecting) "Trennen" else "Verbinden"
-        send.isEnabled = BridgeState.ready && pendingToken == 0L
+        send.isEnabled = BridgeState.outbox != null
+        send.text = if (BridgeState.ready) "Senden" else "Vormerken"
+        queueButton.text = "Warteschlange · ${BridgeState.queuedCount} offen" +
+            if (BridgeState.uncertainCount > 0) " · ${BridgeState.uncertainCount} prüfen" else ""
         accessStatus.text = if (!NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName))
             "Benachrichtigungszugriff: noch nicht freigegeben" else when (BridgeState.notificationPhase) {
                 LinkPhase.READY -> "Benachrichtigungszugriff: verbunden"
@@ -636,18 +697,12 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         BridgeState.listen(listener)
-        BridgeState.completed[pendingToken]?.let { finishManualSend(pendingToken, it) }
-        if (pendingToken != 0L && !BridgeState.ready && !BridgeState.connecting && ConnectionService.current == null) {
-            pendingToken = 0; pendingDraft = null
-        }
         render()
     }
     override fun onResume() { super.onResume(); MessengerNotifications.ensureBound(this); render() }
     override fun onStop() { BridgeState.remove(listener); super.onStop() }
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("draft", message.text.toString())
-        outState.putLong("pendingToken", pendingToken)
-        outState.putString("pendingDraft", pendingDraft)
         outState.putInt("tab", selectedTab)
         super.onSaveInstanceState(outState)
     }

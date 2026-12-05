@@ -1,6 +1,6 @@
 # DotPresso Connect for Android
 
-Version 0.3.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.4.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -64,10 +64,10 @@ The connection belongs to a visible foreground messaging service, so changing
 tabs, rotating the screen or leaving the activity does not close it. Use
 **Trennen (Disconnect)** in the app or ongoing notification to stop it.
 
-Credentials are stored locally using AES-GCM and Android Keystore. Preference
-backups and device transfers are excluded. Message previews and the short live
-send queue stay in memory and are not written to storage. Diagnostic logs do not
-include passwords or message bodies.
+Credentials and the persistent outbox use AES-GCM and separate Android Keystore
+keys. Backups and device transfers are excluded. Sent history stays in memory;
+pending bodies/previews and duplicate fingerprints are encrypted on disk.
+Diagnostic logs do not include passwords or message bodies.
 
 ## Connect to DotPresso
 
@@ -133,13 +133,17 @@ each Messenger/version; an enabled package is not proof of complete API coverage
 
 ## Delivery behavior
 
-- Forwarding starts with new messages after connection/source-rule activation.
-- Repeated notification histories are filtered using source, conversation,
-  sender, text and timestamp. Identical text with a new timestamp is allowed.
-- A bounded, in-memory queue serializes live notifications. The transport applies
-  its flood-control delay across messages as well as fragments.
-- There is no offline storage, automatic reconnect or resend. Restart the
-  connection manually after a failure.
+- Selected notifications since source-rule activation are captured even while IRC is offline.
+- Repeated histories are filtered using persisted fingerprints (source, conversation,
+  sender, text and timestamp). Identical text with a new timestamp is allowed.
+- A bounded, encrypted persistent queue serializes notifications and manual messages.
+  Unexpected failures reconnect after 5, 10, 20, 30 and then 60 seconds; network
+  availability can trigger an earlier retry. Android uses a 90-second read timeout
+  and the shared transport sends client PINGs.
+- Explicit Disconnect cancels retries; capture continues for saved Messenger rules.
+  Connect again to drain the queue, or disable/save a source to stop its capture.
+- Uncertain final writes require review in **Warteschlange**. Changed destinations
+  and revoked Messenger rules hold queued messages. See [delivery details](../../docs/en/delivery.md).
 - An IRC send receipt confirms socket writes, not printing. Multiple independent
   On-Air receivers can each print the same message.
 
@@ -227,7 +231,10 @@ are not included in the repository documentation.
    not be forwarded.
 5. Receive consecutive messages while the activity is in the background. Repeated
    notification histories must not replay old entries.
-6. Disconnect. Further messages must not become an offline backlog.
+6. Interrupt IRC, receive selected notifications, and restore the network. They
+   must drain once. Explicitly disconnect: retries must stop and new selected
+   notifications remain queued until connecting again. Review uncertain writes
+   and test a changed destination without forwarding its older queue.
 
 No Windows application source is modified by this connector. Protocol changes
 remain coordinated with the Windows owner through the existing IRC and

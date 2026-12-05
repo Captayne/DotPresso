@@ -4,7 +4,7 @@ A reusable Kotlin/JVM library for sending text to an existing DotPresso IRC
 channel. Android and other JVM connectors use the same implementation. The
 library has no Android dependency, UI, Messenger account logic or printer code.
 
-**Coordinates:** `de.dotpresso:connect-transport:0.1.1`
+**Coordinates:** `de.dotpresso:connect-transport:0.2.0`
 
 **Runtime:** Java 17+ or Android API 26+ with the Android Gradle toolchain
 
@@ -24,7 +24,7 @@ includeBuild("../../transport-kotlin")
 
 // app/build.gradle.kts
 dependencies {
-    implementation("de.dotpresso:connect-transport:0.1.1")
+    implementation("de.dotpresso:connect-transport:0.2.0")
 }
 ```
 
@@ -107,6 +107,17 @@ socket writes, not receipt by Windows or successful printing. `onError` reports
 an error without retrying the message. An interrupted multi-part transfer may
 already have written some fragments.
 
+`send(text, beforeFinalWrite = { ... })` invokes the optional journal callback on
+the sender thread before writing the last fragment. If it throws, that fragment
+is not written and onError is called. Persist an uncertain state here and remove
+it only in onSent; recover the uncertain state conservatively after process death.
+The callback must not post asynchronously: its durable write must finish before
+it returns. Android provides an example in DurableOutbox/ConnectionService.
+
+A client PING is sent every min(30 seconds, idleTimeoutMillis / 3), with a lower
+bound of 1 millisecond. The existing read timeout detects a silent dead connection;
+Android chooses 90 seconds. Timeouts are not printer or receiver acknowledgements.
+
 Callbacks execute on transport threads. Android callers must dispatch UI work to
 the main thread. The library stores no credentials on disk, has no offline queue
 and does not automatically reconnect. This release sends DP1 messages; it handles
@@ -154,9 +165,9 @@ From this directory, using JDK 17+:
 
 On Linux/macOS, use `sh ./gradlew` with the same tasks. Outputs:
 
-- `build/libs/connect-transport-0.1.1.jar`
-- `build/libs/connect-transport-0.1.1-sources.jar`
-- `build/maven/de/dotpresso/connect-transport/0.1.1/` (JAR, sources and POM)
+- `build/libs/connect-transport-0.2.0.jar`
+- `build/libs/connect-transport-0.2.0-sources.jar`
+- `build/maven/de/dotpresso/connect-transport/0.2.0/` (JAR, sources and POM)
 
 For source files on a network share, set `DOTPRESSO_BUILD_ROOT` to a local
 directory before building. The library then uses `<root>/transport-kotlin/` and

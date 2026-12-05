@@ -9,5 +9,5 @@ providers.environmentVariable("DOTPRESSO_BUILD_ROOT").orNull?.takeIf { it.isNotB
 }
 kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-dependencies { implementation("de.dotpresso:connect-transport:0.1.1") }
+dependencies { implementation("de.dotpresso:connect-transport:0.2.0") }
 application { mainClass.set("de.dotpresso.connect.example.SendKt"); applicationName = "dotpresso-send" }

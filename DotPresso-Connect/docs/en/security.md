@@ -13,7 +13,11 @@ sender/chat labels are not individual digital signatures.
 Android stores settings with AES-GCM using an Android Keystore key. Backups and
 device transfers of preferences are excluded. Invitation PINs and group passwords
 are separate from optional IRC/SASL credentials. The library stores no credentials
-on disk. Message previews and the short live queue remain in process memory.
+on disk. Android 0.4.0 stores its outbox, including message bodies/previews and
+notification fingerprints, in an atomic AES-GCM file under noBackupFilesDir, with
+a separate Android Keystore key. Sent previews/history remain in process memory.
+The outbox is excluded from backup and device transfer. Uninstalling or clearing
+app data deletes the queue and its key.
 Diagnostic logs omit passwords and bodies. Printed paper contains plaintext.
 
 ## Notification access
@@ -30,11 +34,15 @@ Paste and file import do not require that scanner.
 
 ## What delivery does not guarantee
 
-- No offline storage, automatic reconnect or resend.
+- Android reconnects and drains its encrypted persistent outbox; see [delivery](delivery.md).
+  The transport library and CLI remain single-session building blocks.
 - Repeated notification histories are filtered using source, conversation,
   sender, text and timestamp. Notifications are not a complete chat history API.
-- IRC writes are not acknowledged by a receiver or printer. A transfer interrupted
-  after some fragments leaves delivery uncertain. Do not retry blindly.
+- IRC writes are not acknowledged by a receiver or printer. Interrupted transfers
+  before the final fragment can be retried automatically. Before attempting the
+  final fragment, Android durably marks the entry as uncertain; only a successful
+  write callback removes it. An uncertain entry requires user review before retrying.
+  A successful socket write still does not prove reception or printing.
 - Multiple independent On-Air receivers can each print the same message.
 - Hidden previews, app lock and missing notifications limit available content.
 

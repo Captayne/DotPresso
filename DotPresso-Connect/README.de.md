@@ -34,10 +34,12 @@ Core-Quellcode. Zum Bauen, Prüfen und Senden wird kein Core-Quellcode benötigt
 4. Unter Android den Benachrichtigungszugriff freigeben und Messenger sowie Chats
    ausdrücklich auswählen. Voreingestellt sind alle Weiterleitungen ausgeschaltet.
 
-Die Android-Quellen haben Version **0.3.1**, die Transportbibliothek **0.1.1**.
+Die Android-Quellen haben Version **0.4.0**, die Transportbibliothek **0.2.0**.
 Der erste echte WhatsApp-Empfang mit physischem Druck gelang auf dem Samsung
 S26 Ultra am 4. Dezember 2026. Der Nutzer hat laut Entwicklerübergabe auch den QR-/PIN-Import aus Core bestätigt.
 Andere Messenger-Formate benötigen noch ihre jeweiligen Gerätetests. [Grenzen und Sicherheit](docs/de/security.md).
+
+Details zu [Wiederverbindung und Nachlieferung](docs/de/delivery.md).
 
 ## Lizenz
 

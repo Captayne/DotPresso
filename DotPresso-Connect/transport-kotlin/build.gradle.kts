@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "de.dotpresso"
-version = "0.1.1"
+version = "0.2.0"
 
 providers.environmentVariable("DOTPRESSO_BUILD_ROOT").orNull?.takeIf { it.isNotBlank() }?.let {
     layout.buildDirectory.set(file("$it/transport-kotlin"))

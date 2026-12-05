@@ -50,3 +50,13 @@ Andere Sprachen können das [offene Übertragungsformat](protocol.md) implementi
 Core-Versionen mit Ruhezeiten können empfangene Nachrichten bis zum nächsten
 Druckzeitraum zurückhalten. Wenn Connect erfolgreich gesendet hat, aber kein
 sofortiger Ausdruck erscheint, On-Air-Status und Ruhezeiten am Host prüfen.
+
+
+## Wiederverbindung und vorgemerkte Nachrichten
+
+Android sammelt freigegebene Benachrichtigungen auch ohne IRC-Verbindung und
+verbindet nach unerwarteten Abbrüchen erneut. **Warteschlange** zeigt offene und
+unklare Sendungen. **Trennen** pausiert das Senden; zum Beenden der Erfassung die
+Messenger-Weiterleitung ausschalten und speichern. Manuelle Entwürfe werden nach
+sicherer Aufnahme in die Warteschlange geleert, nicht nach einer Druckbestätigung.
+Siehe [Nachlieferung, Kapazität und Grenzen](delivery.md).
