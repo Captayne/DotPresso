@@ -66,3 +66,20 @@ Newly captured messages preserve available Markdown without outer tildes. WhatsA
 emphasis is translated; code, links and math are excluded from style conversion.
 See [formatting, safety and receiver compatibility](formatting.md). Messages you
 send inside another Messenger are not captured by this incoming-notification bridge.
+
+## Language and automatic connection
+
+Use **DE / EN** at the top right to switch languages. The choice is saved separately
+from connection credentials. German is selected for a German device; other device
+languages default to English until you choose explicitly. Dialogs, readiness
+messages and setup controls follow that choice. Incoming message text is not
+translated; generated placeholders use the capture-time language. Existing
+history/outbox text is retained.
+
+The switch preserves the current message draft and unsaved setup/invitation fields.
+Credential drafts are retained only in process memory, not added to saved-instance
+bundles or persisted by the switch. Saving the setup remains a separate action.
+
+A valid saved setup connects automatically when the app is opened. **Disconnect**
+pauses the current opening, including across rotation or a language change.
+Reopening the app attempts a new connection.

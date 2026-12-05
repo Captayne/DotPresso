@@ -41,7 +41,8 @@ Am 5. Dezember 2026 bestätigte der Nutzer außerdem echte Signal-Weiterleitung 
 
 Details zu [Wiederverbindung und Nachlieferung](docs/de/delivery.md).
 
-Android 0.5.0 übernimmt [Messenger-Formatierung](docs/de/formatting.md) ohne äußeren
+Android 0.5.0 ergänzt gespeicherte DE/EN-Sprachwahl und automatische Verbindung
+beim Öffnen der eingerichteten App. Es übernimmt [Messenger-Formatierung](docs/de/formatting.md) ohne äußeren
 Codeblock, mit Textschutz für ältere Empfänger.
 
 ## Lizenz

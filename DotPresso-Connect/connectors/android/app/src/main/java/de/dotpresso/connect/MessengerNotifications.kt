@@ -23,14 +23,14 @@ class MessengerNotifications : NotificationListenerService() {
         super.onListenerConnected()
         BridgeState.initialize(this)
         BridgeState.notificationState(LinkPhase.READY)
-        BridgeState.addLog("Benachrichtigungszugriff ist aktiv.")
+        BridgeState.addLog(ui("Benachrichtigungszugriff ist aktiv.", "Notification access is active."))
         recoverVisible()
     }
 
     override fun onListenerDisconnected() {
         if (current === this) current = null
         BridgeState.notificationState(LinkPhase.OFFLINE)
-        BridgeState.addLog("Benachrichtigungszugriff wurde getrennt.")
+        BridgeState.addLog(ui("Benachrichtigungszugriff wurde getrennt.", "Notification access was disconnected."))
         super.onListenerDisconnected()
     }
 
@@ -49,7 +49,7 @@ class MessengerNotifications : NotificationListenerService() {
         val notification = sbn.notification
         if (notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         val messages = try { NotificationText.read(source, sbn) } catch (_: Exception) {
-            BridgeState.addLog(source.title + ": Benachrichtigung konnte nicht gelesen werden.")
+            BridgeState.addLog(source.title + ui(": Benachrichtigung konnte nicht gelesen werden.", ": Could not read the notification."))
             return
         }
         messages.filter { it.timestamp >= maxOf(rule.enabledSince, BridgeState.captureSince) &&
@@ -57,7 +57,7 @@ class MessengerNotifications : NotificationListenerService() {
             .forEach { message ->
                 val accepted = BridgeState.enqueue(message.printableText(), source.title,
                     "${message.sender} · ${message.chat}\n${message.text}", message)
-                if (!accepted) BridgeState.addLog("${source.title}: Nicht übernommen. Einrichtung und Warteschlange prüfen.")
+                if (!accepted) BridgeState.addLog(ui("${source.title}: Nicht übernommen. Einrichtung und Warteschlange prüfen.", "${source.title}: Not accepted. Check setup and outbox."))
             }
     }
 
@@ -65,7 +65,7 @@ class MessengerNotifications : NotificationListenerService() {
         current = this
         // Android exposes only currently visible notifications, not the Messenger's chat archive.
         try { activeNotifications?.sortedBy { it.postTime }?.forEach(::onNotificationPosted) }
-        catch (_: Exception) { BridgeState.addLog("Sichtbare Benachrichtigungen konnten nicht erneut geprüft werden.") }
+        catch (_: Exception) { BridgeState.addLog(ui("Sichtbare Benachrichtigungen konnten nicht erneut geprüft werden.", "Could not rescan visible notifications.")) }
     }
 
     companion object {

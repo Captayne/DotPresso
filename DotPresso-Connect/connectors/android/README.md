@@ -11,6 +11,12 @@ the observed duplicate prints; a single receiver produced one print. Version
 
 ## Interface
 
+**DE / EN** at the top right switches the interface and remembers the selection.
+Language changes retain current drafts and unsaved setup/invitation fields in
+process memory. The app attempts to connect automatically with a valid saved
+setup when opened; explicit Disconnect pauses that opening and survives rotation
+or language recreation. Reopening connects again.
+
 The header's **DotPresso für Windows entdecken** link opens the host product
 information and its public GitHub repository, releases and Windows setup download.
 The same information is available from Setup. It explains the Windows host and

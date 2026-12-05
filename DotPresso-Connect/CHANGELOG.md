@@ -2,6 +2,13 @@
 
 ## Android 0.5.0 / transport unchanged at 0.2.0
 
+- Compact header/body with no added blank line; automatic connection on opening a
+  valid saved setup. Explicit pause survives rotation and language recreation.
+- DE/EN switch at the top right, persisted choice, localized setup/dialogs/status
+  and in-memory retention of current drafts/unsaved settings across a switch.
+- Kompakte Kopfzeile ohne zusätzliche Leerzeile, automatische Verbindung beim
+  Öffnen, DE/EN-Umschaltung und Erhalt ungespeicherter Eingaben beim Sprachwechsel.
+
 - Preserves available Messenger Markdown with a protected bold header and no outer
   tilde fence. Converts WhatsApp emphasis/monospace while retaining code, links and
   math during style conversion.

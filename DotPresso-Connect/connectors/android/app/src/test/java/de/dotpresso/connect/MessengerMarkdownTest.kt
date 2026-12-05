@@ -91,8 +91,8 @@ class MessengerMarkdownTest {
             "<sup>Alice</sup>\u001b", "**body**", 1700000000000).printableText()
         assertTrue(text.contains("‹sup›Alice‹/sup›"))
         assertTrue(text.contains("\\*\\*Group\\*\\*"))
-        assertEquals(1, text.lines().indexOfFirst { it.isEmpty() })
-        assertTrue(text.endsWith("\n\n**body**"))
+        assertEquals(2, text.lines().size)
+        assertTrue(text.endsWith("**\n**body**"))
         assertFalse(text.contains('\u001b'))
     }
 

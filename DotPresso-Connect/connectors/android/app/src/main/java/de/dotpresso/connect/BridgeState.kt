@@ -17,14 +17,22 @@ sealed class BridgeEvent {
 /** All state mutations and listener callbacks run on the main looper. No history is persisted. */
 object BridgeState {
     val handler = Handler(Looper.getMainLooper())
+    val launchConnection = LaunchConnectionPolicy()
     private val listeners = mutableSetOf<(BridgeEvent) -> Unit>()
     private var store: ConfigStore? = null
     var config = AppConfig()
         private set
     var ready = false
     var connecting = false
-    var status = "Nicht verbunden"
-    var connectionError: String? = null
+    private var statusText = UiText("Nicht verbunden", "Not connected")
+    val status: String get() = statusText.resolve()
+    fun setStatus(de: String, en: String) { statusText = UiText(de, en) }
+    private var failure: UiText? = null
+    var connectionError: String?
+        get() = failure?.resolve()
+        set(value) { failure = value?.let(UiText::literal) }
+    fun setError(text: UiText) { failure = text }
+    fun useOutboxError() { failure = outboxErrorText }
     val ircPhase: LinkPhase
         get() = if (ready) LinkPhase.READY else if (connecting) LinkPhase.CONNECTING else LinkPhase.OFFLINE
     var notificationPhase = LinkPhase.OFFLINE
@@ -32,8 +40,8 @@ object BridgeState {
     private var notificationAttempt = 0
     var outbox: DurableOutbox? = null
         private set
-    var outboxError: String? = null
-        private set
+    private var outboxErrorText: UiText? = null
+    val outboxError: String? get() = outboxErrorText?.resolve()
     var captureSince = Long.MAX_VALUE
         private set
     val queuedCount: Int get() = outbox?.snapshot()?.size ?: 0
@@ -43,9 +51,10 @@ object BridgeState {
 
     fun initialize(context: Context) {
         if (store != null) return
+        UiSettings.initialize(context.applicationContext)
         store = ConfigStore(context)
         try { config = checkNotNull(store).load() } catch (_: Exception) {
-            addLog("Gespeicherte Zugangsdaten konnten nicht geöffnet werden. Bitte erneut eingeben.")
+            addLog(ui("Gespeicherte Zugangsdaten konnten nicht geöffnet werden. Bitte erneut eingeben.", "Could not open saved credentials. Please enter them again."))
         }
         try {
             val session = context.getSharedPreferences("connect-session", Context.MODE_PRIVATE)
@@ -55,7 +64,8 @@ object BridgeState {
             val storage = OutboxStore(context.applicationContext)
             outbox = DurableOutbox(storage::load, storage::save)
         } catch (_: Exception) {
-            outboxError = "Warteschlange konnte nicht geöffnet werden. Gespeicherte Nachrichten bleiben unangetastet."
+            outboxErrorText = UiText("Warteschlange konnte nicht geöffnet werden. Gespeicherte Nachrichten bleiben unangetastet.",
+                "Could not open the outbox. Stored messages have been left untouched.")
             addLog(checkNotNull(outboxError))
         }
     }
@@ -81,18 +91,18 @@ object BridgeState {
                 preview.take(4000), incoming?.timestamp ?: System.currentTimeMillis(),
                 incoming?.fingerprint().orEmpty(), incoming?.source?.name.orEmpty(), incoming?.chat.orEmpty()))) {
                 EnqueueResult.FULL -> {
-                    addLog("Warteschlange voll (höchstens 500 Nachrichten / 4 MiB). Nachricht nicht übernommen.")
+                    addLog(ui("Warteschlange voll (höchstens 500 Nachrichten / 4 MiB). Nachricht nicht übernommen.", "Outbox full (maximum 500 messages / 4 MiB). Message not accepted."))
                     false
                 }
                 EnqueueResult.STORED -> {
-                    addLog("$title: Verschlüsselt vorgemerkt · $queuedCount wartend")
+                    addLog(ui("$title: Verschlüsselt vorgemerkt · $queuedCount wartend", "$title: Encrypted and queued · $queuedCount waiting"))
                     ConnectionService.current?.requestPump()
                     true
                 }
                 EnqueueResult.DUPLICATE -> true
             }
         } catch (_: Exception) {
-            addLog("Nachricht konnte nicht sicher gespeichert werden und wurde nicht übernommen.")
+            addLog(ui("Nachricht konnte nicht sicher gespeichert werden und wurde nicht übernommen.", "The message could not be safely stored and was not accepted."))
             false
         }
     }
@@ -109,7 +119,7 @@ object BridgeState {
         if (phase == LinkPhase.CONNECTING) handler.postDelayed({
             if (attempt == notificationAttempt && notificationPhase == LinkPhase.CONNECTING) {
                 notificationState(LinkPhase.OFFLINE)
-                addLog("Benachrichtigungszugriff konnte nicht verbunden werden. Bitte die Android-Freigabe prüfen.")
+                addLog(ui("Benachrichtigungszugriff konnte nicht verbunden werden. Bitte die Android-Freigabe prüfen.", "Could not connect notification access. Please check the Android permission."))
             }
         }, 15000)
     }

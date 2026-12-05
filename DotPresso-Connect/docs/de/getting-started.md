@@ -68,3 +68,20 @@ Neu übernommene Nachrichten erhalten vorhandenes Markdown ohne äußere Tilden.
 WhatsApp-Auszeichnungen werden umgesetzt; Code, Links und Formeln bleiben von der
 Stilübersetzung ausgenommen. Siehe [Formatierung und Verträglichkeit](formatting.md).
 Eigene aus anderen Messengern gesendete Nachrichten erfasst diese Empfangsbrücke nicht.
+
+## Sprache und automatische Verbindung
+
+**DE / EN** oben rechts schaltet die Sprache um. Die Wahl wird getrennt von den
+Zugangsdaten gespeichert. Auf deutschen Geräten ist Deutsch voreingestellt, sonst
+Englisch, bis du ausdrücklich wählst. Dialoge, Ampeltexte und Einrichtung folgen
+der Wahl. Eingehende Nachrichtentexte werden nicht übersetzt; erzeugte Platzhalter
+verwenden die Sprache bei der Erfassung. Vorhandener Verlauf/Outbox-Inhalt bleibt erhalten.
+
+Beim Wechsel bleiben Nachrichtenentwurf und ungespeicherte Einrichtungs-/
+Einladungsfelder erhalten. Zugangsdatenentwürfe bleiben ausschließlich im
+Prozessspeicher, ohne Aufnahme in Saved-Instance-Bundles und ohne Speichern durch
+den Sprachwechsel. Einrichtung speichern bleibt eine eigene Aktion.
+
+Eine gültige gespeicherte Einrichtung wird beim Öffnen automatisch verbunden.
+**Trennen** pausiert die aktuelle Sitzung auch über Drehen oder Sprachwechsel
+hinweg. Erneutes Öffnen startet einen neuen Verbindungsversuch.

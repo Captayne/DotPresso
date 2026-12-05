@@ -4,6 +4,12 @@
 package de.dotpresso.connect
 
 import android.content.Intent
+import android.app.Activity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.ByteArrayInputStream
 import java.net.InetAddress
@@ -47,6 +53,59 @@ class RelayRecoveryTest {
             Thread.sleep(50)
         }
         fail(reason)
+    }
+
+    private fun allViews(view: View): List<View> = listOf(view) + if (view is ViewGroup)
+        (0 until view.childCount).flatMap { allViews(view.getChildAt(it)) } else emptyList()
+
+    @Test(timeout = 45000)
+    fun languageToggleRetainsUnsavedInputsAndPersistsTheChoice() {
+        assumeTrue(context.packageName == "de.dotpresso.connect.testlab")
+        main {
+            ConnectionService.stop(context)
+            BridgeState.initialize(context)
+            BridgeState.save(AppConfig())
+            UiSettings.select(context, UiLanguage.DE)
+        }
+        await("Old test connection did not stop") { ConnectionService.current == null }
+        var activity: Activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val draft = "Draft stays here / Entwurf bleibt hier"
+        val secret = "test-only-memory-value"
+        fun toggle(): Activity {
+            val monitor = instrumentation.addMonitor(MainActivity::class.java.name, null, false)
+            try {
+                main { activity.findViewById<View>(android.R.id.content).findViewWithTag<Button>("ui-language").performClick() }
+                return checkNotNull(instrumentation.waitForMonitorWithTimeout(monitor, 10000))
+            } finally { instrumentation.removeMonitor(monitor) }
+        }
+        try {
+            main {
+                activity.window.decorView.findViewWithTag<EditText>("message-draft").setText(draft)
+                activity.window.decorView.findViewWithTag<EditText>("setup-groupPassword").setText(secret)
+                BridgeState.launchConnection.pause()
+            }
+            activity = toggle()
+            main {
+                val labels = allViews(activity.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
+                assertTrue(labels.containsAll(listOf("Messages", "Messengers", "Setup", "Save setup", "Allow notification access")))
+                assertEquals(draft, activity.window.decorView.findViewWithTag<EditText>("message-draft").text.toString())
+                assertEquals(secret, activity.window.decorView.findViewWithTag<EditText>("setup-groupPassword").text.toString())
+                assertEquals("en", context.getSharedPreferences("connect-ui", 0).getString("language", null))
+                assertEquals("", ConfigStore(context).load().groupPassword)
+                assertNull(ConnectionService.current)
+            }
+            activity = toggle()
+            main {
+                val labels = allViews(activity.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
+                assertTrue(labels.containsAll(listOf("Nachrichten", "Messenger", "Einrichtung", "Einrichtung speichern")))
+                assertEquals(draft, activity.window.decorView.findViewWithTag<EditText>("message-draft").text.toString())
+                assertEquals(secret, activity.window.decorView.findViewWithTag<EditText>("setup-groupPassword").text.toString())
+                assertEquals("de", context.getSharedPreferences("connect-ui", 0).getString("language", null))
+            }
+        } finally {
+            main { ConnectionService.stop(context); activity.finish(); UiSettings.select(context, UiLanguage.DE) }
+        }
     }
 
     @Test(timeout = 120000)
@@ -103,19 +162,19 @@ class RelayRecoveryTest {
                 if (running.get() && error !is java.net.SocketException) failures.add(error)
             }
         }
-        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+        main {
+            BridgeState.initialize(context)
+            checkNotNull(BridgeState.outbox).discard()
+            BridgeState.save(AppConfig(host = "127.0.0.1", port = server.localPort,
+                nick = "DPTest", channel = "#test", groupPassword = "synthetic-test-group",
+                rules = mapOf(Messenger.WHATSAPP to SourceRule(true, chats = setOf("Test Chat")),
+                    Messenger.SIGNAL to SourceRule(true, chats = setOf("Test Chat")))))
+        }
+        var activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
-            main {
-                BridgeState.initialize(context)
-                checkNotNull(BridgeState.outbox).discard()
-                BridgeState.save(AppConfig(host = "127.0.0.1", port = server.localPort,
-                    nick = "DPTest", channel = "#test", groupPassword = "synthetic-test-group",
-                    rules = mapOf(Messenger.WHATSAPP to SourceRule(true, chats = setOf("Test Chat")),
-                        Messenger.SIGNAL to SourceRule(true, chats = setOf("Test Chat")))))
-                ConnectionService.start(context, BridgeState.config)
-            }
-            await("Initial TLS connection was not ready") { BridgeState.ready }
+            await("Opening the configured app did not connect automatically") { BridgeState.ready }
+            assertEquals("Duplicate initial connection", 1, connections.get())
             peer.get()?.close()
             await("Unexpected disconnect did not schedule reconnect") { !BridgeState.ready && BridgeState.connecting }
             val postedAt = System.currentTimeMillis()
@@ -136,8 +195,8 @@ class RelayRecoveryTest {
             val signal = checkNotNull(bodies.poll(15, TimeUnit.SECONDS))
             assertTrue(whatsapp.contains("WhatsApp") && whatsapp.contains("offline-whatsapp"))
             assertTrue(signal.contains("Signal") && signal.contains("offline-signal"))
-            assertTrue(whatsapp.endsWith("\n\n**offline-whatsapp** ~~strike~~ `*literal*`"))
-            assertTrue(signal.endsWith("\n\n$signalRaw"))
+            assertTrue(whatsapp.endsWith("**\n**offline-whatsapp** ~~strike~~ `*literal*`"))
+            assertTrue(signal.endsWith("**\n$signalRaw"))
             assertFalse(whatsapp.startsWith("~~~"))
             assertFalse(signal.endsWith("\n~~~"))
             await("Sent entry remained queued") { BridgeState.queuedCount == 0 }
@@ -157,7 +216,10 @@ class RelayRecoveryTest {
             Thread.sleep(6000)
             assertEquals("Explicit stop reconnected automatically", countAtStop, connections.get())
             assertNull("Paused queue was sent", bodies.poll())
-            main { assertEquals(1, BridgeState.queuedCount); ConnectionService.start(context, BridgeState.config) }
+            main { assertEquals(1, BridgeState.queuedCount); activity.finish() }
+            instrumentation.waitForIdleSync()
+            activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             assertEquals("paused-one", bodies.poll(15, TimeUnit.SECONDS))
             await("Paused entry remained queued") { BridgeState.queuedCount == 0 }
 

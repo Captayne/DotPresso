@@ -3,7 +3,8 @@
 [Deutsch](../de/formatting.md) · [Security](security.md) · [Delivery](delivery.md)
 
 Starting with Android 0.5.0, newly captured Messenger text is sent as Markdown,
-with a bold source/sender/chat/time header. Connect no longer adds an outer
+with a bold source/sender/chat/time header, immediately followed by the body on
+the next line with no added blank line. Connect no longer adds an outer
 `~~~` code block. Existing Windows history and already-stored outbox entries keep
 their original text; the update does not rewrite or resend them.
 

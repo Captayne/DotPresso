@@ -59,5 +59,5 @@ fun IncomingText.printableText(): String {
         .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
     fun singleLine(value: String) = MessengerMarkdown.metadata(value)
     val who = if (sender == chat) singleLine(sender) else "${singleLine(sender)} · ${singleLine(chat)}"
-    return "**${source.title} · $who · $time**\n\n${MessengerMarkdown.body(source, text)}"
+    return "**${source.title} · $who · $time**\n${MessengerMarkdown.body(source, text)}"
 }

@@ -10,24 +10,24 @@ data class LinkHealth(val light: StatusLight, val summary: String, val detail: S
 
 fun ircHealth(phase: LinkPhase, error: String? = null): LinkHealth = when (phase) {
     LinkPhase.OFFLINE -> if (error == null)
-        LinkHealth(StatusLight.RED, "Offline", "Keine Verbindung zum DotPresso-IRC-Kanal.")
-    else LinkHealth(StatusLight.RED, "Fehler", error)
-    LinkPhase.CONNECTING -> LinkHealth(StatusLight.AMBER, "Verbinde …", "Die Verbindung zum DotPresso-IRC-Kanal wird aufgebaut.")
-    LinkPhase.READY -> LinkHealth(StatusLight.GREEN, "Online", "Mit dem DotPresso-IRC-Kanal verbunden.")
+        LinkHealth(StatusLight.RED, "Offline", ui("Keine Verbindung zum DotPresso-IRC-Kanal.", "No connection to the DotPresso IRC channel."))
+    else LinkHealth(StatusLight.RED, ui("Fehler", "Error"), error)
+    LinkPhase.CONNECTING -> LinkHealth(StatusLight.AMBER, ui("Verbinde …", "Connecting …"), ui("Die Verbindung zum DotPresso-IRC-Kanal wird aufgebaut.", "Connecting to the DotPresso IRC channel."))
+    LinkPhase.READY -> LinkHealth(StatusLight.GREEN, "Online", ui("Mit dem DotPresso-IRC-Kanal verbunden.", "Connected to the DotPresso IRC channel."))
 }
 
 /** Readiness of the notification-to-IRC route, not a Messenger account-presence API. */
 fun providerHealth(app: ProviderAppState, rule: SourceRule, accessGranted: Boolean,
                    listener: LinkPhase, irc: LinkPhase): LinkHealth = when {
-    app == ProviderAppState.MISSING -> LinkHealth(StatusLight.RED, "App fehlt", "Die Messenger-App ist nicht installiert.")
-    app == ProviderAppState.DISABLED -> LinkHealth(StatusLight.RED, "App öffnen", "Android meldet die Messenger-App als deaktiviert. Bitte die App öffnen und ihren Anmeldestatus prüfen.")
-    !rule.enabled -> LinkHealth(StatusLight.RED, "Aus", "Die Weiterleitung ist ausgeschaltet.")
+    app == ProviderAppState.MISSING -> LinkHealth(StatusLight.RED, ui("App fehlt", "App missing"), ui("Die Messenger-App ist nicht installiert.", "The Messenger app is not installed."))
+    app == ProviderAppState.DISABLED -> LinkHealth(StatusLight.RED, ui("App öffnen", "Open app"), ui("Android meldet die Messenger-App als deaktiviert. Bitte die App öffnen und ihren Anmeldestatus prüfen.", "Android reports that the Messenger app is disabled. Open it and check its sign-in status."))
+    !rule.enabled -> LinkHealth(StatusLight.RED, ui("Aus", "Off"), ui("Die Weiterleitung ist ausgeschaltet.", "Forwarding is turned off."))
     !rule.allChats && rule.chats.none { it.isNotBlank() } ->
-        LinkHealth(StatusLight.RED, "Chat fehlt", "Es ist noch kein Chat freigegeben.")
-    !accessGranted -> LinkHealth(StatusLight.RED, "Zugriff fehlt", "Bitte den Benachrichtigungszugriff für DotPresso Connect freigeben.")
-    irc == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, "IRC pausiert", "Zum Nachliefern mit dem DotPresso-IRC-Kanal verbinden. Freigegebene Benachrichtigungen werden lokal vorgemerkt.")
-    listener == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, "Zugriff getrennt", "Der Android-Benachrichtigungsdienst ist nicht verbunden. Den Zugriff prüfen und die App erneut öffnen.")
+        LinkHealth(StatusLight.RED, ui("Chat fehlt", "No chat selected"), ui("Es ist noch kein Chat freigegeben.", "No chat has been approved yet."))
+    !accessGranted -> LinkHealth(StatusLight.RED, ui("Zugriff fehlt", "Access missing"), ui("Bitte den Benachrichtigungszugriff für DotPresso Connect freigeben.", "Allow notification access for DotPresso Connect."))
+    irc == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, ui("IRC pausiert", "IRC paused"), ui("Zum Nachliefern mit dem DotPresso-IRC-Kanal verbinden. Freigegebene Benachrichtigungen werden lokal vorgemerkt.", "Connect to the DotPresso IRC channel to forward queued messages. Approved notifications are captured locally."))
+    listener == LinkPhase.OFFLINE -> LinkHealth(StatusLight.RED, ui("Zugriff getrennt", "Access disconnected"), ui("Der Android-Benachrichtigungsdienst ist nicht verbunden. Den Zugriff prüfen und die App erneut öffnen.", "The Android notification service is disconnected. Check access and reopen the app."))
     listener == LinkPhase.CONNECTING || irc == LinkPhase.CONNECTING ->
-        LinkHealth(StatusLight.AMBER, "Verbinde …", "Die Verbindung wird aufgebaut oder erneut versucht. Freigegebene Benachrichtigungen werden verschlüsselt vorgemerkt.")
-    else -> LinkHealth(StatusLight.GREEN, "Online", "Die Weiterleitung ist bereit für neue Text-Benachrichtigungen aus freigegebenen Chats. Den Kontostatus zeigt die Messenger-App selbst.")
+        LinkHealth(StatusLight.AMBER, ui("Verbinde …", "Connecting …"), ui("Die Verbindung wird aufgebaut oder erneut versucht. Freigegebene Benachrichtigungen werden verschlüsselt vorgemerkt.", "Connecting or retrying. Approved notifications are queued with encryption."))
+    else -> LinkHealth(StatusLight.GREEN, "Online", ui("Die Weiterleitung ist bereit für neue Text-Benachrichtigungen aus freigegebenen Chats. Den Kontostatus zeigt die Messenger-App selbst.", "Forwarding is ready for new text notifications from approved chats. The Messenger app shows its own account status."))
 }

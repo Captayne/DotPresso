@@ -15,7 +15,13 @@ Kein automatischer Start nach dem Booten und keine uneingeschränkte Ausführung
 trotz Android-Beschränkungen wird zugesichert. Nach erzwungenem Beenden oder
 Neustart kann erneutes Öffnen/Verbinden nötig sein.
 
-**Trennen** beendet Wiederverbindungsversuche und pausiert das Senden. Gespeicherte
+Android 0.5.0 versucht beim Öffnen mit gültiger gespeicherter Einrichtung sofort
+eine Verbindung. Auch nach Speichern einer zunächst unvollständigen Einrichtung
+wird verbunden. Ein aktiver oder erneut verbindender Dienst wird weiterverwendet.
+
+**Trennen** beendet Wiederverbindungsversuche und pausiert das Senden für die aktuelle
+geöffnete Sitzung. Drehen und DE/EN-Wechsel erhalten die Pause; erneutes Öffnen
+startet einen neuen automatischen Versuch. Gespeicherte
 Messenger-Freigaben sammeln weiter lokal. Zum Beenden der Erfassung den jeweiligen
 Messenger ausschalten und speichern. Nicht mehr freigegebene Einträge bleiben
 zurückgehalten. Regeländerungen setzen den Aktivierungszeitpunkt neu; dadurch

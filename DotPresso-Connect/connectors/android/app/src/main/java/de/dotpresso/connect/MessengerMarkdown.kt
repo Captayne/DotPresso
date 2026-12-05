@@ -41,8 +41,8 @@ object MessengerMarkdown {
     private fun protect(text: String): String {
         var result = neutralizeImages(text)
         result = pageCommand.replace(result) { "\\" + it.value }
-        result = pageComment.replace(result, "[Seitenumbruch entfernt]")
-        result = pageHtml.replace(result, "[Seitenumbruch entfernt]")
+        result = pageComment.replace(result, ui("[Seitenumbruch entfernt]", "[Page break removed]"))
+        result = pageHtml.replace(result, ui("[Seitenumbruch entfernt]", "[Page break removed]"))
         return resourceDirective.replace(result) { "\\" + it.value }
     }
 
@@ -55,7 +55,7 @@ object MessengerMarkdown {
                 if (end >= 0) {
                     if (escaped(text, at)) deleteCharAt(length - 1)
                     val alt = metadata(text.substring(at + 2, label).substringBefore('|').trim())
-                    append("\\[Bild").append(if (alt.isEmpty()) "" else ": $alt").append("\\]")
+                    append("\\[").append(ui("Bild", "Image")).append(if (alt.isEmpty()) "" else ": $alt").append("\\]")
                     at = end + 1; continue
                 }
                 if (!escaped(text, at)) append('\\')

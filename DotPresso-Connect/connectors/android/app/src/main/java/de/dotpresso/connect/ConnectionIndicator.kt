@@ -48,7 +48,7 @@ class ConnectionIndicator(context: Context, private val title: String, private v
         }
         dot.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
         state.text = if (compact) health.summary else "${health.summary} · ${health.detail}"
-        val name = when (health.light) { StatusLight.RED -> "Rot"; StatusLight.AMBER -> "Gelb"; StatusLight.GREEN -> "Grün" }
+        val name = when (health.light) { StatusLight.RED -> ui("Rot", "Red"); StatusLight.AMBER -> ui("Gelb", "Amber"); StatusLight.GREEN -> ui("Grün", "Green") }
         contentDescription = "$title: $name, ${health.summary}. ${health.detail}"
     }
 }

@@ -39,7 +39,8 @@ The first actual WhatsApp notification-to-printer test succeeded on the Samsung
 S26 Ultra on 4 December 2026. The user also confirmed Core QR/PIN invitation import through the maintainer
 handoff. The user also confirmed real Signal-to-printer forwarding on 5 December 2026 with Connect 0.4.0. Other Messenger notification formats still need their individual device checks. See [delivery limits and security](docs/en/security.md).
 
-Android 0.5.0 preserves [Messenger formatting](docs/en/formatting.md) without an
+Android 0.5.0 adds a persistent DE/EN interface switch and automatic connection
+on opening a configured app. It preserves [Messenger formatting](docs/en/formatting.md) without an
 outer code block, with text-only guards for older receivers.
 
 ## License

@@ -3,7 +3,8 @@
 [English](../en/formatting.md) · [Sicherheit](security.md) · [Nachlieferung](delivery.md)
 
 Ab Android 0.5.0 werden neu übernommene Messenger-Texte als Markdown gesendet,
-mit fetter Kopfzeile aus Quelle, Absender, Chat und Zeit. Connect setzt keinen
+mit fetter Kopfzeile aus Quelle, Absender, Chat und Zeit. Der Nachrichtentext folgt
+direkt in der nächsten Zeile ohne zusätzliche Leerzeile. Connect setzt keinen
 äußeren `~~~`-Codeblock mehr darum. Vorhandener Windows-Verlauf und bereits
 gespeicherte Outbox-Einträge behalten ihren ursprünglichen Inhalt. Sie werden
 durch das Update weder umgeschrieben noch erneut gesendet.

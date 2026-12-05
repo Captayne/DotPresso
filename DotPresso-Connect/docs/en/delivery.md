@@ -13,7 +13,13 @@ An Android-restored foreground service resumes a previously active session.
 No boot-start or guarantee of continuous execution during Android restrictions
 is claimed; reopening/connecting may be necessary after force-stop or reboot.
 
-**Trennen (Disconnect)** cancels reconnection and pauses sending. Saved Messenger
+Android 0.5.0 automatically attempts a connection when opening the app with a valid
+saved setup. It also connects after saving an initially incomplete setup. An
+existing active/reconnecting service is reused.
+
+**Trennen (Disconnect)** cancels reconnection and pauses sending for the current
+opening. Rotation and a DE/EN switch preserve that pause; reopening the app starts
+a new automatic attempt. Saved Messenger
 rules continue capturing locally. Disable a source and save to stop its capture.
 Queued entries that no longer satisfy saved rules are held, not silently sent.
 Changing a rule resets its activation time; older entries may therefore remain held.
