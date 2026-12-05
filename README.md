@@ -141,9 +141,15 @@ What looks like a harmless checkbox in the settings cost me more than a hundred 
 
 You just want to type something and see it on paper straight away? **On Air works without any IRC connection, too.** Type your text, press **`Ctrl+Enter`** – and the dot matrix printer writes along. Almost like an electronic typewriter, only with everything DotPresso can do.
 
-#### And what comes next?
+#### For everyday use (since 2.1)
 
-Technical events or status messages could also come in over an IRC channel and be printed as a running log. Connections to home automation, sensors or other messaging services are **ideas for future extensions**. The encrypted chat between DotPresso instances already works without such bridges.
+**Quiet hours:** nothing is printed at night – whatever arrives waits below the red line and goes onto paper in the morning; the On Air button turns yellow meanwhile. **Start with Windows:** DotPresso connects by itself when you log in and switches On Air on. **Invitation by QR code:** just scan it with your phone.
+
+#### New: DotPresso Connect – WhatsApp & co. on paper
+
+The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.4.0](../../releases/tag/connect-v0.4.0).
+
+Technical events or status messages – home automation, sensors – can be printed as a running log the same way.
 
 ### Filling in forms
 
@@ -258,4 +264,4 @@ A printer behaves differently than expected? A feature is missing? You have an i
 
 ---
 
-© 2026 Dr.-Ing. Andreas Keibel. **DotPresso is not open-source software.** This repository serves publication and exchange. The MatrixFont contains glyphs from Terminus Font and GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. **DotPresso for Windows is not open-source software.** This repository serves publication and exchange. Exception: **DotPresso Connect** in the folder [`DotPresso-Connect`](DotPresso-Connect/) is licensed under the Apache License 2.0. Contact: info@systragon.de. The MatrixFont contains glyphs from Terminus Font and GNU Unifont (SIL Open Font License 1.1).
