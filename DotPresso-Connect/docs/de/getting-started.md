@@ -102,3 +102,11 @@ den Sprachwechsel. Einrichtung speichern bleibt eine eigene Aktion.
 Eine gültige gespeicherte Einrichtung wird beim Öffnen automatisch verbunden.
 **Trennen** pausiert die aktuelle Sitzung auch über Drehen oder Sprachwechsel
 hinweg. Erneutes Öffnen startet einen neuen Verbindungsversuch.
+
+## Direkte Eingabe verlassen
+
+Ab 0.6.1 schließt **‹ Zurück** beim Schreiben die Tastatur und zeigt die Navigation
+wieder an. Ein ungesendeter Entwurf bleibt erhalten. Nach sicherem Vormerken einer
+manuellen Nachricht wird die Tastatur automatisch geschlossen; bei fehlgeschlagenem
+Vormerken bleiben Text und Eingabefokus erhalten. Eine externe Tastatur ohne
+Platzbedarf am unteren Bildschirmrand blendet die Reiter nicht aus.

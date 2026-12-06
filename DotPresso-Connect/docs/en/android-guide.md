@@ -1,12 +1,12 @@
 # DotPresso Connect for Android
 
 [Connect README](../../README.md) · [Deutsch](../../README.de.md) ·
-[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.0)
+[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.1)
 
 Send selected Android notification text or a message you write yourself to a
 printer controlled by DotPresso for Windows.
 
-This guide describes **Connect 0.6.0**. Screenshots show the real English app
+This guide describes **Connect 0.6.1**. Screenshots show the real English 0.6.0 app
 interface on a Samsung S26 Ultra using an isolated documentation fixture. Names,
 messages and settings are examples; connection and permission states are
 simulated. No live chat or printing is shown. [Screenshot sources](screenshots.md).
@@ -24,8 +24,8 @@ signed in on the same Android phone. Connect does not ask for its account passwo
 
 ## 1. Install Connect and choose English
 
-Download `DotPresso-Connect-0.6.0-preview.apk` from the
-[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.0).
+Download `DotPresso-Connect-0.6.1-preview.apk` from the
+[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.1).
 Open it on your phone and allow installation from the app you used to download
 it when Android requests that permission.
 
@@ -160,7 +160,7 @@ has been safely accepted into the local outbox.
 
 The composer and Send button stay above the keyboard; longer drafts scroll within
 the input field. Connect reduces the header while you type to leave room for the
-conversation. The screenshot shows the expanded layout with the keyboard closed.
+conversation. The screenshot shows the expanded layout with the keyboard closed. From 0.6.1, **‹ Back** leaves editing and shows navigation again while retaining an unsent draft. Accepted manual sends close the keyboard automatically. A failed queue acceptance retains the draft and editing focus. Remote keyboard input that occupies no bottom space keeps the tabs visible.
 
 You can also use another Android app's **Share → DotPresso Connect** action for
 plain text and choose **Prepare as a message**. Review the text and send it yourself.

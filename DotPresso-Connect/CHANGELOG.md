@@ -1,5 +1,15 @@
 # Changelog / Änderungen
 
+## Android 0.6.1 / transport unchanged at 0.2.0
+
+- Reachable Back control while editing; close the keyboard and restore navigation
+  after successful manual queue acceptance. Keep failed/unsent drafts intact.
+- Remote/hardware keyboards that report IME visibility without bottom occlusion
+  keep the main tabs visible. Composer sizing includes the Back control.
+- Erreichbares Zurück beim Schreiben, Navigation nach sicherem Vormerken wieder
+  sichtbar. Entwürfe bleiben bei Abbruch/Fehler erhalten. Smartphone-Link ohne
+  eingeblendete Bildschirmtastatur versteckt die Reiter nicht mehr.
+
 ## Android 0.6.0 / transport unchanged at 0.2.0
 
 - Selected Android notifications on paper: searchable, scrollable per-app checkboxes,

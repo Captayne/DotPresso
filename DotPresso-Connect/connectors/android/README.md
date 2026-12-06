@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.6.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.6.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -34,6 +34,8 @@ the configured period ends, even after Connect has forwarded a message.
   the software keyboard. The optional connection log shows timestamps and DP1 IDs.
 - **Apps:** searchable, scrollable app checkboxes and optional exact title/chat filters.
 - **Einrichtung (Setup):** manual connection settings and Windows invitation import.
+
+While editing, **‹ Back / ‹ Zurück** closes the keyboard and restores navigation without discarding the draft. Successful queue acceptance clears the sent draft and leaves editing mode; failed acceptance retains it. Remote/hardware IMEs with no bottom occlusion keep navigation visible.
 
 With the keyboard open in Messages, the title, provider overview, tab buttons and
 log toggle temporarily hide to leave room for the conversation. The IRC row stays

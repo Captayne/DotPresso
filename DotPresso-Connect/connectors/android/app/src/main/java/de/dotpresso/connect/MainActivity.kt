@@ -59,6 +59,7 @@ class MainActivity : Activity() {
     private lateinit var connect: Button
     private lateinit var message: EditText
     private lateinit var send: Button
+    private lateinit var editorBack: Button
     private lateinit var history: LinearLayout
     private lateinit var chatPage: LinearLayout
     private lateinit var historyScroll: ScrollView
@@ -141,12 +142,18 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         BridgeState.initialize(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        root = column().apply { setBackgroundColor(Color.WHITE) }
+        root = column().apply {
+            setBackgroundColor(Color.WHITE)
+            isFocusableInTouchMode = true
+            tag = "connect-root"
+        }
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
-            keyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            // Remote/hardware keyboards may report IME visibility without occupying
+            // space in this window. Keep navigation reachable in that case.
+            keyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime()) && ime.bottom > bars.bottom
             val compact = keyboardVisible &&
                 resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             val typingMessage = keyboardVisible && selectedTab == 0
@@ -158,6 +165,7 @@ class MainActivity : Activity() {
             if (::tabRow.isInitialized) tabRow.visibility = if (compact || typingMessage) View.GONE else View.VISIBLE
             if (::protocolToggle.isInitialized) protocolToggle.visibility = if (typingMessage) View.GONE else View.VISIBLE
             if (::queueButton.isInitialized) queueButton.visibility = if (typingMessage) View.GONE else View.VISIBLE
+            refreshEditorBack()
             if (::chatPage.isInitialized) chatPage.post {
                 fitComposer()
                 scrollConversationToEnd()
@@ -214,7 +222,7 @@ class MainActivity : Activity() {
         connectionRow.addView(connect, LinearLayout.LayoutParams(-2, -2))
         providerOverview = column()
         header.addView(providerOverview, LinearLayout.LayoutParams(-1, -2))
-        tabRow = row()
+        tabRow = row().apply { tag = "main-tabs" }
         root.addView(tabRow)
         listOf(ui("Nachrichten", "Messages"), "Apps", ui("Einrichtung", "Setup")).forEachIndexed { index, text ->
             val tab = Button(this).apply {
@@ -267,6 +275,11 @@ class MainActivity : Activity() {
             diagnosticScroll.visibility = if (showLog) View.VISIBLE else View.GONE
             historyScroll.visibility = if (showLog) View.GONE else View.VISIBLE
         }.apply { textSize = 11f; minHeight = 0; minimumHeight = 0 }
+        editorBack = button(page, ui("‹ Zurück", "‹ Back")) { dismissMessageEditor() }.apply {
+            tag = "message-back"; visibility = View.GONE
+            textSize = 13f; gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            contentDescription = ui("Tastatur schließen und Navigation anzeigen", "Close keyboard and show navigation")
+        }
         val composer = row()
         page.addView(composer, LinearLayout.LayoutParams(-1, -2))
         message = EditText(this).apply {
@@ -277,6 +290,7 @@ class MainActivity : Activity() {
             imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_FULLSCREEN
             minLines = 2; maxHeight = dp(200); gravity = Gravity.TOP
             isVerticalScrollBarEnabled = true
+            setOnFocusChangeListener { _, _ -> refreshEditorBack() }
         }
         composer.addView(message, LinearLayout.LayoutParams(0, -2, 1f))
         send = Button(this).apply { text = ui("Senden", "Send"); isAllCaps = false; setOnClickListener { sendManual() } }
@@ -288,7 +302,8 @@ class MainActivity : Activity() {
         if (!::message.isInitialized || chatPage.height == 0) return
         val available = chatPage.height - chatPage.paddingTop - chatPage.paddingBottom -
             (if (protocolToggle.visibility == View.VISIBLE) protocolToggle.height else 0) -
-            (if (queueButton.visibility == View.VISIBLE) queueButton.height else 0)
+            (if (queueButton.visibility == View.VISIBLE) queueButton.height else 0) -
+            (if (editorBack.visibility == View.VISIBLE) editorBack.height else 0)
         val cap = minOf(dp(200), maxOf(dp(48), (available * 0.45f).toInt()))
         val padding = message.compoundPaddingTop + message.compoundPaddingBottom
         val lines = ((cap - padding) / message.lineHeight.coerceAtLeast(1)).coerceAtLeast(1)
@@ -301,6 +316,20 @@ class MainActivity : Activity() {
     private fun scrollConversationToEnd() {
         historyScroll.scrollTo(0, history.height)
         diagnosticScroll.scrollTo(0, diagnostic.height)
+    }
+
+    private fun refreshEditorBack() {
+        if (!::editorBack.isInitialized || !::message.isInitialized) return
+        editorBack.visibility = if (selectedTab == 0 && (message.hasFocus() || keyboardVisible)) View.VISIBLE else View.GONE
+    }
+
+    /** Leave the editor without saving, sending or discarding an unsent draft. */
+    private fun dismissMessageEditor() {
+        getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(message.windowToken, 0)
+        message.clearFocus()
+        root.requestFocus()
+        refreshEditorBack()
+        ViewCompat.requestApplyInsets(root)
     }
 
     private fun buildApps() {
@@ -424,6 +453,7 @@ class MainActivity : Activity() {
         if (text.isBlank()) return
         if (BridgeState.enqueue(text, ui("Du", "You"))) {
             message.text.clear()
+            dismissMessageEditor()
             toast(ui("Sicher vorgemerkt. Die Nachricht wird bei bestehender Verbindung gesendet.", "Safely queued. The message will be sent when connected."))
         } else {
             toast(ui("Nicht vorgemerkt. Einrichtung, Warteschlange und die Grenze von 32 KiB UTF-8 prüfen. Dein Entwurf bleibt erhalten.", "Not queued. Check setup, outbox capacity and the 32 KiB UTF-8 limit. Your draft is retained."))
