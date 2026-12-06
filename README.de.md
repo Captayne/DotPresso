@@ -10,19 +10,30 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.0** · Windows 10/11
+**Version 2.1** · Windows 10/11
 
-[**⬇ DotPresso herunterladen**](../../releases/latest) · **Light ist kostenlos** · Pro mit erweiterten Funktionen
+
+
+## Downloads
+
+- **Windows 10/11:** [DotPresso herunterladen](https://github.com/Captayne/DotPresso/releases/latest) (aktuelle Version). Unter „Assets“ die Datei `DotPresso-…-Setup.exe` auswählen. **Light ist kostenlos** · Pro mit erweiterten Funktionen
+- **Android ab Version 8:** [DotPresso Connect 0.5.0 Preview herunterladen](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0). Unter „Assets“ die APK auswählen.
+
+DotPresso für Windows empfängt und druckt. DotPresso Connect leitet ausgewählte Messenger-Benachrichtigungen vom Android-Handy an DotPresso weiter.
 
 </div>
 
 ## Ein alter Nadeldrucker. Eine neue Idee. Und plötzlich DotPresso.
 
-Eigentlich wollte ich nur einen wiederentdeckten Nadeldrucker vernünftig unter Windows betreiben. Ein Gerät, das früher unter DOS und am Atari ST Text in beeindruckendem Tempo aufs Papier brachte, sollte sich doch nicht plötzlich abmühen müssen, weil Windows jeden Buchstaben als Grafik ausgeben will!
+Aus der Idee, einen schnellen Druckertreiber für Nadeldrucker unter Windows zu entwickeln, ist mittlerweile ein umfassendes neues Tool für Windows geworden, das sich ganz besonders den immer noch bestehenden **Nützlichkeiten eines Nadeldruckers** widmet. Einfach und schnell.
 
-Also zurück zu dem, was diese Maschinen wirklich können: **echter Textmodus, eingebaute Druckerschriften, ESC/P-Steuerbefehle – und Tempo.**
+Drucken, Formulare ausfüllen und sogar für Grafiken nutzen. Ideal auch für Protokollierungszwecke auf echtem Papier mit Endlosformularen. Wie in den guten alten Zeiten, aber integriert in die heutige Arbeitswelt.
 
-Aus dem geplanten Textmodustreiber ist inzwischen ein ziemlich vielseitiges Schreib- und Satzprogramm geworden. DotPresso kann Markdown formatieren, Layouts präzise vorschauen, Formulare ausfüllen, Etiketten und Serienbriefe drucken, PDFs erzeugen – und seit Version 2.0 über das Internet Nachrichten austauschen. Mit **On Air** wird aus einem alten Nadeldrucker sogar ein moderner Fernschreiber. Nachricht angekommen? Schon rattert er los!
+Im Mittelpunkt steht dabei, was diese Maschinen wirklich können: **echter Textmodus, eingebaute Druckerschriften, ESC/P-Steuerbefehle – und Tempo.**
+
+DotPresso ist inzwischen ein ziemlich vielseitiges Schreib- und Satzprogramm und kann Markdown formatieren, Layouts präzise vorschauen, Formulare ausfüllen, Etiketten und Serienbriefe drucken, PDFs erzeugen – und seit Version 2.0 über das Internet Nachrichten austauschen. Mit **On Air** wird aus einem alten Nadeldrucker sogar ein moderner Fernschreiber. Nachricht angekommen? Schon rattert er los!
+
+**<u>DotPresso Connect</u>** läuft auf Android und liefert ausgewählte Android-Benachrichtigungskanäle automatisch an den Drucker: Coole Sache, um WhatsApp-Mitteilungen direkt auf Papier zu erhalten. Dieses Feature adressiert die Barrierefreiheit und Vorlieben älterer Menschen.
 
 **DotPresso ist also kein Nostalgie-Emulator. Es holt Fähigkeiten zurück, die längst vergessen schienen, und macht etwas Neues daraus.**
 
@@ -38,14 +49,16 @@ Noch keinen Nadeldrucker? Vielleicht nicht einmal einen Windows-PC? Lies trotzde
 
 Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 
-| Bereich                         | Das macht DotPresso für dich                                                                                                                                |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Schreiben und gestalten**     | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften                                 |
-| **Richtig schnell drucken**     | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                             |
-| **Chatten und fernschreiben**   | AES-verschlüsselter IRC-Chat, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine |
-| **Formulare und Etiketten**     | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                    |
-| **Seriendruck und PDF**         | Platzhalter mit Tabellen- oder CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                                      |
-| **Die kleinen Dinge im Alltag** | **Copy&Print**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche                                        |
+| Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
+| **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit PDF-Export. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
+| **Chatten und fernschreiben, auch WhatsApp-Meldungen** | AES-verschlüsselter IRC-Chat, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine. Mit **DotPresso Connect** auch direkt z. B. WhatsApp-Meldungen automatisch ausdrucken.         |
+| **Formulare und Etiketten**                            | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                                                                                                                                                |
+| **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
+| **Die kleinen Dinge im Alltag**                        | **Copy&Print**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche                                                                                                                                                                    |
+
+
 
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
@@ -147,7 +160,7 @@ Du möchtest einfach nur etwas tippen und sofort auf Papier sehen? **On Air geht
 
 #### Neu: DotPresso Connect – WhatsApp & Co. auf Papier
 
-Die Android-App **[DotPresso Connect](DotPresso-Connect/)** leitet ausgewählte Messenger-Benachrichtigungen – zum Beispiel aus WhatsApp oder Signal – verschlüsselt in den DotPresso-Kanal weiter. Die Familie schreibt wie gewohnt im Messenger, und beim Empfänger rattert der Nadeldrucker. Connect ist **Open Source (Apache 2.0)** und liegt als Vorschau-Version unter [connect-v0.4.0](../../releases/tag/connect-v0.4.0).
+Die Android-App **[DotPresso Connect](DotPresso-Connect/)** leitet ausgewählte Messenger-Benachrichtigungen – zum Beispiel aus WhatsApp oder Signal – verschlüsselt in den DotPresso-Kanal weiter. Die Familie schreibt wie gewohnt im Messenger, und beim Empfänger rattert der Nadeldrucker. Connect ist **Open Source (Apache 2.0)** und liegt als Vorschau-Version unter [connect-v0.5.0](../../releases/tag/connect-v0.5.0).
 
 Auch technische Ereignisse oder Statusmeldungen – Hausautomatisierung, Sensoren – können so als fortlaufendes Protokoll ausgedruckt werden.
 
