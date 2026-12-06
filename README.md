@@ -41,7 +41,7 @@ No dot matrix printer yet? Maybe not even a Windows PC? Read on anyway. Chances 
 
 ![DotPresso with editor and preview](bilder/DotPresso1.png)
 
-[![DotPresso in action – watch the video on YouTube](bilder/video_vorschau.jpg)](https://www.youtube.com/watch?v=TxHfdSMYmso)
+[![DotPresso 2.0 – watch the video on YouTube](bilder/video_preview_2_en.jpg)](https://www.youtube.com/watch?v=2yM430o-wwg)
 
 ---
 
