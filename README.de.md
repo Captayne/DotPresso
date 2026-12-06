@@ -41,7 +41,7 @@ Noch keinen Nadeldrucker? Vielleicht nicht einmal einen Windows-PC? Lies trotzde
 
 ![DotPresso mit Editor und Vorschau](bilder/DotPresso1.png)
 
-[![DotPresso in Aktion – Video auf YouTube ansehen](bilder/video_vorschau.jpg)](https://www.youtube.com/watch?v=TxHfdSMYmso)
+[![DotPresso 2.0 – Video auf YouTube ansehen](bilder/video_vorschau_2.jpg)](https://www.youtube.com/watch?v=2yM430o-wwg)
 
 ---
 
