@@ -10,19 +10,30 @@
 
 **A Markdown editor that makes dot matrix printers fast again – and even turns them into teleprinters.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.0** · Windows 10/11
+**Version 2.1** · Windows 10/11
 
-[**⬇ Download DotPresso**](../../releases/latest) · **Light is free** · Pro with extended features
+
+
+## Downloads
+
+- **Windows 10/11:** [Download DotPresso](https://github.com/Captayne/DotPresso/releases/latest) (current version). Under “Assets”, choose the file `DotPresso-…-Setup.exe`. **Light is free** · Pro with extended features
+- **Android 8 and later:** [Download DotPresso Connect 0.5.0 Preview](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0). Under “Assets”, choose the APK.
+
+DotPresso for Windows receives and prints. DotPresso Connect forwards selected messenger notifications from your Android phone to DotPresso.
 
 </div>
 
 ## An old dot matrix printer. A new idea. And suddenly: DotPresso.
 
-All I really wanted was to run a rediscovered dot matrix printer properly under Windows. A machine that once put text on paper at an impressive pace under DOS and on the Atari ST shouldn't suddenly have to struggle just because Windows insists on sending every single letter as graphics!
+What started as the idea of a fast printer driver for dot matrix printers under Windows has grown into a comprehensive new tool for Windows, dedicated above all to the **things a dot matrix printer is still genuinely good for**. Simple and fast.
 
-So back to what these machines are really good at: **genuine text mode, built-in printer fonts, ESC/P control codes – and speed.**
+Print, fill in forms and even use it for graphics. Also ideal for logging on real paper with continuous forms. Just like in the good old days, but part of today's working world.
 
-What was meant to be a text-mode driver has since grown into a surprisingly versatile writing and typesetting program. DotPresso formats Markdown, previews layouts precisely, fills in forms, prints labels and mail merges, creates PDFs – and since version 2.0 it exchanges messages over the internet. With **On Air**, an old dot matrix printer even becomes a modern teleprinter. A message arrives? Off it rattles!
+At its heart is what these machines are really good at: **genuine text mode, built-in printer fonts, ESC/P control codes – and speed.**
+
+DotPresso has since become a surprisingly versatile writing and typesetting program: it formats Markdown, previews layouts precisely, fills in forms, prints labels and mail merges, creates PDFs – and since version 2.0 it exchanges messages over the internet. With **On Air**, an old dot matrix printer even becomes a modern teleprinter. A message arrives? Off it rattles!
+
+**<u>DotPresso Connect</u>** runs on Android and automatically delivers selected Android notification channels to the printer: a neat way to get WhatsApp messages straight onto paper. This feature addresses accessibility and the preferences of older people.
 
 **So DotPresso is not a nostalgia emulator. It brings back abilities that seemed long forgotten – and turns them into something new.**
 
@@ -38,14 +49,14 @@ No dot matrix printer yet? Maybe not even a Windows PC? Read on anyway. Chances 
 
 More than you might expect from a program for dot matrix printers:
 
-| Area                           | What DotPresso does for you                                                                                                                     |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Write and design**           | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts                                 |
-| **Print really fast**          | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration            |
-| **Chat and teleprint**         | AES-encrypted IRC chat, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all |
-| **Forms and labels**           | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                               |
-| **Mail merge and PDF**         | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                             |
-| **The little everyday things** | **Copy&Print**, sticky notes, continuous paper, task lists, dark mode and an English or German interface                                        |
+| Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
+| **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with PDF export. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
+| **Chat and teleprint, WhatsApp included**  | AES-encrypted IRC chat, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
+| **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
+| **Mail merge and PDF**                     | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                                                                                                                      |
+| **The little everyday things**             | **Copy&Print**, sticky notes, continuous paper, task lists, dark mode and an English or German interface                                                                                                                                |
 
 **Just try it:** DotPresso Light is free and prints up to four pages per job. **Pro** adds extended typesetting, printing and PDF features and unlimited document length. Exactly what's included is shown in the [comparison table](#light-and-pro--your-choice).
 
@@ -147,7 +158,7 @@ You just want to type something and see it on paper straight away? **On Air work
 
 #### New: DotPresso Connect – WhatsApp & co. on paper
 
-The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.4.0](../../releases/tag/connect-v0.4.0).
+The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.5.0](../../releases/tag/connect-v0.5.0).
 
 Technical events or status messages – home automation, sensors – can be printed as a running log the same way.
 
