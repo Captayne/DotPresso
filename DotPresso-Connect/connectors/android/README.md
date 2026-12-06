@@ -142,6 +142,30 @@ chat histories. Redacted previews, absent notifications and app-specific
 notification formats may limit available content. Device tests are required for
 each Messenger/version; an enabled package is not proof of complete API coverage.
 
+### WhatsApp foreground limitation
+
+**Keep the relevant WhatsApp chat in the background for forwarding.**
+Connect captures only readable Android notifications from approved chats.
+If a reply appears directly in the open WhatsApp conversation and WhatsApp
+does not create a system notification, Connect does not receive it:
+it is neither queued nor forwarded to DotPresso for printing.
+
+Switch to Connect or the home screen so WhatsApp runs in the background.
+New available notifications can then be captured again. Connect cannot fetch
+messages missed during the open conversation from the chat history afterwards.
+A green light confirms route readiness, not a complete conversation transcript.
+
+Capture depends on the notification provided, not a separate unread-message
+filter. Messages already captured by Connect remain in the outbox even if
+they are subsequently read on the phone.
+
+On 6 December 2026, the user confirmed this on a Samsung S26 Ultra: incoming
+WhatsApp text printed while WhatsApp was in the background, replies stopped
+printing in the open conversation, and new replies printed again after leaving
+the conversation. This foreground check was for WhatsApp; no corresponding
+Signal foreground test is claimed. Other Android apps would require additional
+opt-in source support; the current package allowlist remains unchanged.
+
 ## Delivery behavior
 
 - Selected notifications since source-rule activation are captured even while IRC is offline.

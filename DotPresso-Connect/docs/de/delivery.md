@@ -6,6 +6,14 @@ Android 0.4.0 übernimmt Text-Benachrichtigungen gemäß gespeicherter Messenger
 Auswahl auch ohne IRC-Verbindung. Manuelle Nachrichten werden ebenfalls vorgemerkt;
 der Entwurf wird erst nach sicherer Speicherung geleert. Das bestätigt keinen Druck.
 
+**Die Warteschlange schützt erfasste Nachrichten, nicht fehlende Messenger-Benachrichtigungen.**
+WhatsApp kann Antworten direkt im offenen Chat anzeigen, ohne eine lesbare
+Android-Benachrichtigung zu erzeugen. Connect kann solche Antworten weder vormerken
+noch später aus dem Chatverlauf abrufen. Für die Weiterleitung WhatsApp im
+Hintergrund lassen. Nachträgliches Lesen einer bereits vorgemerkten Nachricht
+entfernt ihren Eintrag nicht aus der Warteschlange. Siehe die
+[WhatsApp-Erfassungsgrenze](../../README.de.md#whatsapp-weiterleitung-beim-benutzen-des-handys).
+
 Nach unerwarteten Verbindungsfehlern folgen Versuche nach 5, 10, 20, 30 und danach
 jeweils 60 Sekunden. Eine erfolgreiche Anmeldung setzt den Abstand zurück.
 Ein verfügbares Netzwerk kann früher einen Versuch auslösen. Der Transport sendet

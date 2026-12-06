@@ -69,6 +69,23 @@ The invitation QR code connects **Connect to DotPresso**. It is not a WhatsApp,
 Signal, Threema or Telegram login code. For each screen and its controls, see the
 [illustrated Android guide](docs/en/android-guide.md).
 
+## WhatsApp: forwarding while you use the phone
+
+**Keep the relevant WhatsApp chat in the background for forwarding.**
+Connect captures only readable Android notifications from approved chats.
+If a reply appears directly in the open WhatsApp conversation and WhatsApp
+does not create a system notification, Connect does not receive it:
+it is neither queued nor forwarded to DotPresso for printing.
+
+Switch to Connect or the home screen so WhatsApp runs in the background.
+New available notifications can then be captured again. Connect cannot fetch
+messages missed during the open conversation from the chat history afterwards.
+A green light confirms route readiness, not a complete conversation transcript.
+
+Capture depends on the notification provided, not a separate unread-message
+filter. Messages already captured by Connect remain in the outbox even if
+they are subsequently read on the phone.
+
 ## Features
 
 - **Select what reaches paper:** approve individual chats or explicitly allow all
@@ -123,6 +140,12 @@ previews, muted chats, foreground conversations or app-specific notification
 behavior can leave no text to capture. Your own messages sent inside another
 Messenger, full chat histories and attachments are not captured by this bridge.
 WeChat is not currently implemented.
+
+Android notification access could also provide text from other apps, such as
+email, SMS, calendars, home automation or delivery updates, where Android exposes
+the content. The current Connect app is limited to the Messengers listed above.
+Other apps require explicit source selection and suitable, tested notification
+parsing; their notifications are not currently captured automatically.
 
 Settings and pending messages are encrypted locally with Android Keystore keys;
 DP1 encrypts message bodies before they enter IRC. IRC routing metadata remains

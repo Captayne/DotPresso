@@ -27,6 +27,21 @@ connected. Enable **On Air** and configure its printer for automatic printing.
    Connect forwards available notification text. The message should appear in
    Connect's history after its IRC socket writes complete.
 
+**Keep the relevant WhatsApp chat in the background for forwarding.**
+Connect captures only readable Android notifications from approved chats.
+If a reply appears directly in the open WhatsApp conversation and WhatsApp
+does not create a system notification, Connect does not receive it:
+it is neither queued nor forwarded to DotPresso for printing.
+
+Switch to Connect or the home screen so WhatsApp runs in the background.
+New available notifications can then be captured again. Connect cannot fetch
+messages missed during the open conversation from the chat history afterwards.
+A green light confirms route readiness, not a complete conversation transcript.
+
+Capture depends on the notification provided, not a separate unread-message
+filter. Messages already captured by Connect remain in the outbox even if
+they are subsequently read on the phone.
+
 **Red** means forwarding is blocked or off. Tap the light for its reason.
 **Amber** means a required connection is being established. **Green** means the
 configured notification-to-IRC route is ready; it is not the Messenger account's

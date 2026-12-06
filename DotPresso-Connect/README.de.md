@@ -80,6 +80,24 @@ Anmeldecode für WhatsApp, Signal, Threema oder Telegram. Die einzelnen Ansichte
 und Bedienelemente erklärt die
 [bebilderte Android-Anleitung auf Englisch](docs/en/android-guide.md).
 
+## WhatsApp: Weiterleitung beim Benutzen des Handys
+
+**Für WhatsApp-Weiterleitung den betreffenden Chat im Hintergrund lassen.**
+Connect übernimmt nur lesbare Android-Benachrichtigungen aus freigegebenen Chats.
+Wird eine Antwort direkt im geöffneten WhatsApp-Chat angezeigt und erzeugt
+WhatsApp dafür keine Systembenachrichtigung, bekommt Connect sie nicht mit:
+Sie wird weder vorgemerkt noch an DotPresso zum Drucken weitergeleitet.
+
+Wechsle zu Connect oder zum Startbildschirm, damit WhatsApp im Hintergrund läuft.
+Neue verfügbare Benachrichtigungen können dann wieder übernommen werden.
+Während des offenen Chats verpasste Nachrichten kann Connect nicht nachträglich
+aus dem Chatverlauf abrufen. Eine grüne Ampel bestätigt die Bereitschaft des
+Übertragungswegs, keinen vollständigen Mitschnitt des Gesprächs.
+
+Entscheidend ist die bereitgestellte Benachrichtigung, kein eigener Filter auf
+„ungelesen“. Bereits von Connect übernommene Nachrichten bleiben in der
+Warteschlange, auch wenn sie anschließend auf dem Handy gelesen werden.
+
 ## Funktionen
 
 - **Auswählen, was auf Papier landet:** Gib einzelne Chats frei oder erlaube
@@ -145,6 +163,13 @@ oder das Benachrichtigungsverhalten der jeweiligen App können dazu führen,
 dass kein Text erfasst werden kann. Eigene Nachrichten, die du innerhalb eines
 anderen Messengers sendest, vollständige Chatverläufe und Anhänge werden von
 dieser Weiterleitung nicht erfasst. WeChat ist derzeit nicht implementiert.
+
+Androids Benachrichtigungszugriff könnte auch Texte weiterer Apps liefern,
+etwa E-Mail-, SMS-, Kalender-, Hausautomations- oder Liefermeldungen, soweit
+Android deren Inhalt freigibt. Die aktuelle Connect-App ist auf die oben
+aufgeführten Messenger beschränkt. Weitere Apps benötigen eine ausdrückliche
+Quellenauswahl und eine passende, geprüfte Auswertung ihrer Benachrichtigungen;
+sie werden derzeit nicht automatisch mitgelesen.
 
 Einstellungen und wartende Nachrichten werden lokal mit Schlüsseln aus dem
 Android Keystore verschlüsselt. DP1 verschlüsselt den Nachrichtentext, bevor er

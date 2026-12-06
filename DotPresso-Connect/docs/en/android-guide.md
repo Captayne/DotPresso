@@ -123,6 +123,23 @@ chats, app locks and foreground conversations may prevent a usable notification.
 It does not fetch complete histories, attachments or messages you send from
 inside another Messenger. WeChat is not currently supported.
 
+### WhatsApp: replies in an open chat
+
+**Keep the relevant WhatsApp chat in the background for forwarding.**
+Connect captures only readable Android notifications from approved chats.
+If a reply appears directly in the open WhatsApp conversation and WhatsApp
+does not create a system notification, Connect does not receive it:
+it is neither queued nor forwarded to DotPresso for printing.
+
+Switch to Connect or the home screen so WhatsApp runs in the background.
+New available notifications can then be captured again. Connect cannot fetch
+messages missed during the open conversation from the chat history afterwards.
+A green light confirms route readiness, not a complete conversation transcript.
+
+Capture depends on the notification provided, not a separate unread-message
+filter. Messages already captured by Connect remain in the outbox even if
+they are subsequently read on the phone.
+
 ## 6. Write or share a message
 
 Open **Messages**, type your text in **Message to DotPresso …**, and choose **Send**.
@@ -191,7 +208,7 @@ recovery limits.
 | --- | --- |
 | IRC stays red | Tap the IRC status; check server, TLS port, nickname, channel, group password and network |
 | Messenger is red | Tap its light; check installation/sign-in, notification access, saved source selection and exact chat title |
-| Messenger says Online but no text appears | Test a new incoming text with previews enabled while the Messenger is in the background |
+| Messenger says Online but no text appears | Leave the WhatsApp conversation and keep WhatsApp in the background; test a new incoming text with notification previews enabled |
 | Connect reports a send but nothing prints | Check Windows is running, connected to the same channel/group and On Air; check its printer, quiet hours and sender settings |
 | A message prints twice | Check for multiple On-Air Windows instances, or an uncertain message that was manually retried |
 | QR scan is unavailable | Paste the DPINV1 invitation or open its text file; check Google Play services |

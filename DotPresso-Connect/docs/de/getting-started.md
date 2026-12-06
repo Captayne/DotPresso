@@ -26,6 +26,22 @@ sein. Für automatischen Druck den Drucker einrichten und **On Air** einschalten
    Messenger im Hintergrund ist. Connect übernimmt verfügbaren Benachrichtigungstext.
    Nach erfolgreichem Schreiben an IRC erscheint die Nachricht im Connect-Verlauf.
 
+**Für WhatsApp-Weiterleitung den betreffenden Chat im Hintergrund lassen.**
+Connect übernimmt nur lesbare Android-Benachrichtigungen aus freigegebenen Chats.
+Wird eine Antwort direkt im geöffneten WhatsApp-Chat angezeigt und erzeugt
+WhatsApp dafür keine Systembenachrichtigung, bekommt Connect sie nicht mit:
+Sie wird weder vorgemerkt noch an DotPresso zum Drucken weitergeleitet.
+
+Wechsle zu Connect oder zum Startbildschirm, damit WhatsApp im Hintergrund läuft.
+Neue verfügbare Benachrichtigungen können dann wieder übernommen werden.
+Während des offenen Chats verpasste Nachrichten kann Connect nicht nachträglich
+aus dem Chatverlauf abrufen. Eine grüne Ampel bestätigt die Bereitschaft des
+Übertragungswegs, keinen vollständigen Mitschnitt des Gesprächs.
+
+Entscheidend ist die bereitgestellte Benachrichtigung, kein eigener Filter auf
+„ungelesen“. Bereits von Connect übernommene Nachrichten bleiben in der
+Warteschlange, auch wenn sie anschließend auf dem Handy gelesen werden.
+
 **Rot** heißt ausgeschaltet oder blockiert; Antippen zeigt den Grund. **Gelb**
 steht für laufenden Verbindungsaufbau. **Grün** zeigt die Bereitschaft der
 Benachrichtigungsweiterleitung. Es ist weder der Kontostatus des Messengers noch

@@ -40,14 +40,14 @@
     },
     {
       "path": "README.de.md",
-      "bytes": 11434,
-      "sha256": "a73f4369c8e1c4ce21d4c231b705401c9fd3ebe6d3f0ad8c88f50c22c181c977",
+      "bytes": 12930,
+      "sha256": "ced229a94b18f0995d3d63629a3d834aa14c2d401a3e2a80daafcc544a4e45cd",
       "git_mode": "100644"
     },
     {
       "path": "README.md",
-      "bytes": 9442,
-      "sha256": "d776c42248ac15be7dd72c4488ab43690bdb34fef58d23f3f48c0073126845b7",
+      "bytes": 10572,
+      "sha256": "b4b2936c9aba024ba9cce249c11dd9f6bf145f4a4b20d2bbd6fd9f38a941fa2c",
       "git_mode": "100644"
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "path": "connectors/android/README.md",
-      "bytes": 15179,
-      "sha256": "6cffacc82acbe7e2e0d813106c708741b5f5986ec0d61611ab8ea78be87b17b9",
+      "bytes": 16266,
+      "sha256": "cae784eb7f0df580b39540bd59c514c5dafb3182b59ae57b4cd7500e0a43d057",
       "git_mode": "100644"
     },
     {
@@ -322,8 +322,8 @@
     },
     {
       "path": "docs/de/delivery.md",
-      "bytes": 6316,
-      "sha256": "4f1fd269db0c79163d73c399dc8a57d78a56724aa84e7d395e38725ebc430aa1",
+      "bytes": 6788,
+      "sha256": "280e9ffdce3e45f2439c484c50096e3cd854e3b7c36158ff2bf03866c62f0588",
       "git_mode": "100644"
     },
     {
@@ -334,8 +334,8 @@
     },
     {
       "path": "docs/de/getting-started.md",
-      "bytes": 4992,
-      "sha256": "b0c58bb0d69a469c5e5abb699d4f5922f5841715173575a607b8cfc15ce5cf15",
+      "bytes": 5910,
+      "sha256": "f6638efecfc8d20b5e7eb793344ebb08fa678b6b1aa2c834ba4e98fa93af1f08",
       "git_mode": "100644"
     },
     {
@@ -376,8 +376,8 @@
     },
     {
       "path": "docs/en/android-guide.md",
-      "bytes": 11635,
-      "sha256": "f06dc1f5ca36c25f5d6771e183be135a5756443bf9556fcb43f959ecd35b0015",
+      "bytes": 12567,
+      "sha256": "0360a02c9439b2f2a1e05e5f12ef43e6189a64fd953edd1a5ec7cb2e48600615",
       "git_mode": "100644"
     },
     {
@@ -388,8 +388,8 @@
     },
     {
       "path": "docs/en/delivery.md",
-      "bytes": 5636,
-      "sha256": "84199364a76a66a8a1fda0611eec1e2dd3b5af31a9785507b27e3430415c02b9",
+      "bytes": 6037,
+      "sha256": "401e8663981c0a45f86ac4bbc66ed8dc2d5b23d610ea7770d27d12aa7b958eb1",
       "git_mode": "100644"
     },
     {
@@ -400,8 +400,8 @@
     },
     {
       "path": "docs/en/getting-started.md",
-      "bytes": 4867,
-      "sha256": "c74e98100b9b9c507bf43c599bf904c68530a9d491302f30d6ea214e0890c27e",
+      "bytes": 5633,
+      "sha256": "811d7a83cef59390ecebcbb0f449360caeb1cd3707d8b1d2f5b1ceb8bac78236",
       "git_mode": "100644"
     },
     {

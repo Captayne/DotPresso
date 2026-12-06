@@ -6,6 +6,13 @@ Android 0.4.0 captures text notifications allowed by the saved Messenger/chat
 rules even while IRC is disconnected. Manual messages also enter the outbox;
 the draft clears only after durable acceptance. This does not confirm printing.
 
+**The outbox protects captured messages, not missing Messenger notifications.**
+WhatsApp may show replies directly in an open conversation without creating a
+readable Android notification. Connect cannot queue or recover those replies
+from the chat history. Keep WhatsApp in the background for notification forwarding.
+Reading a message after Connect has queued it does not remove that queued entry.
+See the [WhatsApp capture limit](../../README.md#whatsapp-forwarding-while-you-use-the-phone).
+
 Unexpected connection failures retry after 5, 10, 20, 30 and then 60 seconds.
 Successful registration resets that delay. A network-available event can retry
 earlier. The transport sends periodic PINGs; Android's read timeout is 90 seconds.
