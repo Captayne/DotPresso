@@ -2,7 +2,7 @@
 
 [Connect README](../../README.md) · [Illustrated Android guide](android-guide.md)
 
-These images document the English **DotPresso Connect 0.5.0** interface on a
+These images document the English **DotPresso Connect 0.6.0** interface on a
 Samsung S26 Ultra. They are captured from native app views in the separate
 `de.dotpresso.connect.testlab` installation. Names, messages, connection details
 and connection/permission states are synthetic documentation examples.
@@ -22,7 +22,7 @@ retouching or replacement of private text is needed.
 | [02-invitation.png](../images/en/02-invitation.png) | DotPresso invitation import and PIN |
 | [03-connection-details.png](../images/en/03-connection-details.png) | Manual IRC configuration with example settings |
 | [04-notification-access.png](../images/en/04-notification-access.png) | Notification-access explanation and button |
-| [05-chat-selection.png](../images/en/05-chat-selection.png) | Explicit WhatsApp chat selection |
+| [05-chat-selection.png](../images/en/05-chat-selection.png) | Searchable app checkboxes, package IDs and filters |
 | [06-outbox.png](../images/en/06-outbox.png) | Waiting and uncertain delivery summary |
 
 ## Reproduce the images

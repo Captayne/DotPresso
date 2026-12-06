@@ -81,7 +81,7 @@ object BridgeState {
                 incoming: IncomingText? = null): Boolean {
         if (text.isBlank() || text.toByteArray(Charsets.UTF_8).size > 32768) return false
         if (incoming != null) {
-            val rule = config.rules[incoming.source] ?: return false
+            val rule = config.ruleFor(incoming.source)
             if (!rule.allows(incoming.chat) || incoming.timestamp < rule.enabledSince) return false
         }
         try { config.transport().validate() } catch (_: IllegalArgumentException) { return false }
@@ -89,7 +89,7 @@ object BridgeState {
         return try {
             when (queue.enqueue(OutboxItem(DurableOutbox.id(), config.outboxRoute(), text, title,
                 preview.take(4000), incoming?.timestamp ?: System.currentTimeMillis(),
-                incoming?.fingerprint().orEmpty(), incoming?.source?.name.orEmpty(), incoming?.chat.orEmpty()))) {
+                incoming?.fingerprint().orEmpty(), incoming?.source?.key.orEmpty(), incoming?.chat.orEmpty()))) {
                 EnqueueResult.FULL -> {
                     addLog(ui("Warteschlange voll (höchstens 500 Nachrichten / 4 MiB). Nachricht nicht übernommen.", "Outbox full (maximum 500 messages / 4 MiB). Message not accepted."))
                     false

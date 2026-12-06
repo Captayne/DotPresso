@@ -64,17 +64,16 @@ class MainActivity : Activity() {
     private lateinit var historyScroll: ScrollView
     private lateinit var diagnostic: TextView
     private lateinit var diagnosticScroll: ScrollView
-    private lateinit var accessStatus: TextView
+    private lateinit var appPicker: AppSelectionView
     private lateinit var invite: EditText
     private lateinit var invitePin: EditText
     private lateinit var importButton: Button
     private val tabs = mutableListOf<Button>()
     private val pageViews = mutableListOf<View>()
     private val fields = linkedMapOf<String, EditText>()
-    private data class SourceControls(val enabled: CheckBox, val all: CheckBox, val chats: EditText)
-    private val sourceControls = linkedMapOf<Messenger, SourceControls>()
-    private val sourceIndicators = linkedMapOf<Messenger, ConnectionIndicator>()
-    private val overviewIndicators = linkedMapOf<Messenger, ConnectionIndicator>()
+    private val overviewIndicators = linkedMapOf<String, ConnectionIndicator>()
+    private val sourceAvailability = mutableMapOf<String, ProviderAppState>()
+    private var overviewSignature = ""
     private var keyboardVisible = false
     private var selectedTab = 0
     private var pendingPermissionConfig: AppConfig? = null
@@ -82,9 +81,9 @@ class MainActivity : Activity() {
     private var shownHistoryId = ""
     private val listener: (BridgeEvent) -> Unit = { render() }
 
-    private data class SourceDraft(val enabled: Boolean, val all: Boolean, val chats: String)
-    private data class ScreenDraft(val fields: Map<String, String>, val sources: Map<Messenger, SourceDraft>,
-        val invitation: String, val pin: String, val pendingPermission: AppConfig?) {
+    private data class ScreenDraft(val fields: Map<String, String>, val apps: AppSelectionDraft,
+        val invitation: String, val pin: String, val pendingPermission: AppConfig?,
+        val message: String, val tab: Int) {
         override fun toString() = "ScreenDraft(redacted)"
     }
 
@@ -92,10 +91,9 @@ class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     override fun onRetainNonConfigurationInstance(): Any = ScreenDraft(
-        fields.mapValues { it.value.text.toString() }, sourceControls.mapValues { (_, value) ->
-            SourceDraft(value.enabled.isChecked, value.all.isChecked, value.chats.text.toString())
-        }, if (::invite.isInitialized) invite.text.toString() else "",
-        if (::invitePin.isInitialized) invitePin.text.toString() else "", pendingPermissionConfig)
+        fields.mapValues { it.value.text.toString() }, appPicker.snapshot(), if (::invite.isInitialized) invite.text.toString() else "",
+        if (::invitePin.isInitialized) invitePin.text.toString() else "", pendingPermissionConfig,
+        message.text.toString(), selectedTab)
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -124,6 +122,7 @@ class MainActivity : Activity() {
                 else -> InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
             }
             isSingleLine = lines == 1
+            if (secret) transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
             minLines = lines
             imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_FULLSCREEN
             if (secret) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
@@ -215,25 +214,9 @@ class MainActivity : Activity() {
         connectionRow.addView(connect, LinearLayout.LayoutParams(-2, -2))
         providerOverview = column()
         header.addView(providerOverview, LinearLayout.LayoutParams(-1, -2))
-        var providerRow = row()
-        Messenger.entries.forEach { source ->
-            if (source.ordinal % 2 == 0) {
-                providerRow = row()
-                providerOverview.addView(providerRow, LinearLayout.LayoutParams(-1, -2))
-            }
-            val indicator = ConnectionIndicator(this, source.title, compact = true)
-            overviewIndicators[source] = indicator
-            providerRow.addView(indicator, LinearLayout.LayoutParams(0, -2, 1f))
-            indicator.setOnClickListener {
-                val health = currentProviderHealth(source)
-                AlertDialog.Builder(this).setTitle("${source.title} · ${health.summary}").setMessage(health.detail)
-                    .setPositiveButton(ui("Messenger-Auswahl", "Messenger selection")) { _, _ -> selectTab(1, true) }
-                    .setNegativeButton(ui("Schließen", "Close"), null).show()
-            }
-        }
         tabRow = row()
         root.addView(tabRow)
-        listOf(ui("Nachrichten", "Messages"), ui("Messenger", "Messengers"), ui("Einrichtung", "Setup")).forEachIndexed { index, text ->
+        listOf(ui("Nachrichten", "Messages"), "Apps", ui("Einrichtung", "Setup")).forEachIndexed { index, text ->
             val tab = Button(this).apply {
                 this.text = text; textSize = 12f; isAllCaps = false
                 setPadding(0, 0, 0, 0)
@@ -245,20 +228,18 @@ class MainActivity : Activity() {
         pages = FrameLayout(this)
         root.addView(pages, LinearLayout.LayoutParams(-1, 0, 1f))
         buildMessages()
-        buildMessengers()
+        buildApps()
         buildSetup()
         @Suppress("DEPRECATION") val retained = lastNonConfigurationInstance as? ScreenDraft
         retained?.let { draft ->
             draft.fields.forEach { (key, value) -> fields[key]?.setText(value) }
-            draft.sources.forEach { (key, value) -> sourceControls[key]?.let {
-                it.enabled.isChecked = value.enabled; it.all.isChecked = value.all; it.chats.setText(value.chats)
-            } }
+            appPicker.restore(draft.apps)
             invite.setText(draft.invitation); invitePin.setText(draft.pin)
             pendingPermissionConfig = draft.pendingPermission
         }
         pageViews.forEach { pages.addView(it, FrameLayout.LayoutParams(-1, -1)) }
-        message.setText(savedInstanceState?.getString("draft").orEmpty())
-        selectTab(savedInstanceState?.getInt("tab") ?: 0)
+        message.setText(retained?.message ?: savedInstanceState?.getString("draft").orEmpty())
+        selectTab(retained?.tab ?: savedInstanceState?.getInt("tab") ?: 0)
         if (savedInstanceState == null) acceptIntent(intent)
         render()
     }
@@ -322,47 +303,13 @@ class MainActivity : Activity() {
         diagnosticScroll.scrollTo(0, diagnostic.height)
     }
 
-    private fun buildMessengers() {
+    private fun buildApps() {
         val (scroll, content) = scrollPage()
         pageViews.add(scroll)
-        label(content, ui("Nachrichten auswählen", "Select messages"), 20f)
-        label(content, ui("Deine Messenger bleiben wie gewohnt angemeldet. Connect leitet nur freigegebene Text-Benachrichtigungen an DotPresso weiter.", "Your Messengers stay signed in as usual. Connect forwards only approved text notifications to DotPresso."))
-        label(content, ui("Textformatierung wird übernommen, sofern sie in der Benachrichtigung enthalten ist. Bildverweise werden zu Textplatzhaltern.", "Text formatting is preserved when the notification includes it. Image references become text placeholders."))
-        label(content, ui("Freigegebene Nachrichten werden verschlüsselt vorgemerkt, auch bei getrennter IRC-Verbindung. Nach dem Verbinden werden sie nachgeliefert. Zum Beenden der Erfassung die jeweilige Weiterleitung ausschalten und speichern.", "Approved messages are queued with encryption, even while IRC is disconnected. They are forwarded after connecting. To stop capturing, disable the relevant source and save."))
-        label(content, ui("Ampeln für die Weiterleitung: Rot = nicht bereit, Gelb = Verbindung wird aufgebaut, Grün = online. Den Kontostatus zeigt die jeweilige Messenger-App.", "Forwarding lights: red = not ready, amber = connecting, green = online. The Messenger app shows its own account status."))
-        accessStatus = label(content, "")
-        button(content, ui("Benachrichtigungszugriff freigeben", "Allow notification access")) {
-            val target = if (Build.VERSION.SDK_INT >= 30) {
-                Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
-                    Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
-                    ComponentName(this, MessengerNotifications::class.java).flattenToString())
-            } else Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
-            try { startActivity(target) } catch (_: Exception) {
-                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-            }
-        }
-        Messenger.entries.forEach { source ->
-            val rule = BridgeState.config.rules[source] ?: SourceRule()
-            val indicator = ConnectionIndicator(this, source.title, compact = false)
-            sourceIndicators[source] = indicator
-            content.addView(indicator, LinearLayout.LayoutParams(-1, -2))
-            val enabled = CheckBox(this).apply { text = ui("Weiterleitung aktivieren", "Enable forwarding"); isChecked = rule.enabled }
-            val all = CheckBox(this).apply { text = ui("Alle Chats dieser App", "All chats from this app"); isChecked = rule.allChats }
-            content.addView(enabled); content.addView(all)
-            val chats = edit(content, ui("Freigegebene Chat- oder Kontaktnamen, je eine Zeile", "Approved chat or contact names, one per line"),
-                rule.chats.joinToString("\n"), lines = 2)
-            val controls = SourceControls(enabled, all, chats)
-            sourceControls[source] = controls
-            fun update() { all.isEnabled = enabled.isChecked; chats.isEnabled = enabled.isChecked && !all.isChecked }
-            enabled.setOnCheckedChangeListener { _, _ -> update() }
-            all.setOnCheckedChangeListener { _, _ -> update() }
-            update()
-        }
-        button(content, ui("Auswahl speichern", "Save selection")) {
-            if (saveConfiguration()) toast(ui("Messenger-Auswahl gespeichert.", "Messenger selection saved."))
-        }
-        label(content, ui("Die Ampeln gelten für die gespeicherte Auswahl. Änderungen werden mit „Auswahl speichern“ aktiv.", "The lights reflect your saved selection. Choose “Save selection” to apply changes."))
-        label(content, ui("Es werden nur neue, verfügbare Benachrichtigungen weitergeleitet, während DotPresso verbunden ist. Versteckte Vorschauen und fehlende Benachrichtigungen können nicht übernommen werden.", "Only available notifications from approved chats can be captured. Hidden previews and missing notifications cannot be recovered."))
+        appPicker = AppSelectionView(this, ::currentProviderHealth,
+            onSave = { if (saveConfiguration()) toast(ui("App-Auswahl gespeichert.", "App selection saved.")) },
+            onRefresh = { sourceAvailability.clear() })
+        content.addView(appPicker, LinearLayout.LayoutParams(-1, -2))
     }
 
     private fun buildSetup() {
@@ -407,20 +354,12 @@ class MainActivity : Activity() {
 
     private fun configuration(): AppConfig {
         fun text(key: String) = fields.getValue(key).text.toString()
-        val rules = sourceControls.mapValues { (source, controls) ->
-            val old = BridgeState.config.rules[source] ?: SourceRule()
-            val chats = controls.chats.text.toString().lines().map(String::trim).filter(String::isNotEmpty).toSet()
-            require(!controls.enabled.isChecked || controls.all.isChecked || chats.isNotEmpty()) {
-                ui("Für ${source.title} bitte Chatnamen eingeben oder ausdrücklich alle Chats freigeben.",
-                    "For ${source.title}, enter chat names or explicitly allow all chats.")
-            }
-            val changed = controls.enabled.isChecked != old.enabled || controls.all.isChecked != old.allChats || chats != old.chats
-            SourceRule(controls.enabled.isChecked, controls.all.isChecked, chats,
-                if (changed) System.currentTimeMillis() else old.enabledSince)
-        }
-        return AppConfig(text("name").trim().ifEmpty { "DotPresso" }, text("host").trim(),
-            text("port").toIntOrNull() ?: 0, text("nick").trim(), text("channel").trim(),
-            text("groupPassword"), text("account").trim(), text("accountPassword"), rules)
+        return BridgeState.config.copy(name = text("name").trim().ifEmpty { "DotPresso" },
+            host = text("host").trim(), port = text("port").toIntOrNull() ?: 0,
+            nick = text("nick").trim(), channel = text("channel").trim(),
+            groupPassword = text("groupPassword"), account = text("account").trim(),
+            accountPassword = text("accountPassword"))
+            .withAppSelection(appPicker.edits(), System.currentTimeMillis())
     }
 
     private fun saveConfiguration(): Boolean = try {
@@ -428,7 +367,7 @@ class MainActivity : Activity() {
         autoConnect()
         true
     } catch (e: IllegalArgumentException) {
-        toast(e.message ?: ui("Bitte die Messenger-Auswahl prüfen.", "Please check the Messenger selection."))
+        toast(e.message ?: ui("Bitte die App-Auswahl prüfen.", "Please check the app selection."))
         false
     } catch (_: Exception) {
         toast(ui("Einstellungen konnten nicht gespeichert werden.", "Could not save settings."))
@@ -504,11 +443,11 @@ class MainActivity : Activity() {
         val uncertain = items.count { it.state == DeliveryState.UNCERTAIN }
         val held = items.count { !it.allowedBy(BridgeState.config) }
         val explanation = ui("${items.size} Nachrichten gespeichert.\n$uncertain mit unklarem Sendestatus.\n", "${items.size} messages stored.\n$uncertain with uncertain delivery.\n") +
-            ui("$held durch andere Ziele oder geänderte Messenger-Freigaben zurückgehalten.\n\n", "$held held by different destinations or changed Messenger permissions.\n\n") +
+            ui("$held durch andere Ziele oder geänderte App-Freigaben zurückgehalten.\n\n", "$held held by different destinations or changed app permissions.\n\n") +
             ui("Wartende Nachrichten werden automatisch nachgeliefert. Bei unklarem Status könnte die Nachricht bereits angekommen sein. ", "Waiting messages are forwarded automatically. An uncertain message may already have arrived. ") +
             ui("Bitte zuerst auf der Windows-Seite prüfen. Eine erneute Freigabe kann doppelt drucken.\n\n", "Check the Windows host first. Retrying may print a duplicate.\n\n") +
             ui("„Trennen“ pausiert das Senden für diese geöffnete Sitzung. Beim nächsten Öffnen wird automatisch verbunden. ", "“Disconnect” pauses sending for this opening. Reopening the app connects automatically. ") +
-            ui("Ausgewählte Messenger werden weiter lokal gesammelt.", "Approved Messenger notifications continue to be captured locally.")
+            ui("Freigegebene App-Benachrichtigungen werden weiter lokal gesammelt.", "Approved app notifications continue to be captured locally.")
         val dialog = AlertDialog.Builder(this).setTitle(ui("Verschlüsselte Warteschlange", "Encrypted outbox"))
             .setMessage(explanation).setPositiveButton(ui("Schließen", "Close"), null)
         if (uncertain > 0) dialog.setNeutralButton(ui("Unklare erneut freigeben", "Retry uncertain messages")) { _, _ ->
@@ -569,13 +508,44 @@ class MainActivity : Activity() {
         ViewCompat.requestApplyInsets(root)
     }
 
-    private fun currentProviderHealth(source: Messenger): LinkHealth {
-        val apps = source.packages.mapNotNull { runCatching { packageManager.getApplicationInfo(it, 0) }.getOrNull() }
-        val app = if (apps.any { it.enabled }) ProviderAppState.AVAILABLE
-            else if (apps.isNotEmpty()) ProviderAppState.DISABLED else ProviderAppState.MISSING
+    private fun currentProviderHealth(source: AppSource): LinkHealth {
+        val app = sourceAvailability.getOrPut(source.packageName) {
+            runCatching { packageManager.getApplicationInfo(source.packageName, 0) }.getOrNull()?.let {
+                if (it.enabled) ProviderAppState.AVAILABLE else ProviderAppState.DISABLED
+            } ?: if (source.messenger != null) ProviderAppState.MISSING else ProviderAppState.UNKNOWN
+        }
         val access = NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName)
-        return providerHealth(app, BridgeState.config.rules[source] ?: SourceRule(), access,
+        return providerHealth(app, BridgeState.config.ruleFor(source), access,
             BridgeState.notificationPhase, BridgeState.ircPhase)
+    }
+
+    private fun renderOverview() {
+        val chosen = appPicker.sources.filter { BridgeState.config.ruleFor(it).enabled }
+        val preview = if (chosen.isNotEmpty()) chosen.take(4) else Messenger.entries.map { family ->
+            appPicker.sources.firstOrNull { it.messenger == family }
+                ?: BridgeState.config.sourceFor(family.packages.first(), family.title)
+        }
+        val signature = preview.joinToString { it.key + ":" + it.title } + "/" + chosen.size
+        if (signature != overviewSignature) {
+            overviewSignature = signature
+            providerOverview.removeAllViews(); overviewIndicators.clear()
+            var line = row()
+            preview.forEachIndexed { index, source ->
+                if (index % 2 == 0) { line = row(); providerOverview.addView(line) }
+                val indicator = ConnectionIndicator(this, source.title, compact = true)
+                overviewIndicators[source.key] = indicator
+                line.addView(indicator, LinearLayout.LayoutParams(0, -2, 1f))
+                indicator.setOnClickListener {
+                    val state = currentProviderHealth(source)
+                    AlertDialog.Builder(this).setTitle(source.title + " · " + state.summary).setMessage(state.detail)
+                        .setPositiveButton(ui("App-Auswahl", "App selection")) { _, _ -> selectTab(1, true) }
+                        .setNegativeButton(ui("Schließen", "Close"), null).show()
+                }
+            }
+            label(providerOverview, ui("${chosen.size} Apps freigegeben · Alle Quellen unter Apps", "${chosen.size} apps approved · All sources under Apps"), 11f)
+                .setOnClickListener { selectTab(1, true) }
+        }
+        preview.forEach { overviewIndicators.getValue(it.key).update(currentProviderHealth(it)) }
     }
 
     private fun render() {
@@ -591,29 +561,20 @@ class MainActivity : Activity() {
                 StatusLight.GREEN -> Color.rgb(30, 133, 63)
             })
         }
-        Messenger.entries.forEach { source ->
-            val sourceHealth = currentProviderHealth(source)
-            sourceIndicators.getValue(source).update(sourceHealth)
-            overviewIndicators.getValue(source).update(sourceHealth)
-        }
+        appPicker.refresh()
+        renderOverview()
         connect.text = if (BridgeState.ready || BridgeState.connecting) ui("Trennen", "Disconnect") else ui("Verbinden", "Connect")
         send.isEnabled = BridgeState.outbox != null
         send.text = if (BridgeState.ready) ui("Senden", "Send") else ui("Vormerken", "Queue")
         queueButton.text = ui("Warteschlange · ${BridgeState.queuedCount} offen", "Outbox · ${BridgeState.queuedCount} pending") +
             if (BridgeState.uncertainCount > 0) ui(" · ${BridgeState.uncertainCount} prüfen", " · ${BridgeState.uncertainCount} to review") else ""
-        accessStatus.text = if (!NotificationManagerCompat.getEnabledListenerPackages(this).contains(packageName))
-            ui("Benachrichtigungszugriff: noch nicht freigegeben", "Notification access: not granted") else when (BridgeState.notificationPhase) {
-                LinkPhase.READY -> ui("Benachrichtigungszugriff: verbunden", "Notification access: connected")
-                LinkPhase.CONNECTING -> ui("Benachrichtigungszugriff: wird verbunden …", "Notification access: connecting …")
-                LinkPhase.OFFLINE -> ui("Benachrichtigungszugriff: getrennt", "Notification access: disconnected")
-            }
         diagnostic.text = BridgeState.log.joinToString("\n")
         val lastId = BridgeState.history.lastOrNull()?.id.orEmpty()
         if (shownHistoryCount != BridgeState.history.size || shownHistoryId != lastId) {
             shownHistoryCount = BridgeState.history.size
             shownHistoryId = lastId
             history.removeAllViews()
-            if (BridgeState.history.isEmpty()) label(history, ui("Verbinde DotPresso und sende einen Text oder aktiviere ausgewählte Messenger.", "Connect to DotPresso and send a message or enable selected Messengers."))
+            if (BridgeState.history.isEmpty()) label(history, ui("Schreibe einen Text oder wähle Apps zur Weiterleitung ihrer Benachrichtigungen.", "Write a message or choose apps for notification forwarding."))
             BridgeState.history.forEach { item ->
                 val card = column().apply {
                     setPadding(dp(12), dp(8), dp(12), dp(8))
@@ -759,7 +720,12 @@ class MainActivity : Activity() {
         BridgeState.listen(listener)
         render()
     }
-    override fun onResume() { super.onResume(); MessengerNotifications.ensureBound(this); autoConnect(); render() }
+    override fun onResume() {
+        super.onResume()
+        sourceAvailability.clear()
+        MessengerNotifications.ensureBound(this)
+        autoConnect(); render()
+    }
     override fun onStop() {
         BridgeState.launchConnection.leaveForeground(isChangingConfigurations, launchOwner)
         BridgeState.remove(listener)

@@ -88,7 +88,7 @@ class RelayRecoveryTest {
             activity = toggle()
             main {
                 val labels = allViews(activity.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
-                assertTrue(labels.containsAll(listOf("Messages", "Messengers", "Setup", "Save setup", "Allow notification access")))
+                assertTrue(labels.containsAll(listOf("Messages", "Apps", "Setup", "Save setup", "Allow notification access")))
                 assertEquals(draft, activity.window.decorView.findViewWithTag<EditText>("message-draft").text.toString())
                 assertEquals(secret, activity.window.decorView.findViewWithTag<EditText>("setup-groupPassword").text.toString())
                 assertEquals("en", context.getSharedPreferences("connect-ui", 0).getString("language", null))
@@ -98,7 +98,7 @@ class RelayRecoveryTest {
             activity = toggle()
             main {
                 val labels = allViews(activity.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
-                assertTrue(labels.containsAll(listOf("Nachrichten", "Messenger", "Einrichtung", "Einrichtung speichern")))
+                assertTrue(labels.containsAll(listOf("Nachrichten", "Apps", "Einrichtung", "Einrichtung speichern")))
                 assertEquals(draft, activity.window.decorView.findViewWithTag<EditText>("message-draft").text.toString())
                 assertEquals(secret, activity.window.decorView.findViewWithTag<EditText>("setup-groupPassword").text.toString())
                 assertEquals("de", context.getSharedPreferences("connect-ui", 0).getString("language", null))

@@ -21,12 +21,49 @@ data class AppConfig(
     val name: String = "DotPresso", val host: String = "irc.libera.chat", val port: Int = 6697,
     val nick: String = "DPConnect", val channel: String = "", val groupPassword: String = "",
     val account: String = "", val accountPassword: String = "",
-    val rules: Map<Messenger, SourceRule> = Messenger.entries.associateWith { SourceRule() }
+    val rules: Map<Messenger, SourceRule> = Messenger.entries.associateWith { SourceRule() },
+    val appRules: Map<String, AppRule> = emptyMap(),
+    val legacyAppFallback: Boolean = true
 ) {
     fun transport(options: TransportOptions = TransportOptions()) = IrcConfig(host, port, nick, channel, groupPassword, account, accountPassword,
         options = options,
         clientName = "DotPresso Connect Android")
     override fun toString() = "AppConfig(redacted)"
+
+    fun ruleFor(source: NotificationSource): SourceRule = when (source) {
+        is AppSource -> appRules[source.packageName]?.rule
+            ?: (if (legacyAppFallback) source.messenger?.let { rules[it] } else null)
+            ?: SourceRule(allChats = true)
+        is Messenger -> rules[source] ?: SourceRule()
+        else -> SourceRule()
+    }
+
+    fun sourceFor(packageName: String, label: String? = null): AppSource = AppSource(packageName,
+        label?.takeIf { it.isNotBlank() } ?: appRules[packageName]?.label?.takeIf { it.isNotBlank() }
+            ?: Messenger.forPackage(packageName)?.title ?: packageName)
+
+    /** Preserve old consent times; changing a package never expands legacy queued-message consent. */
+    fun withAppSelection(edits: Map<String, AppRule>, now: Long): AppConfig {
+        val changed = edits.filter { (pkg, value) ->
+            val old = ruleFor(sourceFor(pkg))
+            value.rule.copy(enabledSince = old.enabledSince) != old
+        }.keys
+        val next = edits.mapValues { (pkg, value) ->
+            sourceFor(pkg) // Validate package IDs even if a caller bypasses the app picker.
+            require(!value.rule.enabled || value.rule.allChats || value.rule.chats.any { it.isNotBlank() }) {
+                ui("Für ${value.label} bitte Titel/Chats eingeben oder alle Benachrichtigungen freigeben.",
+                    "For ${value.label}, enter titles/chats or allow all notifications.")
+            }
+            value.copy(rule = value.rule.copy(enabledSince =
+                if (pkg in changed) now else ruleFor(sourceFor(pkg)).enabledSince))
+        }
+        val oldRules = rules.mapValues { (source, rule) ->
+            // Legacy outbox entries do not identify their package variant. Hold them when
+            // any variant's permission changes; never infer permission from a different app.
+            if (source.packages.any { it in changed }) rule.copy(enabled = false) else rule
+        }
+        return copy(rules = oldRules, appRules = appRules + next, legacyAppFallback = false)
+    }
 }
 
 /** Private on-device storage, authenticated with a key held by Android Keystore. */
@@ -76,9 +113,10 @@ class ConfigStore(context: Context) {
     }
 
     private fun toJson(c: AppConfig): JSONObject = JSONObject().apply {
-        put("version", 1); put("name", c.name); put("host", c.host); put("port", c.port)
+        put("version", 2); put("name", c.name); put("host", c.host); put("port", c.port)
         put("nick", c.nick); put("channel", c.channel); put("groupPassword", c.groupPassword)
         put("account", c.account); put("accountPassword", c.accountPassword)
+        put("legacyAppFallback", c.legacyAppFallback)
         put("sources", JSONObject().apply {
             c.rules.forEach { (source, rule) -> put(source.name, JSONObject().apply {
                 put("enabled", rule.enabled); put("allChats", rule.allChats)
@@ -86,10 +124,17 @@ class ConfigStore(context: Context) {
                 put("enabledSince", rule.enabledSince)
             }) }
         })
+        put("apps", JSONObject().apply {
+            c.appRules.forEach { (pkg, value) -> put(pkg, JSONObject().apply {
+                put("label", value.label); put("enabled", value.rule.enabled)
+                put("allChats", value.rule.allChats); put("chats", JSONArray(value.rule.chats.toList()))
+                put("enabledSince", value.rule.enabledSince)
+            }) }
+        })
     }
 
     private fun fromJson(j: JSONObject): AppConfig {
-        require(j.optInt("version") == 1)
+        require(j.optInt("version") in 1..2)
         val sources = j.optJSONObject("sources") ?: JSONObject()
         return AppConfig(j.optString("name", "DotPresso"), j.getString("host"), j.getInt("port"),
             j.getString("nick"), j.getString("channel"), j.getString("groupPassword"),
@@ -98,6 +143,13 @@ class ConfigStore(context: Context) {
                 val chats = r.optJSONArray("chats") ?: JSONArray()
                 SourceRule(r.optBoolean("enabled"), r.optBoolean("allChats"),
                     (0 until chats.length()).map { chats.getString(it) }.toSet(), r.optLong("enabledSince"))
-            })
+            }, j.optJSONObject("apps")?.let { apps -> apps.keys().asSequence().associateWith { pkg ->
+                val a = apps.getJSONObject(pkg)
+                val chats = a.optJSONArray("chats") ?: JSONArray()
+                AppSource(pkg, a.optString("label", pkg))
+                AppRule(a.optString("label", pkg), SourceRule(a.optBoolean("enabled"),
+                    a.optBoolean("allChats", true), (0 until chats.length()).map { chats.getString(it) }.toSet(),
+                    a.optLong("enabledSince")))
+            } } ?: emptyMap(), if (j.optInt("version") == 1) true else j.optBoolean("legacyAppFallback", false))
     }
 }

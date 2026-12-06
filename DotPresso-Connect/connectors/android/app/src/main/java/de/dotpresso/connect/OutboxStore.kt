@@ -69,13 +69,18 @@ class OutboxStore(context: Context) {
 fun AppConfig.outboxRoute(): String = DurableOutbox.digest(listOf(host.lowercase(Locale.ROOT),
     port.toString(), channel.lowercase(Locale.ROOT), groupPassword))
 
-fun IncomingText.fingerprint(): String = DurableOutbox.digest(listOf(source.name,
+fun IncomingText.fingerprint(): String = DurableOutbox.digest(listOf(source.fingerprintSource,
     conversationId, chat, sender, text, timestamp.toString()))
 
 fun OutboxItem.allowedBy(config: AppConfig): Boolean {
     if (route != config.outboxRoute()) return false
     if (source.isEmpty()) return true
-    val messenger = Messenger.entries.firstOrNull { it.name == source } ?: return false
-    val rule = config.rules[messenger] ?: return false
+    val rule = if (source.startsWith("app:")) {
+        val pkg = source.removePrefix("app:")
+        runCatching { config.ruleFor(config.sourceFor(pkg)) }.getOrNull() ?: return false
+    } else {
+        val messenger = Messenger.entries.firstOrNull { it.name == source } ?: return false
+        config.rules[messenger] ?: return false
+    }
     return rule.allows(chat) && created >= rule.enabledSince
 }

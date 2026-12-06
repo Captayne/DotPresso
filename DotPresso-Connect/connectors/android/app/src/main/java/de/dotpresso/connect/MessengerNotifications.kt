@@ -42,12 +42,14 @@ class MessengerNotifications : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         sbn ?: return
-        val source = Messenger.forPackage(sbn.packageName) ?: return
         BridgeState.initialize(this)
-        val rule = BridgeState.config.rules[source] ?: return
+        if (sbn.packageName == runCatching { packageName }.getOrNull()) return
+        val label = runCatching { AppCatalog.observe(this, sbn.packageName) }.getOrNull()
+        val source = BridgeState.config.sourceFor(sbn.packageName, label)
+        val rule = BridgeState.config.ruleFor(source)
         if (!rule.enabled) return
         val notification = sbn.notification
-        if (notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
+        if (notification.flags and (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0) return
         val messages = try { NotificationText.read(source, sbn) } catch (_: Exception) {
             BridgeState.addLog(source.title + ui(": Benachrichtigung konnte nicht gelesen werden.", ": Could not read the notification."))
             return
@@ -75,9 +77,12 @@ class MessengerNotifications : NotificationListenerService() {
             val listener = current ?: return emptyList()
             return try {
                 listener.activeNotifications.orEmpty().flatMap { sbn ->
-                    val source = Messenger.forPackage(sbn.packageName) ?: return@flatMap emptyList()
-                    val rule = BridgeState.config.rules[source] ?: return@flatMap emptyList()
-                    if (!rule.enabled || sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0)
+                    if (sbn.packageName == listener.packageName) return@flatMap emptyList()
+                    val source = BridgeState.config.sourceFor(sbn.packageName,
+                        AppCatalog.label(listener, sbn.packageName))
+                    val rule = BridgeState.config.ruleFor(source)
+                    if (!rule.enabled || sbn.notification.flags and
+                        (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0)
                         return@flatMap emptyList()
                     NotificationText.read(source, sbn).filter { it.timestamp < BridgeState.captureSince &&
                         it.timestamp >= rule.enabledSince && rule.allows(it.chat) && it.text.isNotBlank() }
@@ -98,13 +103,14 @@ class MessengerNotifications : NotificationListenerService() {
 }
 
 object NotificationText {
-    fun read(source: Messenger, sbn: StatusBarNotification): List<IncomingText> {
+    fun read(source: NotificationSource, sbn: StatusBarNotification): List<IncomingText> {
         val notification = sbn.notification
+        if (notification.flags and (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0)
+            return emptyList()
         val extras = notification.extras
         val style = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
         val chat = (style?.conversationTitle ?: extras.getCharSequence(Notification.EXTRA_TITLE))
-            ?.toString()?.trim().orEmpty()
-        if (chat.isBlank()) return emptyList()
+            ?.toString()?.trim().orEmpty().ifBlank { ui("Benachrichtigung", "Notification") }
         val conversation = notification.shortcutId ?: sbn.key
         if (style != null) {
             return style.messages.mapNotNull { message ->
@@ -117,11 +123,17 @@ object NotificationText {
                     message.timestamp.takeIf { it > 0 } ?: sbn.postTime)
             }
         }
-        if (notification.category != Notification.CATEGORY_MESSAGE) return emptyList()
-        val text = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
-            ?: extras.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty()
-        if (text.isBlank()) return emptyList()
-        return listOf(IncomingText(source, conversation, chat, chat, text,
+        if (source is Messenger && notification.category != Notification.CATEGORY_MESSAGE) return emptyList()
+        val text = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.takeIf { it.isNotBlank() }
+            ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.map { it.toString() }
+                ?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }?.joinToString("\n")
+            ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.takeIf { it.isNotBlank() }
+        if (text == null && source is Messenger) return emptyList()
+        val titleOnly = text == null
+        val body = text ?: extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+        if (body.isBlank()) return emptyList()
+        val sender = if (titleOnly) ui("Benachrichtigung", "Notification") else chat
+        return listOf(IncomingText(source, conversation, chat, sender, body,
             notification.`when`.takeIf { it > 0 } ?: sbn.postTime))
     }
 }

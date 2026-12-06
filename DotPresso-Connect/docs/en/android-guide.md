@@ -1,12 +1,12 @@
 # DotPresso Connect for Android
 
 [Connect README](../../README.md) · [Deutsch](../../README.de.md) ·
-[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0)
+[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.0)
 
 Send selected Android notification text or a message you write yourself to a
 printer controlled by DotPresso for Windows.
 
-This guide describes **Connect 0.5.0**. Screenshots show the real English app
+This guide describes **Connect 0.6.0**. Screenshots show the real English app
 interface on a Samsung S26 Ultra using an isolated documentation fixture. Names,
 messages and settings are examples; connection and permission states are
 simulated. No live chat or printing is shown. [Screenshot sources](screenshots.md).
@@ -24,8 +24,8 @@ signed in on the same Android phone. Connect does not ask for its account passwo
 
 ## 1. Install Connect and choose English
 
-Download `DotPresso-Connect-0.5.0-preview.apk` from the
-[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0).
+Download `DotPresso-Connect-0.6.0-preview.apk` from the
+[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.0).
 Open it on your phone and allow installation from the app you used to download
 it when Android requests that permission.
 
@@ -85,11 +85,11 @@ app again also attempts a connection using a valid saved setup.
 
 ## 4. Authorize notification access
 
-Open **Messengers** and tap **Allow notification access**. In Android's settings,
+Open **Apps** and tap **Allow notification access**. In Android's settings,
 authorize DotPresso Connect, then return to the app. Android's system settings
 use the phone's system language and may look different from Connect.
 
-<img src="../images/en/04-notification-access.png" width="360" alt="English Messengers screen explaining approved notifications and showing the Allow notification access button">
+<img src="../images/en/04-notification-access.png" width="360" alt="English Apps screen explaining approved notifications and showing the Allow notification access button">
 
 If Android blocks the notification-access switch for an APK installed outside an
 app store, open Android's app information for Connect and look for **Allow
@@ -97,31 +97,41 @@ restricted settings** in its menu. Menu names and availability vary by Android
 version. Return to notification access afterwards. See
 [Android's restricted-settings help](https://support.google.com/android/answer/12623953?hl=en).
 
-The forwarding rules in the next step control which supported app/chat texts
-Connect accepts. All Messenger sources are disabled on a fresh installation.
+The saved rules control which apps and notification titles Connect accepts.
+All sources are disabled on a fresh installation; newly discovered apps stay off.
 
-## 5. Choose the Messenger and chats
+## 5. Choose apps and optional title/chat filters
 
-Under the desired Messenger, select **Enable forwarding**. Enter the exact
-notification chat/contact names, one per line. For a group, use its group name.
-Matching ignores case and surrounding spaces. A contact rule matches the
-conversation title; it does not select every group containing that contact.
+Use **Search apps …** in the scrollable **Apps** list, then check the desired apps.
+**Show checked apps only** narrows the view without changing permissions. Each
+row shows the app label, exact Android package, saved readiness light and **Filter**.
 
-<img src="../images/en/05-chat-selection.png" width="360" alt="WhatsApp forwarding enabled with Alex and Family as approved chats; all chats is unchecked; Signal selection begins below">
+<img src="../images/en/05-chat-selection.png" width="360" alt="Searchable app list showing checked synthetic example sources, package names, readiness lights and Filter buttons">
 
-Use **All chats from this app** only when you want every available text
-notification from that Messenger. Scroll to the bottom and tap **Save selection**.
-The lights reflect the saved selection; editing a checkbox alone does not apply it.
+A newly checked app defaults to **All text notifications**. To restrict it, tap
+**Filter**, uncheck **All text notifications from this app**, enter exact notification
+titles or chat/contact names one per line, then **Apply filter**. Matching ignores
+case and surrounding spaces. A contact rule matches the conversation title, not
+all groups containing that person. Finally choose **Save selection** near the top.
+The lights show saved rules; unsaved edits do not authorize capture.
 
-To test forwarding, put the Messenger in the background and have a new text sent
-to an approved chat. Check Connect, Windows DotPresso and your printer. WhatsApp
-and Signal have user-confirmed physical-print tests; the implemented Threema and
-Telegram package families still need their individual device checks.
+The list includes launchable apps, observed notification sources and saved rules.
+If an app is missing, let it post a notification and choose **Refresh app list**.
+Existing Messenger chat filters are retained when upgrading. Newly installed app
+variants require separate selection after saving the new app list.
 
-This bridge reads available incoming notification text. Hidden previews, muted
-chats, app locks and foreground conversations may prevent a usable notification.
-It does not fetch complete histories, attachments or messages you send from
-inside another Messenger. WeChat is not currently supported.
+To test, receive a new notification from an approved app and check Connect, Windows
+and the printer. For WhatsApp, leave the relevant conversation in the background.
+WhatsApp and Signal have user-confirmed physical-print tests from earlier versions.
+Generic email/calendar/inbox text is tested with isolated synthetic notifications;
+individual third-party apps and formats still need device checks. WeChat can use
+the generic path when selected, but no WeChat device test is claimed.
+
+This is notification text, not a complete conversation or mailbox. Hidden previews,
+muted chats, foreground conversations, app locks and Android redaction can prevent
+usable text. Attachments and outgoing messages typed inside another app are not
+retrieved. Ongoing status notifications and group summaries are skipped.
+See [source selection and capture limits](notification-sources.md).
 
 ### WhatsApp: replies in an open chat
 
@@ -146,7 +156,7 @@ Open **Messages**, type your text in **Message to DotPresso …**, and choose **
 When disconnected the button says **Queue**. The draft clears after the message
 has been safely accepted into the local outbox.
 
-<img src="../images/en/01-messages.png" width="360" alt="Messages screen with simulated green IRC and Messenger lights, two synthetic messages and an unsent manual draft">
+<img src="../images/en/01-messages.png" width="360" alt="Messages screen with simulated green IRC and Messenger lights, synthetic WhatsApp and mail notifications and an unsent manual draft">
 
 The composer and Send button stay above the keyboard; longer drafts scroll within
 the input field. Connect reduces the header while you type to leave room for the
@@ -167,7 +177,7 @@ send records the IRC socket write, not a Windows receipt or a completed print.
 | Amber | Notification access or IRC is connecting/reconnecting | Wait; check the network if it persists |
 | Green | The selected notification-to-IRC route is ready | Receive a new notification in an approved chat |
 
-The IRC light describes the channel connection. A Messenger light describes its
+The IRC light describes the channel connection. An app light describes its
 forwarding route, not the Messenger account's online presence. Neither confirms
 that the printer has printed. Check Windows when a send has no paper output.
 
@@ -186,7 +196,7 @@ Tap **Outbox** on the Messages tab to inspect its summary.
   permit it.
 - **Uncertain delivery:** the last transmission may already have arrived. Check
   Windows before choosing **Retry uncertain messages**; retrying may print twice.
-- **Held:** the saved destination or Messenger rules no longer match. Restore the
+- **Held:** the saved destination or app rules no longer match. Restore the
   matching setup/rules or discard entries you no longer want.
 - **Review older …:** offered when there are no uncertain entries. Recover
   individually selected older notifications that Android still exposes, not a full
@@ -207,8 +217,8 @@ recovery limits.
 | Symptom | Check |
 | --- | --- |
 | IRC stays red | Tap the IRC status; check server, TLS port, nickname, channel, group password and network |
-| Messenger is red | Tap its light; check installation/sign-in, notification access, saved source selection and exact chat title |
-| Messenger says Online but no text appears | Leave the WhatsApp conversation and keep WhatsApp in the background; test a new incoming text with notification previews enabled |
+| App is red | Tap its light; check installation/sign-in, notification access, saved source selection and exact chat title |
+| App says Ready but no text appears | Leave the WhatsApp conversation and keep WhatsApp in the background; test a new incoming text with notification previews enabled |
 | Connect reports a send but nothing prints | Check Windows is running, connected to the same channel/group and On Air; check its printer, quiet hours and sender settings |
 | A message prints twice | Check for multiple On-Air Windows instances, or an uncertain message that was manually retried |
 | QR scan is unavailable | Paste the DPINV1 invitation or open its text file; check Google Play services |

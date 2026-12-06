@@ -1,22 +1,22 @@
 # DotPresso Connect
 
-**Deine Nachrichten. Echtes Papier.**
+**Ausgewählte Android-Benachrichtigungen. Echtes Papier.**
 
-Leite Nachrichten ausgewählter Android-Chat-Apps auf deinem Smartphone an
-**DotPresso für Windows** weiter und bringe sie mit deinem Drucker aufs Papier.
-Nutze Benachrichtigungen von WhatsApp, Signal, Threema oder Telegram, schreibe
-eine Nachricht direkt in Connect oder entwickle einen eigenen Connector mit
-der enthaltenen Kotlin/JVM-Bibliothek.
+Wähle die Apps, deren Android-Benachrichtigungstexte du auf Papier haben möchtest:
+Nachrichten, E-Mail-Vorschauen, Kalendererinnerungen, Liefermeldungen und mehr.
+DotPresso Connect leitet verfügbare Texte an **DotPresso für Windows** weiter,
+das sie nach deiner Konfiguration ausdruckt. Du kannst auch direkt schreiben
+oder eigene Connectoren mit der enthaltenen Kotlin/JVM-Bibliothek entwickeln.
 
-[Android-APK herunterladen](https://github.com/Captayne/DotPresso/releases/download/connect-v0.5.0/DotPresso-Connect-0.5.0-preview.apk) ·
+[Android-APK herunterladen](https://github.com/Captayne/DotPresso/releases/download/connect-v0.6.0/DotPresso-Connect-0.6.0-preview.apk) ·
 [Bebilderte Android-Anleitung (Englisch)](docs/en/android-guide.md) ·
 [English](README.md) · [Selbst aus dem Quellcode bauen](docs/de/build.md)
 
-| Nachrichten | Chats auswählen | Verbindung zum Drucker einrichten |
+| Nachrichten | Apps auswählen | Verbindung zum Drucker einrichten |
 | :---: | :---: | :---: |
-| <img src="docs/images/en/01-messages.png" width="250" alt="Englische Nachrichtenansicht mit WhatsApp- und Signal-Beispielnachrichten und einem eigenen Entwurf"> | <img src="docs/images/en/05-chat-selection.png" width="250" alt="Englische Messenger-Auswahl mit zwei freigegebenen WhatsApp-Beispielchats"> | <img src="docs/images/en/02-invitation.png" width="250" alt="Englische Einrichtungsansicht mit den Importmöglichkeiten für DotPresso-Einladungen"> |
+| <img src="docs/images/en/01-messages.png" width="250" alt="Englische Nachrichtenansicht mit WhatsApp- und E-Mail-Beispielmeldungen und einem eigenen Entwurf"> | <img src="docs/images/en/05-chat-selection.png" width="250" alt="Englische durchsuchbare App-Auswahl mit ausdrücklich freigegebenen Beispielquellen"> | <img src="docs/images/en/02-invitation.png" width="250" alt="Englische Einrichtungsansicht mit den Importmöglichkeiten für DotPresso-Einladungen"> |
 
-Die Screenshots zeigen Connect **0.5.0** auf einem Samsung S26 Ultra mit
+Die Screenshots zeigen Connect **0.6.0** auf einem Samsung S26 Ultra mit
 englischer Oberfläche. Namen, Nachrichten und Verbindungsdaten sind erfundene
 Dokumentationsbeispiele; Verbindungs- und Berechtigungszustände sind simuliert.
 Die Bilder zeigen keinen echten Chat und bestätigen keinen Druck.
@@ -56,7 +56,7 @@ DotPresso Light ist kostenlos; Pro bietet zusätzliche Funktionen.
 1. Installiere und konfiguriere [DotPresso für Windows](https://github.com/Captayne/DotPresso).
    Erstelle eine Einladung für deine Druckerverbindung oder halte den passenden
    IRC-Server, TLS-Port, Kanal und das Gruppenpasswort bereit.
-2. Installiere die [Connect-0.5.0-Vorschau-APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0)
+2. Installiere die [Connect-0.6.0-Vorschau-APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.0)
    auf **Android 8 oder neuer**. Installiere Updates über die vorhandene App mit
    einer APK, die mit demselben Zertifikat signiert wurde. Eine Deinstallation
    entfernt lokale Einstellungen und noch wartende Nachrichten.
@@ -67,13 +67,12 @@ DotPresso Light ist kostenlos; Pro bietet zusätzliche Funktionen.
 4. Eine gültige gespeicherte Einrichtung verbindet sich automatisch. Warte,
    bis die IRC-Ampel grün ist. Schreibe unter **Nachrichten** einen kurzen Text
    und wähle **Senden**. Prüfe den Empfang unter Windows und den Drucker.
-5. Öffne **Messenger → Benachrichtigungszugriff freigeben** und erteile Connect
-   die Berechtigung in Android. Aktiviere einen Messenger, trage die gewünschten
-   Chat- oder Kontaktnamen exakt ein und scrolle zu **Auswahl speichern**.
-   Anfangs sind alle Weiterleitungen ausgeschaltet.
-6. Lass den betreffenden Messenger im Hintergrund und empfange einen neuen Text
-   in einem freigegebenen Chat. Connect leitet den verfügbaren
-   Benachrichtigungstext an deine Windows-Anwendung weiter.
+5. Öffne **Apps → Benachrichtigungszugriff freigeben** und erteile Connect die
+   Android-Berechtigung. Durchsuche die scrollbare Liste und hake gewünschte Apps
+   an. **Filter** begrenzt optional auf genaue Titel oder Chatnamen. Wähle oben
+   **Auswahl speichern**. Neue Quellen sind aus; vorhandene Chat-Freigaben bleiben erhalten.
+6. Empfange eine neue Benachrichtigung einer freigegebenen App. Lass bei WhatsApp
+   den betreffenden Chat im Hintergrund. Prüfe Connect, Windows und den Drucker.
 
 Der Einladungs-QR-Code verbindet **Connect mit DotPresso**. Er ist kein
 Anmeldecode für WhatsApp, Signal, Threema oder Telegram. Die einzelnen Ansichten
@@ -100,9 +99,9 @@ Warteschlange, auch wenn sie anschließend auf dem Handy gelesen werden.
 
 ## Funktionen
 
-- **Auswählen, was auf Papier landet:** Gib einzelne Chats frei oder erlaube
-  ausdrücklich alle Chats eines ausgewählten Messengers.
-- **Verbindungsbereitschaft erkennen:** Die IRC-Ampel und die Ampeln je Messenger
+- **Auswählen, was auf Papier landet:** Durchsuche die scrollbare App-Liste,
+  hake Apps an und begrenze optional auf genaue Benachrichtigungstitel oder Chats.
+- **Verbindungsbereitschaft erkennen:** Die IRC-Ampel und die Ampeln je App
   zeigen blockierte, verbindende und bereite Zustände. Tippe auf eine Ampel,
   um den Grund zu erfahren.
 - **Direkt schreiben:** Sende einen Text aus Connect oder bereite geteilten Text
@@ -162,14 +161,17 @@ Versteckte Vorschauen, stummgeschaltete Chats, im Vordergrund geöffnete Gesprä
 oder das Benachrichtigungsverhalten der jeweiligen App können dazu führen,
 dass kein Text erfasst werden kann. Eigene Nachrichten, die du innerhalb eines
 anderen Messengers sendest, vollständige Chatverläufe und Anhänge werden von
-dieser Weiterleitung nicht erfasst. WeChat ist derzeit nicht implementiert.
+dieser Weiterleitung nicht erfasst. Weitere Apps einschließlich WeChat können
+nach ausdrücklicher Auswahl über die allgemeine Textauswertung funktionieren;
+ihre einzelnen Formate sind nicht alle auf Geräten geprüft. Die oben genannten
+Messenger behalten ihre besondere Nachrichten-/Formatierungsauswertung.
 
-Androids Benachrichtigungszugriff könnte auch Texte weiterer Apps liefern,
-etwa E-Mail-, SMS-, Kalender-, Hausautomations- oder Liefermeldungen, soweit
-Android deren Inhalt freigibt. Die aktuelle Connect-App ist auf die oben
-aufgeführten Messenger beschränkt. Weitere Apps benötigen eine ausdrückliche
-Quellenauswahl und eine passende, geprüfte Auswertung ihrer Benachrichtigungen;
-sie werden derzeit nicht automatisch mitgelesen.
+Die Liste enthält startbare Apps, beobachtete Benachrichtigungsquellen und
+gespeicherte Auswahlen. Fehlende Quellen können nach einer Benachrichtigung und
+**App-Liste aktualisieren** erscheinen. Android bestimmt die verfügbaren Inhalte.
+Dauerhafte Statusmeldungen und Gruppenübersichten werden ausgelassen; vertrauliche
+Inhalte, etwa Bestätigungscodes, kann Android ausblenden. Siehe
+[App-Auswahl und Erfassungsgrenzen](docs/de/notification-sources.md).
 
 Einstellungen und wartende Nachrichten werden lokal mit Schlüsseln aus dem
 Android Keystore verschlüsselt. DP1 verschlüsselt den Nachrichtentext, bevor er
@@ -192,8 +194,8 @@ entschlüsseln. Lies die [Details zu Sicherheit und Datenschutz](docs/de/securit
 | [Zustellung und Wiederherstellung](docs/de/delivery.md) | Wiederverbindung, Grenzen der Warteschlange und unterbrochene Sendungen |
 | [Screenshot-Herkunft (Englisch)](docs/en/screenshots.md) | Herkunft der Bilder und nachvollziehbare Aufnahme in einer getrennten Testinstallation |
 
-Android-App: **0.5.0** · Transportbibliothek: **0.2.0** ·
-[Versionshinweise](docs/de/release-notes-0.5.0.md) · [Änderungsprotokoll](CHANGELOG.md)
+Android-App: **0.6.0** · Transportbibliothek: **0.2.0** ·
+[Versionshinweise](docs/de/release-notes-0.6.0.md) · [Änderungsprotokoll](CHANGELOG.md)
 
 ## Lizenz und Kontakt
 

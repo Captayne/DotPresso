@@ -12,9 +12,9 @@ object MessengerMarkdown {
     private val url = Regex("""(?:[A-Za-z][A-Za-z0-9+.-]*://|mailto:)[^\s<>]+""")
     private val headerEscapes = "\\`*_{}[]()#+-.!|~>^".toSet()
 
-    fun body(source: Messenger, text: String): String {
+    fun body(source: NotificationSource, text: String): String {
         val normalized = clean(text)
-        return protect(if (source == Messenger.WHATSAPP) whatsapp(normalized) else normalized)
+        return protect(if (source.messenger == Messenger.WHATSAPP) whatsapp(normalized) else normalized)
     }
 
     /** C0/DEL are not text: in particular, never pass ESC or FF into a raw printer stream. */

@@ -20,12 +20,12 @@ connected. Enable **On Air** and configure its printer for automatic printing.
    Choose **Import invitation**, check your own nickname and **Save setup**. Alternatively
    enter the server, TLS port, channel and group password manually.
 3. A valid saved setup connects automatically. If paused, choose **Connect**. Wait for the IRC light to turn green.
-4. Under **Messengers**, choose **Allow notification access** and authorize Connect in Android.
-5. Enable a Messenger and select exact chat/contact names, one per line, or
-   explicitly select all chats. Scroll down and choose **Save selection**.
-6. Receive a new text in a selected chat while its Messenger is in the background.
-   Connect forwards available notification text. The message should appear in
-   Connect's history after its IRC socket writes complete.
+4. Under **Apps**, choose **Allow notification access** and authorize Connect in Android.
+5. Search the scrollable list and check desired apps. Optional **Filter** limits
+   exact notification titles/chat names. Choose **Save selection** near the top.
+6. Receive a new notification from an approved app. New sources stay off until
+   saved; existing chat permissions are retained. See [app selection](notification-sources.md).
+   Available text appears in history after its IRC socket writes complete.
 
 **Keep the relevant WhatsApp chat in the background for forwarding.**
 Connect captures only readable Android notifications from approved chats.
@@ -72,7 +72,7 @@ shows a successful send but no immediate print appears.
 
 Android retains selected notifications while disconnected and reconnects after
 unexpected failures. **Outbox** shows pending/uncertain entries. Explicit
-**Disconnect** pauses sending; disable and save a Messenger rule to stop capture.
+**Disconnect** pauses sending; disable and save an app rule to stop capture.
 Manual drafts clear after durable queue acceptance, not after a printing receipt.
 See [recovery, capacity and delivery limits](delivery.md).
 

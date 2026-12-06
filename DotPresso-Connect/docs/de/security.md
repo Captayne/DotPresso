@@ -24,11 +24,16 @@ enthalten keine Passwörter oder Nachrichtentexte. Auf Papier steht Klartext.
 ## Benachrichtigungszugriff
 
 Die Android-Freigabe ist weitreichend. Der Connect-Code begrenzt die Verarbeitung
-auf genaue unterstützte Paketnamen und ausdrücklich gespeicherte Messenger-/Chat-
-Auswahl. Standardmäßig ist alles aus. Verarbeitet wird verfügbarer
+auf ausdrücklich gespeicherte App-Pakete und optionale genaue Titel-/Chatfilter. Standardmäßig ist alles aus. Verarbeitet wird verfügbarer
 Benachrichtigungstext, keine Messenger-Datenbank oder authentifizierte Anbieter-API.
 Grün bedeutet, dass die Weiterleitung bereit ist; es bestätigt weder eine
 Kontoanmeldung noch einen Ausdruck.
+
+Der App-Katalog speichert nur beobachtete Paketnamen und Anzeigenamen in privaten,
+von Backups ausgeschlossenen Einstellungen, auch für nicht ausgewählte Quellen.
+Deren Nachrichtentexte werden nicht gespeichert. Freigaberegeln bleiben in den
+verschlüsselten Einstellungen. Android kann vertrauliche Inhalte ausblenden;
+Connect umgeht diesen Schutz nicht. Siehe [Erfassungsgrenzen](notification-sources.md).
 
 Der QR-Scanner nutzt derzeit Google Play Services. Diese Fremdabhängigkeit gehört
 nicht zur veröffentlichten Connect-Implementierung; siehe Drittanbieterhinweise.

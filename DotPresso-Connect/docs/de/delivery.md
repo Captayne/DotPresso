@@ -35,6 +35,24 @@ Messenger ausschalten und speichern. Nicht mehr freigegebene Einträge bleiben
 zurückgehalten. Regeländerungen setzen den Aktivierungszeitpunkt neu; dadurch
 können ältere Einträge ebenfalls zurückgehalten bleiben.
 
+## Umstieg auf App-Auswahl
+
+Android 0.6.0 liest vorhandene verschlüsselte Einstellungen (Schema 1) und schreibt
+beim Speichern Schema 2 mit demselben Keystore-Schlüssel. Bisherige Messenger-
+Freigaben und Erfassungszeiten gelten bis zum Speichern der App-Auswahl weiter;
+danach gelten genaue Paketregeln. Neue Paketvarianten bleiben aus. Unveränderte
+Regeln, auch bei geändertem Anzeigenamen, behalten ihren Erfassungsbeginn.
+Bekannte Messenger behalten den bisherigen Fingerabdruck-Namensraum, damit alte
+sichtbare Benachrichtigungen beim Umstieg nicht erneut übernommen werden.
+
+Neue Warteschlangeneinträge enthalten `app:<Paketname>` und müssen zur gespeicherten
+App-Regel, Erfassungszeit und zum Ziel passen. Alte Einträge kennen nur die
+Messenger-Familie. Wird die Freigabe einer Paketvariante geändert, bleiben solche
+alten Einträge vorsichtshalber zurückgehalten: Ihr ursprüngliches Paket ist nicht
+mehr belegbar. Kein Text wird umgeschrieben oder durch eine andere Variante
+freigegeben. Binäres Outbox-Format und DP1 bleiben gleich. Zurückgehaltene Einträge
+vor dem Verwerfen prüfen; unklare Sendungen erst nach Prüfung unter Windows wiederholen.
+
 ## Speicherung, Reihenfolge und Grenzen
 
 Warteschlange, Vorschauen und Duplikatfingerabdrücke liegen atomar per AES-GCM

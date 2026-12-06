@@ -19,12 +19,13 @@ sein. Für automatischen Druck den Drucker einrichten und **On Air** einschalten
    öffnen und die PIN eingeben. **Einladung übernehmen**, eigenen Nick prüfen und
    speichern. Alternativ Server, TLS-Port, Kanal und Gruppenpasswort eintragen.
 3. **Verbinden** wählen und auf die grüne IRC-Ampel warten.
-4. Unter **Messenger → Benachrichtigungszugriff freigeben** die Android-Freigabe erteilen.
-5. Messenger einschalten und genaue Chat-/Kontaktnamen zeilenweise eintragen oder
-   ausdrücklich alle Chats auswählen. **Auswahl speichern** wählen.
-6. Eine neue Textnachricht in einem freigegebenen Chat empfangen, während der
-   Messenger im Hintergrund ist. Connect übernimmt verfügbaren Benachrichtigungstext.
-   Nach erfolgreichem Schreiben an IRC erscheint die Nachricht im Connect-Verlauf.
+4. Unter **Apps → Benachrichtigungszugriff freigeben** die Android-Freigabe erteilen.
+5. Die scrollbare Liste durchsuchen, Apps anhaken und optional mit **Filter** auf
+   genaue Titel oder Chatnamen begrenzen. Oben **Auswahl speichern** wählen.
+6. Eine neue Benachrichtigung einer freigegebenen App empfangen. Neue Quellen
+   bleiben bis zur Freigabe aus; vorhandene Chatfilter bleiben erhalten. Siehe
+   [App-Auswahl](notification-sources.md). Nach erfolgreichem Schreiben an IRC
+   erscheint der verfügbare Text im Connect-Verlauf.
 
 **Für WhatsApp-Weiterleitung den betreffenden Chat im Hintergrund lassen.**
 Connect übernimmt nur lesbare Android-Benachrichtigungen aus freigegebenen Chats.

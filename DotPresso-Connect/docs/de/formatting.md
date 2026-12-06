@@ -61,17 +61,16 @@ Dieser Schutz ist keine globale Begrenzung von Papiermenge oder Senderate.
 
 ## Verträglichkeit und Umfang
 
-| Empfänger | Verhalten mit Connect 0.5.0 |
+| Empfänger | Verhalten mit Connect 0.6.0 |
 | --- | --- |
 | Core 2.0.x | Bisherige Markdown-Funktionen; neue Stile benötigen Empfänger-Unterstützung |
 | Core 2.1.0 | Zusätzlich durch-/hoch-/tiefgestellt; Connect liefert eigenen Textschutz |
-| Späterer Core mit Online-Eingangsfilter | Auch andere IRC-Absender werden empfangsseitig geprüft; DP1/DPINV1 unverändert |
+| Core 2.1.1 und neuer mit Online-Eingangsfilter | Auch andere IRC-Absender werden empfangsseitig geprüft; DP1/DPINV1 unverändert |
 
 Core 2.1.0 enthält den neuen empfangsseitigen Eingangsfilter noch nicht. Connects
 Schutz wird gegen die Parser von 2.0.0, 2.1.0 und den abgestimmten Entwicklungsstand
 geprüft. Er betrifft Nachrichten aus dieser Benachrichtigungsbrücke, nicht andere
-Kanalteilnehmer, die rohe Transportbibliothek oder das CLI. Den Empfänger nach
-Veröffentlichung seines neuen Filters ebenfalls aktualisieren.
+Kanalteilnehmer, die rohe Transportbibliothek oder das CLI. Den Empfänger aktuell halten. Derselbe Schutz gilt jetzt auch für ausgewählte allgemeine App-Benachrichtigungen und Appnamen in Kopfzeilen.
 
 Direkt in Connect eingegebene Nachrichten sind bewusst verfasstes Markdown und
 behalten das bisherige manuelle Sendeverhalten. Eigene aus einem anderen Messenger

@@ -23,10 +23,15 @@ Diagnostic logs omit passwords and bodies. Printed paper contains plaintext.
 ## Notification access
 
 Android's notification-access permission is broad. Connect's code filters exact
-supported packages and explicitly saved source/chat rules. All sources default
+per-package selections and explicitly saved title/chat rules. All sources default
 to off. It reads available notification text, not Messenger account databases or
 an authenticated provider API. A green provider light means the configured
 forwarding route is ready, not that an account is logged in or a message printed.
+
+The app catalog stores only observed package IDs and display labels in private,
+backup-excluded preferences, including unselected sources. It never stores their
+message bodies. Selected rules remain in encrypted settings. Android can redact
+sensitive content; Connect does not bypass that protection. See [source limits](notification-sources.md).
 
 The current QR scanner is delegated to Google Play services. This dependency is
 not part of the published Connect implementation; see third-party notices.

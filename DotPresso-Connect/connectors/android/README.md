@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.5.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.6.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -32,7 +32,7 @@ the configured period ends, even after Connect has forwarded a message.
 
 - **Nachrichten (Messages):** in-memory history and a text composer anchored above
   the software keyboard. The optional connection log shows timestamps and DP1 IDs.
-- **Messenger:** explicit source and conversation selection.
+- **Apps:** searchable, scrollable app checkboxes and optional exact title/chat filters.
 - **Einrichtung (Setup):** manual connection settings and Windows invitation import.
 
 With the keyboard open in Messages, the title, provider overview, tab buttons and
@@ -47,9 +47,8 @@ editor, keeping the application's composer and Send button available.
 
 ## Connection lights
 
-The header shows a light for IRC and a compact overview for each Messenger. Tap
-an indicator for its reason. The Messenger page also shows the full status next
-to each provider's selection controls.
+The header shows a light for IRC and up to four selected app lights plus the selection count. Tap
+an indicator for its reason. The Apps page shows every source and its saved state.
 
 | Light | Forwarding state |
 | --- | --- |
@@ -104,43 +103,34 @@ account-login QR codes.
 Sharing text to DotPresso Connect prepares a message, invitation or explicitly
 selected group password. It never automatically sends shared text.
 
-## Enable Messenger forwarding
+## Select notification sources
 
-The supported package families are:
+Open **Apps → Allow notification access**, authorize Connect in Android, search
+the scrollable list and check desired apps. New sources start off; checking an
+app with no prior rule selects all available text notifications. Optional **Filter**
+limits exact notification titles/chat names. **Save selection** applies the draft.
+The list does not enumerate every internal Android notification channel; permissions
+are per package with optional title rules. See the [source guide](../../docs/en/notification-sources.md).
 
-| Messenger | Android packages |
-| --- | --- |
-| WhatsApp / Business | com.whatsapp, com.whatsapp.w4b |
-| Signal | org.thoughtcrime.securesms |
-| Threema / Work / Libre | ch.threema.app, ch.threema.app.work, ch.threema.app.libre |
-| Telegram / direct APK | org.telegram.messenger, org.telegram.messenger.web |
+`AppCatalog` combines launchable apps (scoped launcher query), observed source
+package/label metadata and saved selections. No QUERY_ALL_PACKAGES permission is
+used. Hidden/headless sources may appear only after a notification and Refresh.
+The current app is excluded to avoid feedback loops. Non-selected bodies are not
+parsed or stored. The bounded catalog stores only package IDs and labels privately.
 
-1. Keep the Messenger installed and signed in on the same Android device.
-2. Open **Messenger → Benachrichtigungszugriff freigeben** and authorize DotPresso
-   Connect in Android's notification-access settings.
-3. Enable the desired app. Enter exact chat/contact names, one per line, or
-   explicitly enable **Alle Chats dieser App (All chats)**.
-4. Save the selection and connect DotPresso.
+`NotificationText` reads incoming MessagingStyle messages, otherwise BigText,
+InboxStyle text lines, text, or a title-only notification. Group summaries and
+ongoing status notifications are skipped, as are own MessagingStyle replies.
+Generic parsing is a best-effort notification snapshot, not an app-history API.
+Individual app formats need validation; generic email/calendar/inbox fixtures are
+synthetic. WhatsApp/Business, Signal, Threema/Work/Libre and Telegram package
+families retain their existing specialized interpretation and style handling.
 
-All sources are disabled by default. Names are matched exactly, ignoring case and
-surrounding spaces. A contact rule matches the notification conversation title;
-a group needs its group name. Selecting an app without selecting conversations
-does not implicitly enable every chat.
-
-The bridge reads Android MessagingStyle notifications and message-category text
-fallbacks. It skips grouped summary notifications and own MessagingStyle replies
-without a sender. Sender, chat, source and timestamp form a protected bold header.
-New notifications preserve Markdown without an outer code fence. WhatsApp emphasis
-and monospace are converted outside code/links/math; other providers retain their
-available text. A text-only guard neutralizes resource/page directives and raw
-controls for older Core releases. See [formatting and compatibility](../../docs/en/formatting.md).
-Already-stored outbox entries keep their original payload.
-
-The bridge uses the already authenticated Messenger apps. It does not sign in to
-Messenger accounts, read their databases, download attachments or fetch complete
-chat histories. Redacted previews, absent notifications and app-specific
-notification formats may limit available content. Device tests are required for
-each Messenger/version; an enabled package is not proof of complete API coverage.
+Source, sender, chat and time retain the agreed protected bold header. New payloads
+have no outer fence or header/body blank line. The existing text guard applies
+to every app. No DP1/DPINV1 or Core change is required. Existing outbox payloads
+are not rewritten. See [formatting](../../docs/en/formatting.md) and
+[migration and outbox consent](../../docs/en/delivery.md#app-selection-upgrade).
 
 ### WhatsApp foreground limitation
 
@@ -163,8 +153,8 @@ On 6 December 2026, the user confirmed this on a Samsung S26 Ultra: incoming
 WhatsApp text printed while WhatsApp was in the background, replies stopped
 printing in the open conversation, and new replies printed again after leaving
 the conversation. This foreground check was for WhatsApp; no corresponding
-Signal foreground test is claimed. Other Android apps would require additional
-opt-in source support; the current package allowlist remains unchanged.
+Signal foreground test is claimed. Other apps now require explicit per-package
+selection and remain subject to the same notification availability limit.
 
 ## Delivery behavior
 

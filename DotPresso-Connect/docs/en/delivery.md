@@ -2,7 +2,7 @@
 
 [Deutsch](../de/delivery.md) · [Security](security.md)
 
-Android 0.4.0 captures text notifications allowed by the saved Messenger/chat
+Android captures text notifications allowed by the saved app/title/chat
 rules even while IRC is disconnected. Manual messages also enter the outbox;
 the draft clears only after durable acceptance. This does not confirm printing.
 
@@ -30,6 +30,24 @@ a new automatic attempt. Saved Messenger
 rules continue capturing locally. Disable a source and save to stop its capture.
 Queued entries that no longer satisfy saved rules are held, not silently sent.
 Changing a rule resets its activation time; older entries may therefore remain held.
+
+## App selection upgrade
+
+Android 0.6.0 reads the existing encrypted settings format (schema 1) and writes
+schema 2 when saving. The same Keystore key and authenticated encryption remain
+in use. Existing Messenger-family permissions and activation times remain until
+the app selection is saved; then explicit per-package rules replace that fallback.
+Newly discovered packages stay off. Unchanged rules, including label-only changes,
+retain their activation time. Notification fingerprints for recognized Messenger
+families keep their previous namespace to avoid replaying visible histories.
+
+New queued notifications record `app:<package>` and must match that saved source's
+rule, capture time and destination before sending. Legacy queue entries contain
+only a Messenger-family name. If any variant's permission changes, those legacy
+entries are conservatively held because their original package cannot be proven.
+No payload is rewritten or silently authorized through another variant. The binary
+outbox format and DP1 are unchanged. Review held entries before discarding them;
+do not retry uncertain deliveries without checking Windows.
 
 ## Storage, order and limits
 

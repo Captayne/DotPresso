@@ -19,6 +19,7 @@ import android.view.Window
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
@@ -52,7 +53,11 @@ class DocumentationScreenshots {
                 Messenger.WHATSAPP -> SourceRule(true, chats = setOf("Alex", "Family"))
                 Messenger.SIGNAL -> SourceRule(true, chats = setOf("Sam"))
                 else -> SourceRule()
-            } })
+            } }, appRules = mapOf(
+                "com.whatsapp" to AppRule("WhatsApp", SourceRule(true, chats = setOf("Alex", "Family"))),
+                "org.thoughtcrime.securesms" to AppRule("Signal", SourceRule(true, chats = setOf("Sam"))),
+                "example.demo.mail" to AppRule("Demo Mail", SourceRule(true, true)),
+                "example.demo.calendar" to AppRule("Demo Calendar", SourceRule(true, true))), legacyAppFallback = false)
         main {
             assertNull("No service is permitted in this fixture", ConnectionService.current)
             BridgeState.initialize(context)
@@ -68,10 +73,10 @@ class DocumentationScreenshots {
             BridgeState.setStatus("Verbunden · #dotpresso-demo", "Connected · #dotpresso-demo")
             val whatsapp = IncomingText(Messenger.WHATSAPP, "demo-alex", "Alex", "Alex",
                 "See you at *18:30*!", now)
-            val signal = IncomingText(Messenger.SIGNAL, "demo-sam", "Sam", "Sam",
-                "Ready for your printer.", now + 60000)
             BridgeState.addHistory(HistoryItem("WhatsApp", whatsapp.printableText(), now, "demo-1"))
-            BridgeState.addHistory(HistoryItem("Signal", signal.printableText(), now + 60000, "demo-2"))
+            val mail = IncomingText(AppSource("example.demo.mail", "Demo Mail"), "demo-mail", "Delivery update",
+                "Delivery update", "Your parcel arrives tomorrow.", now + 120000)
+            BridgeState.addHistory(HistoryItem("Demo Mail", mail.printableText(), now + 120000, "demo-3"))
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -80,14 +85,30 @@ class DocumentationScreenshots {
         fun button(label: String) = all().filterIsInstance<Button>().single { it.text.toString() == label }
         fun demoIndicators() {
             all().filterIsInstance<ConnectionIndicator>().forEach { indicator ->
-                val source = Messenger.entries.single { indicator.contentDescription.toString().startsWith(it.title + ":") }
-                indicator.update(providerHealth(ProviderAppState.AVAILABLE, config.rules.getValue(source), true,
+                val label = indicator.contentDescription.toString().substringBefore(":")
+                val rule = config.appRules.values.firstOrNull { it.label == label }?.rule ?: SourceRule()
+                indicator.update(providerHealth(ProviderAppState.AVAILABLE, rule, true,
                     LinkPhase.READY, BridgeState.ircPhase))
             }
             all().filterIsInstance<TextView>().first { it.text.toString().startsWith("Notification access:") }
                 .text = "Notification access: connected"
         }
-        fun settle() { instrumentation.waitForIdleSync(); Thread.sleep(350) }
+        fun settle() {
+            instrumentation.waitForIdleSync()
+            main {
+                // A stopped/locked window may defer traversal. Lay out only our own native
+                // views at their existing window dimensions before drawing documentation.
+                val decor = activity.window.decorView
+                val width = decor.width; val height = decor.height
+                assertTrue(width > 0 && height > 0)
+                views(decor).forEach { it.forceLayout() }
+                decor.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+                decor.layout(0, 0, width, height)
+                views(decor).forEach { it.jumpDrawablesToCurrentState() }
+            }
+            Thread.sleep(350)
+        }
         fun export(target: File) {
             // Gradle removes the disposable package after the run. Preserve only our six
             // synthetic PNGs in a shell-owned directory for the documented adb pull step.
@@ -151,6 +172,7 @@ class DocumentationScreenshots {
         try {
             settle()
             main {
+                all().filterIsInstance<CheckBox>().single { it.text.toString() == "Show checked apps only" }.isChecked = true
                 demoIndicators()
                 activity.window.decorView.findViewWithTag<EditText>("message-draft").setText("Hello from DotPresso!")
             }
@@ -166,18 +188,10 @@ class DocumentationScreenshots {
                 page.scrollBy(0, pos[1] - top[1] - 100)
             }
             capture("03-connection-details")
-            tab("Messengers")
-            main { scrollTo(all().filterIsInstance<TextView>().first { it.text.toString().startsWith("Forwarding lights:") }) }
+            tab("Apps")
             capture("04-notification-access")
             main {
-                val indicator = all().filterIsInstance<ConnectionIndicator>().first {
-                    it.contentDescription.toString().startsWith("WhatsApp:") &&
-                        generateSequence(it.parent) { parent -> parent.parent }.any { parent -> parent is ScrollView }
-                }
-                val page = generateSequence(indicator.parent) { it.parent }.filterIsInstance<ScrollView>().first()
-                val pos = IntArray(2).also(indicator::getLocationOnScreen)
-                val top = IntArray(2).also(page::getLocationOnScreen)
-                page.scrollBy(0, pos[1] - top[1])
+                scrollTo(activity.window.decorView.findViewWithTag<EditText>("app-search"))
             }
             capture("05-chat-selection")
             tab("Messages")

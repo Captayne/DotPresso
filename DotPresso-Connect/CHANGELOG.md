@@ -1,5 +1,18 @@
 # Changelog / Änderungen
 
+## Android 0.6.0 / transport unchanged at 0.2.0
+
+- Selected Android notifications on paper: searchable, scrollable per-app checkboxes,
+  optional exact title/chat filters, observed-source discovery and per-app readiness.
+- Generic BigText, InboxStyle, text and title-only handling; ongoing status and
+  group summaries skipped. New sources off; existing consent, timestamps, queue
+  and fingerprints migrated. No complete chat capture or Core/protocol changes.
+- Scrollbare, durchsuchbare App-Auswahl mit Häkchen und optionalem Titel-/Chatfilter.
+  Allgemeine Android-Benachrichtigungstexte statt Vollständigkeitsversprechen;
+  neue Quellen aus, bisherige Freigaben erhalten. Dokumentation auf Deutsch/Englisch.
+- Password fields retain masking after single-line setup; language recreation
+  retains message drafts even before the next saved-instance callback.
+
 ## Android 0.5.0 / transport unchanged at 0.2.0
 
 - Compact header/body with no added blank line; automatic connection on opening a
