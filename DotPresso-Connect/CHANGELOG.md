@@ -1,5 +1,11 @@
 # Changelog / Änderungen
 
+## Android 0.7.2 / transport unchanged at 0.2.0
+
+- Remove success toasts from shared and manually sent text. No queued/sending popup;
+  use the existing outbox indicator and sent history. Keep failure feedback and drafts.
+- Erfolgs-Popups beim Teilen und manuellen Senden entfernt; Fehlerhinweise bleiben.
+
 ## Android 0.7.1 / transport unchanged at 0.2.0
 
 - Android sharing and selection actions send immediately, with no group-password,

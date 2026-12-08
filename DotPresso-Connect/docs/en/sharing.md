@@ -3,7 +3,7 @@
 [Deutsch](../de/sharing.md) · [Android guide](android-guide.md)
 
 Choose **Share → DotPresso Connect** to send selected text immediately to the
-configured DotPresso printer connection. Connect 0.7.1 requires no further choice
+configured DotPresso printer connection. Connect 0.7.2 requires no further choice
 or Send button after sharing.
 
 ## Share selected text
@@ -15,7 +15,7 @@ or Send button after sharing.
    if disconnected, Connect starts connecting and forwards the waiting text.
 
 Where Android offers text-processing actions, selecting Connect there also sends
-immediately. A short status message confirms queue acceptance. Existing editor
+immediately. Sending uses the existing outbox indicator and history. Existing editor
 drafts are left unchanged after a successful share. A new share is an explicit
 send action and resumes a previously paused connection.
 

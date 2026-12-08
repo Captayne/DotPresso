@@ -16,7 +16,7 @@ Auswahl und kein Senden-Knopf nötig.
    Verbindung; falls getrennt, verbindet sich Connect und liefert den Text nach.
 
 Wo Android Connect als Aktion bei der Textauswahl anbietet, sendet auch diese sofort.
-Eine kurze Statusmeldung bestätigt die Übernahme. Ein vorhandener Editorentwurf
+Der Sendestatus steht in Warteschlangenanzeige und Verlauf. Ein vorhandener Editorentwurf
 bleibt bei erfolgreichem Teilen unverändert. Neues Teilen ist ein ausdrücklicher
 Sendeauftrag und setzt auch eine zuvor pausierte Verbindung fort.
 

@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.7.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.7.2 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -276,7 +276,7 @@ invitation contracts.
 - [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
 - [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)
 
-## Shared text and app artwork (0.7.1)
+## Shared text and app artwork (0.7.2)
 
 `ShareActivity` is the exported `ACTION_SEND text/*` and `ACTION_PROCESS_TEXT`
 entry point. A fresh entry captures available caller metadata, then routes to the

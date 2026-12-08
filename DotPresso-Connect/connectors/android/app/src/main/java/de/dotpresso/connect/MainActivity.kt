@@ -486,7 +486,6 @@ class MainActivity : Activity() {
             message.text.clear()
             sharedOrigin = null; renderSharedSource()
             dismissMessageEditor()
-            toast(ui("Sicher vorgemerkt. Die Nachricht wird bei bestehender Verbindung gesendet.", "Safely queued. The message will be sent when connected."))
         } else {
             toast(ui("Nicht vorgemerkt. Einrichtung und Warteschlange prüfen. Dein gesamter Entwurf bleibt erhalten.", "Not queued. Check setup and outbox capacity. Your entire draft is retained."))
         }
@@ -758,9 +757,6 @@ class MainActivity : Activity() {
             if (!BridgeState.ready && !BridgeState.connecting && ConnectionService.current == null)
                 startConnection(BridgeState.config)
             selectTab(0, true); dismissMessageEditor()
-            toast(if (BridgeState.ready) ui("Versand läuft.", "Sending…")
-                else ui("Text gespeichert. Versand startet, sobald die Verbindung steht.",
-                    "Text saved. Sending starts when connected."))
         } else {
             // Keep every unsent character without overwriting an unrelated draft or asking another question.
             if (message.text.isBlank()) { message.setText(prepared.markdown); sharedOrigin = origin }

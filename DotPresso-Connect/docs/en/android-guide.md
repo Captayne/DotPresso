@@ -1,12 +1,12 @@
 # DotPresso Connect for Android
 
 [Connect README](../../README.md) · [Deutsch](../../README.de.md) ·
-[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.1)
+[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2)
 
 Send selected Android notification text or a message you write yourself to a
 printer controlled by DotPresso for Windows.
 
-This guide describes **Connect 0.7.1**. Screenshots show the real English 0.6.0 app
+This guide describes **Connect 0.7.2**. Screenshots show the real English 0.6.0 app
 interface on a Samsung S26 Ultra using an isolated documentation fixture. Names,
 messages and settings are examples; connection and permission states are
 simulated. No live chat or printing is shown. [Screenshot sources](screenshots.md).
@@ -24,8 +24,8 @@ signed in on the same Android phone. Connect does not ask for its account passwo
 
 ## 1. Install Connect and choose English
 
-Download `DotPresso-Connect-0.7.1-preview.apk` from the
-[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.1).
+Download `DotPresso-Connect-0.7.2-preview.apk` from the
+[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2).
 Open it on your phone and allow installation from the app you used to download
 it when Android requests that permission.
 
