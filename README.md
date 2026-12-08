@@ -10,16 +10,16 @@
 
 **A Markdown editor that makes dot matrix printers fast again – and even turns them into teleprinters.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.1** · Windows 10/11
+**Version 2.2** · Windows 10/11
 
 
 
 ## Downloads
 
 - **Windows 10/11:** [Download DotPresso](https://github.com/Captayne/DotPresso/releases/latest) (current version). Under “Assets”, choose the file `DotPresso-…-Setup.exe`. **Light is free** · Pro with extended features
-- **Android 8 and later:** [Download DotPresso Connect 0.5.0 Preview](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0). Under “Assets”, choose the APK.
+- **Android 8 and later:** [Download DotPresso Connect 0.7.2 Preview](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2). Under “Assets”, choose the APK.
 
-DotPresso for Windows receives and prints. DotPresso Connect forwards selected messenger notifications from your Android phone to DotPresso.
+DotPresso for Windows receives and prints. DotPresso Connect forwards selected messenger notifications from your Android phone to DotPresso – and sends selected text straight to the printer via *Share* (Share&Print).
 
 </div>
 
@@ -52,11 +52,12 @@ More than you might expect from a program for dot matrix printers:
 | Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
+| **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
 | **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with PDF export. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
 | **Chat and teleprint, WhatsApp included**  | AES-encrypted IRC chat, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
 | **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
 | **Mail merge and PDF**                     | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                                                                                                                      |
-| **The little everyday things**             | **Copy&Print**, sticky notes, continuous paper, task lists, dark mode and an English or German interface                                                                                                                                |
+| **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface                                                                                                                                |
 
 **Just try it:** DotPresso Light is free and prints up to four pages per job. **Pro** adds extended typesetting, printing and PDF features and unlimited document length. Exactly what's included is shown in the [comparison table](#light-and-pro--your-choice).
 
@@ -79,9 +80,9 @@ That lets you do a surprising amount:
 - **Pitches from 10 to 20 cpi**, Draft and Letter Quality (LQ), and depending on the printer Courier, OCR-A, OCR-B or Orator.
 - **Align text the way you want:** centred, right-aligned, justified, and two to six newspaper columns with an optional dividing line (Pro).
 - **Multi-level lists** with `1.`, `a)`, `A)`, `i)`, `-` or `*`: DotPresso keeps counting by itself; `Tab` and `Shift+Tab` change the indentation.
-- **Print images as dot graphics**, with adjustable brightness and dot density.
-- **MatrixFont:** print characters like ★, ✓, € or ½ even if your printer doesn't know them out of the box.
-- **Task lists** with `[ ]` and `[x]`, open links with a double-click, and print selected program code unchanged (`</>`).
+- **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour.
+- **Special characters and emoji:** ★, ✓, € or ½, Greek letters, maths and emoji 😊 – whatever the printer doesn't know, DotPresso prints as dot graphics from the Windows fonts and Noto Emoji.
+- **Task lists** with `[ ]` and `[x]`, open links with a double-click (a single click in the preview and the PDF), and print selected program code unchanged (`</>`).
 - **Drawings and frames (Pro):** design lines, boxes and tables. With **Draw** you can even sketch a floor plan using the cursor keys.
 
 **Yes, really: a floor plan!** The Markdown file [Grundriss.md](bilder/Grundriss.md) (in German) is included for you to try.
@@ -115,6 +116,14 @@ Depending on the model, there are also envelopes, card stock, small notes and sp
 There's a recipe in the browser. An address in an e-mail. A few lines you'd rather have on paper. Create a document first and click through the usual print dialog? No need.
 
 **Select the text, press `Ctrl+Alt+N`, done.** DotPresso takes the selection, shows it in the preview and can print it right away. It can even save it as a PDF. For short notes, it's delightfully uncomplicated.
+
+From the browser, text arrives **with its formatting, images and links** – icons and tracking pixels stay out, and images keep the size the page shows them at.
+
+### Compact – the text press (Pro)
+
+Text from the web is often airy: lots of short paragraphs, blank lines, stacked line breaks. On paper that just takes up space. The button with the **vise** squeezes the text together – a bit further with every click: first surplus line breaks, then blank lines between paragraphs, after and before headings.
+
+With a selection it goes even further: into one paragraph, then away with double width, then with bold and italic, and finally with all formatting. **Keep pressing and you end up with a single block of plain text.** Stages with nothing to do are skipped, the selection stays, and `Ctrl+Z` undoes each click separately. Code, link addresses and placeholders are left alone.
 
 ### Online, chat and teleprinter
 
@@ -158,7 +167,7 @@ You just want to type something and see it on paper straight away? **On Air work
 
 #### New: DotPresso Connect – WhatsApp & co. on paper
 
-The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.5.0](../../releases/tag/connect-v0.5.0).
+The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.7.2](../../releases/tag/connect-v0.7.2).
 
 Technical events or status messages – home automation, sensors – can be printed as a running log the same way.
 
@@ -194,7 +203,11 @@ In **Light** you can step through the series in the preview and print the first 
 
 Paper is lovely. But sometimes it simply has to be a file. That's why DotPresso can also **save the formatted print output as a PDF**. For forms, the scanned original can optionally be added as a background.
 
-**Light** exports in Courier and up to four pages. **Pro** can embed the recreated printer fonts in the PDF file. The text stays copyable.
+**Light** exports in Courier and up to four pages. **Pro** can embed the recreated printer fonts in the PDF file. The text stays copyable, links can be clicked, and images can go in as originals.
+
+### Laser and inkjet printers
+
+No dot matrix printer at hand? Right-click the preview → *Print on a Windows printer …* opens the normal print dialog. What comes out is exactly what the preview shows – pages, margins and lines as on the dot matrix printer. With **Pro**, each printer font can get a fixed-width Windows font such as Consolas or Courier New, with real bold and italic.
 
 ### Dark mode
 
@@ -219,23 +232,26 @@ Light or dark? Under *Settings → General → Dark mode* you can switch at any 
 | PDF export                                                  | Courier, up to 4 pages      | With printer fonts   |
 | Online mode, On Air, invitations                            | ✓ during the trial phase    | ✓                    |
 | Dark mode                                                   | ✓                           | ✓                    |
+| Special characters and emoji, clickable links               | ✓                           | ✓                    |
+| Printing on Windows printers (laser, inkjet)                | Up to 4 pages               | ✓                    |
 | Mail merge                                                  | Preview, first record       | Complete             |
 | Centred, right-aligned, justified                           | –                           | ✓                    |
 | Pitch, Draft/LQ and typefaces per paragraph or word         | –                           | ✓                    |
 | Columns (2–6)                                               | –                           | ✓                    |
 | Frames, drawing tables, CSV → framed table                  | –                           | ✓                    |
-| Tidy up text (blank lines, paragraphs)                      | –                           | ✓                    |
+| Compact (line breaks, blank lines, formatting)              | –                           | ✓                    |
 | Images from the clipboard or by drag and drop               | –                           | ✓                    |
 | Network printing via print server (port 9100)               | –                           | ✓                    |
 | Saving and sending `.prn` print data                        | –                           | ✓                    |
 | Original printer fonts in the preview                       | –                           | ✓                    |
+| Windows fonts instead of printer fonts (laser, inkjet)      | –                           | ✓                    |
 
 ### Unlock Pro for €29
 
 A **personal license key** unlocks Pro once and for all. After that you need neither a user account nor an internet connection for it.
 
-1. Send your order by e-mail to **a.keibel@systragon.de**.
-2. Pay **€29** via PayPal to **a.keibel@systragon.de**.
+1. In DotPresso, click **★ Unlock Pro…** and choose **★ Buy Pro (PayPal)…** – or [pay via PayPal](https://www.paypal.com/ncp/payment/KR823H4YTJ3QY) directly. With your phone, use the QR code in the same window.
+2. Pay **€29**. Alternatively, send your order by e-mail to **a.keibel@systragon.de**.
 3. Receive your personal license key by e-mail.
 4. Enter the key in DotPresso – and off you go.
 
@@ -267,7 +283,7 @@ The connection is via **USB**, if needed with a suitable USB-to-parallel cable. 
 
 **Important for getting started:** DotPresso currently runs on **Windows 10/11** and needs a suitable printer for printing. Because the application is not yet digitally signed, Windows SmartScreen may show a security warning on first launch. Only install software from sources you trust; the current downloads are on the [GitHub release page](../../releases/latest).
 
-**No suitable printer?** DotPresso is still worth it – thanks to PDF export (right-click on the preview), especially for filling in forms. It is also planned to print on any printer, as well as possible, what the exported PDF contains.
+**No suitable printer?** DotPresso is still worth it – thanks to PDF export (right-click on the preview), especially for filling in forms. And since version 2.2, DotPresso also prints on laser and inkjet printers – exactly as in the preview.
 
 ## Questions, bugs, ideas? Bring them on!
 
@@ -275,4 +291,4 @@ A printer behaves differently than expected? A feature is missing? You have an i
 
 ---
 
-© 2026 Dr.-Ing. Andreas Keibel. **DotPresso for Windows is not open-source software.** This repository serves publication and exchange. Exception: **DotPresso Connect** in the folder [`DotPresso-Connect`](DotPresso-Connect/) is licensed under the Apache License 2.0. Contact: info@systragon.de. The MatrixFont contains glyphs from Terminus Font and GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. **DotPresso for Windows is not open-source software.** This repository serves publication and exchange. Exception: **DotPresso Connect** in the folder [`DotPresso-Connect`](DotPresso-Connect/) is licensed under the Apache License 2.0. Contact: info@systragon.de. The MatrixFont contains glyphs from Terminus Font and GNU Unifont, emoji come from Noto Emoji (all SIL Open Font License 1.1).
