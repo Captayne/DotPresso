@@ -10,16 +10,16 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.1** · Windows 10/11
+**Version 2.2** · Windows 10/11
 
 
 
 ## Downloads
 
 - **Windows 10/11:** [DotPresso herunterladen](https://github.com/Captayne/DotPresso/releases/latest) (aktuelle Version). Unter „Assets“ die Datei `DotPresso-…-Setup.exe` auswählen. **Light ist kostenlos** · Pro mit erweiterten Funktionen
-- **Android ab Version 8:** [DotPresso Connect 0.5.0 Preview herunterladen](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.5.0). Unter „Assets“ die APK auswählen.
+- **Android ab Version 8:** [DotPresso Connect 0.7.2 Preview herunterladen](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2). Unter „Assets“ die APK auswählen.
 
-DotPresso für Windows empfängt und druckt. DotPresso Connect leitet ausgewählte Messenger-Benachrichtigungen vom Android-Handy an DotPresso weiter.
+DotPresso für Windows empfängt und druckt. DotPresso Connect leitet ausgewählte Messenger-Benachrichtigungen vom Android-Handy an DotPresso weiter – und schickt markierte Texte über *Teilen* direkt an den Drucker (Share&Print).
 
 </div>
 
@@ -52,11 +52,12 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 | Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
+| **Auch auf Laser und Tinte**                           | Drucken über Windows auf jedem Drucker – genau wie in der Vorschau, wahlweise mit Windows-Schriften; Bilder in Farbe                                                                                                                                                         |
 | **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit PDF-Export. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
 | **Chatten und fernschreiben, auch WhatsApp-Meldungen** | AES-verschlüsselter IRC-Chat, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine. Mit **DotPresso Connect** auch direkt z. B. WhatsApp-Meldungen automatisch ausdrucken.         |
 | **Formulare und Etiketten**                            | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                                                                                                                                                |
 | **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
-| **Die kleinen Dinge im Alltag**                        | **Copy&Print**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche                                                                                                                                                                    |
+| **Die kleinen Dinge im Alltag**                        | **Copy&Print**, **Verdichten**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche                                                                                                                                                                    |
 
 
 
@@ -81,9 +82,9 @@ Damit kannst du erstaunlich viel anstellen:
 - **Zeichendichten von 10 bis 20 cpi**, Draft und Schönschrift (LQ), je nach Drucker auch Courier, OCR-A, OCR-B oder Orator.
 - **Text nach Wunsch ausrichten:** zentriert, rechtsbündig, Blocksatz und zwei bis sechs Zeitungsspalten mit optionaler Trennlinie (Pro).
 - **Mehrstufige Listen** mit `1.`, `a)`, `A)`, `i)`, `-` oder `*`: DotPresso zählt selbst weiter; `Tab` und `Umschalt+Tab` ändern die Einrückung.
-- **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte.
-- **MatrixFont:** Zeichen wie ★, ✓, € oder ½ drucken, selbst wenn der Drucker sie nicht von Haus aus kennt.
-- **Aufgabenlisten** mit `[ ]` und `[x]`, Links per Doppelklick öffnen und ausgewählten Programmcode unverändert drucken (`</>`).
+- **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe.
+- **Sonderzeichen und Emoji:** ★, ✓, € oder ½, griechische Buchstaben, Mathematik und Emoji 😊 – was der Drucker nicht kennt, holt DotPresso als Punktgrafik aus den Windows-Schriften und Noto Emoji.
+- **Aufgabenlisten** mit `[ ]` und `[x]`, Links per Doppelklick öffnen (in Vorschau und PDF per Klick) und ausgewählten Programmcode unverändert drucken (`</>`).
 - **Zeichnungen und Rahmen (Pro):** Linien, Kästen und Tabellen gestalten. Mit **Draw** kannst du sogar per Cursortasten einen Grundriss zeichnen.
 
 **Ja, wirklich: einen Grundriss!** Die Markdown-Datei [Grundriss.md](bilder/Grundriss.md) zum Ausprobieren ist dabei.
@@ -117,6 +118,14 @@ Dazu kommen, je nach Modell, Umschläge, Karton, kleine Notizzettel und speziell
 Da ist ein Rezept im Browser oder ein Text in einer Email oder einer Whatsapp-Message, eine Adresse in einer E-Mail, eine Wegbeschreibung, ein Termin, eine Einkaufsliste.  Ein paar Zeilen, die du lieber auf Papier hättest. Dafür erst ein Dokument anlegen und den üblichen Druckdialog durchklicken? Muss nicht sein.
 
 **Text markieren, `Strg+Alt+N` drücken, fertig.** DotPresso übernimmt die Auswahl, zeigt sie in der Vorschau und kann sie sofort drucken. Und sogar als PDF speichern. Gerade für kurze Notizen ist das herrlich unkompliziert.
+
+Aus dem Browser kommt der Text **mit Formatierung, Bildern und Links** – Symbole und Zählpixel bleiben draußen, Bilder behalten die Größe, mit der die Seite sie zeigt.
+
+### Verdichten – die Textpresse (Pro)
+
+Text aus dem Netz ist oft luftig: viele kurze Absätze, Leerzeilen, gestapelte Umbrüche. Auf Papier kostet das nur Platz. Der Knopf mit dem **Schraubstock** presst den Text zusammen – mit jedem Klick ein Stück weiter: erst überzählige Umbrüche, dann Leerzeilen zwischen Absätzen, nach und vor Überschriften.
+
+Mit einer Markierung geht es noch weiter: zu einem Absatz, dann weg mit der Breitschrift, dann mit fett und kursiv und zuletzt mit allen Formatierungen. **Wer lange genug drückt, hat am Ende einen einzigen Block reinen Text.** Stufen ohne Arbeit werden übersprungen, die Markierung bleibt stehen, und `Strg+Z` nimmt jeden Klick einzeln zurück. Code, Link-Adressen und Platzhalter bleiben dabei unberührt.
 
 ### Online, Chat und Fernschreiber
 
@@ -160,7 +169,7 @@ Du möchtest einfach nur etwas tippen und sofort auf Papier sehen? **On Air geht
 
 #### Neu: DotPresso Connect – WhatsApp & Co. auf Papier
 
-Die Android-App **[DotPresso Connect](DotPresso-Connect/)** leitet ausgewählte Messenger-Benachrichtigungen – zum Beispiel aus WhatsApp oder Signal – verschlüsselt in den DotPresso-Kanal weiter. Die Familie schreibt wie gewohnt im Messenger, und beim Empfänger rattert der Nadeldrucker. Connect ist **Open Source (Apache 2.0)** und liegt als Vorschau-Version unter [connect-v0.5.0](../../releases/tag/connect-v0.5.0).
+Die Android-App **[DotPresso Connect](DotPresso-Connect/)** leitet ausgewählte Messenger-Benachrichtigungen – zum Beispiel aus WhatsApp oder Signal – verschlüsselt in den DotPresso-Kanal weiter. Die Familie schreibt wie gewohnt im Messenger, und beim Empfänger rattert der Nadeldrucker. Connect ist **Open Source (Apache 2.0)** und liegt als Vorschau-Version unter [connect-v0.7.2](../../releases/tag/connect-v0.7.2).
 
 Auch technische Ereignisse oder Statusmeldungen – Hausautomatisierung, Sensoren – können so als fortlaufendes Protokoll ausgedruckt werden.
 
@@ -196,7 +205,11 @@ In **Light** kannst du die Serie in der Vorschau durchspielen und den ersten Dat
 
 Papier ist schön. Aber manchmal soll es eben eine Datei sein. Deshalb kann DotPresso die formatierte Druckausgabe auch **als PDF speichern**. Bei Formularen lässt sich der gescannte Vordruck optional als Hintergrund hinzufügen.
 
-**Light** exportiert mit Courier und bis zu vier Seiten. **Pro** kann die nachgebildeten Druckerschriften in die PDF-Datei einbetten. Der Text bleibt kopierbar.
+**Light** exportiert mit Courier und bis zu vier Seiten. **Pro** kann die nachgebildeten Druckerschriften in die PDF-Datei einbetten. Der Text bleibt kopierbar, Links sind anklickbar, und Bilder kommen auf Wunsch im Original hinein.
+
+### Laser- und Tintenstrahldrucker
+
+Kein Nadeldrucker zur Hand? Rechtsklick auf die Vorschau → *Auf Windows-Drucker drucken …* öffnet den normalen Druckdialog. Heraus kommt genau das, was die Vorschau zeigt – Seiten, Ränder und Zeilen wie auf dem Nadeldrucker. Mit **Pro** bekommt jede Druckerschrift auf Wunsch eine Windows-Festbreitenschrift wie Consolas oder Courier New, mit echtem Fett und Kursiv.
 
 ### Dunkler Modus
 
@@ -221,23 +234,26 @@ Lieber hell oder dunkel? Unter *Einstellungen → Allgemein → Dunkler Modus* s
 | PDF-Export                                                 | Courier, bis zu 4 Seiten   | Mit Druckerschriften |
 | Online-Modus, On Air, Einladungen                          | ✓ während der Testphase    | ✓                    |
 | Dunkler Modus                                              | ✓                          | ✓                    |
+| Sonderzeichen und Emoji, klickbare Links                   | ✓                          | ✓                    |
+| Druck auf Windows-Druckern (Laser, Tinte)                  | Bis zu 4 Seiten            | ✓                    |
 | Seriendruck                                                | Vorschau, erster Datensatz | Vollständig          |
 | Zentrierung, rechtsbündige Ausrichtung, Blocksatz          | –                          | ✓                    |
 | Zeichendichte, Draft/LQ und Schriften pro Absatz oder Wort | –                          | ✓                    |
 | Spaltensatz (2–6 Spalten)                                  | –                          | ✓                    |
 | Rahmen, Tabellen zeichnen, CSV → Rahmentabelle             | –                          | ✓                    |
-| Text bereinigen (Leerzeilen, Absätze)                      | –                          | ✓                    |
+| Verdichten (Umbrüche, Leerzeilen, Formatierungen)          | –                          | ✓                    |
 | Bilder aus der Zwischenablage oder per Drag-and-drop       | –                          | ✓                    |
 | Netzwerkdruck über Printserver (Port 9100)                 | –                          | ✓                    |
 | `.prn`-Druckdaten speichern und ausgeben                   | –                          | ✓                    |
 | Original-Druckerschriften in der Vorschau                  | –                          | ✓                    |
+| Windows-Schriften statt Druckerschriften (Laser, Tinte)    | –                          | ✓                    |
 
 ### Pro für 29 € freischalten
 
 Mit einem **persönlichen Lizenzschlüssel** schaltest du Pro einmalig frei. Danach brauchst du dafür weder ein Benutzerkonto noch eine Internetverbindung.
 
-1. Bestellung per E-Mail an **a.keibel@systragon.de** senden.
-2. **29 €** per PayPal an **a.keibel@systragon.de** bezahlen.
+1. In DotPresso auf **★ Pro freischalten…** klicken und **★ Pro kaufen (PayPal)…** wählen – oder direkt [per PayPal bezahlen](https://www.paypal.com/ncp/payment/KR823H4YTJ3QY). Mit dem Handy geht es über den QR-Code im selben Fenster.
+2. **29 €** bezahlen. Alternativ: Bestellung per E-Mail an **a.keibel@systragon.de**.
 3. Den persönlichen Lizenzschlüssel per E-Mail erhalten.
 4. Den Schlüssel in DotPresso eingeben – und loslegen.
 
@@ -269,7 +285,7 @@ Der Anschluss erfolgt über **USB**, bei Bedarf mit einem geeigneten USB-auf-Par
 
 **Wichtig für den Start:** DotPresso läuft derzeit unter **Windows 10/11** und benötigt zum Drucken einen geeigneten Drucker. Weil die Anwendung noch nicht digital signiert ist, kann Windows SmartScreen beim ersten Start eine Sicherheitsmeldung zeigen. Installiere Software nur aus Quellen, denen du vertraust; die aktuellen Downloads findest du auf der [GitHub-Release-Seite](../../releases/latest). 
 
-**Kein passender Drucker?** DotPresso lohnt sich trotzdem – dank PDF-Export (rechte Maustaste auf die Vorschau), gerade beim Ausfüllen von Formularen. Geplant ist außerdem, auf beliebigen Druckern so gut wie möglich das auszugeben, was auch im exportierten PDF steht.
+**Kein passender Drucker?** DotPresso lohnt sich trotzdem – dank PDF-Export (rechte Maustaste auf die Vorschau), gerade beim Ausfüllen von Formularen. Und seit Version 2.2 druckt DotPresso auch auf Laser- und Tintenstrahldruckern – genau wie in der Vorschau.
 
 ## Fragen, Fehler, Ideen? Immer her damit!
 
@@ -277,4 +293,4 @@ Ein Drucker verhält sich anders als erwartet? Dir fehlt eine Funktion? Du hast 
 
 ---
 
-© 2026 Dr.-Ing. Andreas Keibel. **DotPresso für Windows ist keine Open-Source-Software.** Dieses Repository dient der Veröffentlichung und dem Austausch. Ausnahme: **DotPresso Connect** im Ordner [`DotPresso-Connect`](DotPresso-Connect/) steht unter der Apache License 2.0. Kontakt: info@systragon.de. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont (SIL Open Font License 1.1).
+© 2026 Dr.-Ing. Andreas Keibel. **DotPresso für Windows ist keine Open-Source-Software.** Dieses Repository dient der Veröffentlichung und dem Austausch. Ausnahme: **DotPresso Connect** im Ordner [`DotPresso-Connect`](DotPresso-Connect/) steht unter der Apache License 2.0. Kontakt: info@systragon.de. Der MatrixFont enthält Glyphen aus Terminus Font und GNU Unifont, Emoji stammen aus Noto Emoji (jeweils SIL Open Font License 1.1).
