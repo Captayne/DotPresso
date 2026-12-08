@@ -19,7 +19,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inspector.WindowInspector
 import android.widget.Button
-import android.widget.ListView
 import android.widget.TextView
 import androidx.test.platform.app.InstrumentationRegistry
 import java.util.concurrent.TimeUnit
@@ -93,7 +92,7 @@ class SharedTextTest {
         assertNull(SharedTextReader.clip(uri))
     }
 
-    @Test(timeout = 60000) fun sharedHtmlIsReviewedBeforeAnAtomicNumberedSendAndExistingDraftsCanBeKept() {
+    @Test(timeout = 60000) fun sharesSendImmediatelyWithoutChangingDraftsSettingsOrSendingAgainOnRecreation() {
         isolated()
         main {
             BridgeState.initialize(context); assertNull(ConnectionService.current)
@@ -102,44 +101,54 @@ class SharedTextTest {
             BridgeState.ready = true // No service or external network is allowed in this fixture.
             UiSettings.select(context, UiLanguage.EN)
         }
-        val activity: Activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+        var activity: Activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        val draft = activity.window.decorView.findViewWithTag<MessageEditText>("message-draft")
-        fun share(text: String, html: String?) {
-            main { context.startActivity(Intent(context, ShareActivity::class.java).setAction(Intent.ACTION_SEND)
-                .setType("text/html").putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_HTML_TEXT, html)
-                .putExtra(Intent.EXTRA_SUBJECT, "Example selection").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            await("Share options missing") { allWindows().filterIsInstance<TextView>().any { it.text.toString() == "Prepare as a message" } }
-            main {
-                val list = allWindows().filterIsInstance<ListView>().last()
-                list.performItemClick(list.getChildAt(0), 0, list.adapter.getItemId(0))
-            }
+        fun share(text: String, html: String?, process: Boolean = false) {
+            main { context.startActivity(Intent(context, ShareActivity::class.java)
+                .setAction(if (process) Intent.ACTION_PROCESS_TEXT else Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+                .putExtra(Intent.EXTRA_HTML_TEXT, html).putExtra(Intent.EXTRA_SUBJECT, "Example selection")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
         try {
+            main { activity.window.decorView.findViewWithTag<MessageEditText>("message-draft").setText("Existing private draft") }
             val body = "<h1>Example</h1><p><b>Bold</b> <a href='https://example.invalid/'>link</a></p>" + "<p>消息 😀 text</p>".repeat(1300)
             share("Selected source text", body)
-            await("HTML did not reach editor") { draft.text.startsWith("# Example") }
+            await("Share was not queued automatically") { BridgeState.queuedCount > 1 }
             main {
-                assertEquals(0, BridgeState.queuedCount)
-                assertTrue(draft.text.contains("**Bold**"))
-                val row = draft.parent as ViewGroup
-                (0 until row.childCount).map(row::getChildAt).filterIsInstance<Button>().single().performClick()
                 val queued = checkNotNull(BridgeState.outbox).snapshot()
-                assertTrue(queued.size > 1)
+                assertTrue(queued.first().text.contains("# Example"))
+                assertTrue(queued.first().text.contains("**Bold**"))
                 assertTrue(queued.all { it.text.startsWith("**Shared text · Example selection · ") })
                 assertTrue(queued.first().text.contains("(Part 1/"))
                 assertTrue(queued.all { it.text.toByteArray(Charsets.UTF_8).size <= 32768 })
-                assertEquals("", draft.text.toString())
+                assertEquals("Existing private draft", activity.window.decorView.findViewWithTag<MessageEditText>("message-draft").text.toString())
+                assertEquals("synthetic-only", BridgeState.config.groupPassword)
+                assertEquals(Intent.ACTION_MAIN, activity.intent.action)
+                assertFalse(allWindows().filterIsInstance<TextView>().any { it.text.toString() in
+                    setOf("Use as group password", "Prepare as a message", "Append", "Replace") })
                 assertNull(ConnectionService.current)
                 checkNotNull(BridgeState.outbox).discard()
-                draft.setText("Existing private draft")
             }
-            share("new text", null)
-            await("Draft protection missing") { allWindows().filterIsInstance<Button>().any { it.text.toString() == "Cancel" } }
+            share("new group password", null)
+            await("Plain text share did not send immediately") { BridgeState.queuedCount == 1 }
             main {
-                allWindows().filterIsInstance<Button>().last { it.text.toString() == "Cancel" }.performClick()
-                assertEquals("Existing private draft", draft.text.toString())
-                assertEquals(0, BridgeState.queuedCount)
+                assertTrue(checkNotNull(BridgeState.outbox).snapshot().single().text.endsWith("\nnew group password"))
+                assertEquals("synthetic-only", BridgeState.config.groupPassword)
+                checkNotNull(BridgeState.outbox).discard()
+            }
+            share("Selected toolbar text", null, process = true)
+            await("Selection toolbar did not send immediately") { BridgeState.queuedCount == 1 }
+            val monitor = instrumentation.addMonitor(MainActivity::class.java.name, null, false)
+            try {
+                main { activity.recreate() }
+                activity = checkNotNull(instrumentation.waitForMonitorWithTimeout(monitor, 10000))
+            } finally { instrumentation.removeMonitor(monitor) }
+            instrumentation.waitForIdleSync()
+            main {
+                assertEquals("Recreation repeated a share", 1, BridgeState.queuedCount)
+                assertEquals("Existing private draft", activity.window.decorView.findViewWithTag<MessageEditText>("message-draft").text.toString())
+                assertNull(ConnectionService.current)
             }
         } finally {
             main {
@@ -148,5 +157,31 @@ class SharedTextTest {
                 assertNull(ConnectionService.current)
             }
         }
+    }
+
+    @Test(timeout = 30000) fun failedShareRetainsTheTextAlongsideAnExistingDraftWithoutAQuestion() {
+        isolated()
+        main {
+            BridgeState.initialize(context); BridgeState.save(AppConfig())
+            checkNotNull(BridgeState.outbox).discard(); UiSettings.select(context, UiLanguage.EN)
+        }
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val draft = activity.window.decorView.findViewWithTag<MessageEditText>("message-draft")
+        try {
+            main {
+                draft.setText("Existing private draft")
+                context.startActivity(Intent(context, ShareActivity::class.java).setAction(Intent.ACTION_SEND)
+                    .setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Unsent shared text")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            await("Failed shared text was lost") { draft.text.toString() == "Existing private draft\n\nUnsent shared text" }
+            main {
+                assertEquals(0, BridgeState.queuedCount)
+                assertEquals("", BridgeState.config.groupPassword)
+                assertEquals(Intent.ACTION_MAIN, activity.intent.action)
+                assertNull(ConnectionService.current)
+            }
+        } finally { main { activity.finish(); draft.text.clear() } }
     }
 }

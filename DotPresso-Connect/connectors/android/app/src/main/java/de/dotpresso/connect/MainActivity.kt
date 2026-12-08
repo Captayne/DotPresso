@@ -736,12 +736,14 @@ class MainActivity : Activity() {
 
     private fun acceptIntent(intent: Intent?) {
         if (intent?.action !in setOf(Intent.ACTION_SEND, Intent.ACTION_PROCESS_TEXT)) return
+        val sourcePackage = intent?.getStringExtra(ShareActivity.SOURCE_PACKAGE)
+            ?: callingPackage ?: referrer?.takeIf { it.scheme == "android-app" }?.host
+        // Consume this share before queuing: recreating or reopening this screen must not print it again.
+        setIntent(Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN))
         val shared = try { SharedTextReader.intent(intent) } catch (_: Exception) { null }
         if (shared == null) {
             toast(ui("Kein lesbarer Text empfangen oder Text zu groß (höchstens 1 Mi Zeichen).", "No readable text received, or text too large (maximum 1 Mi characters).")); return
         }
-        val sourcePackage = intent?.getStringExtra(ShareActivity.SOURCE_PACKAGE)
-            ?: callingPackage ?: referrer?.takeIf { it.scheme == "android-app" }?.host
         val app = sourcePackage?.takeIf { it != packageName }?.let { pkg ->
             runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrNull()
         } ?: ui("Geteilter Text", "Shared text")
@@ -751,31 +753,21 @@ class MainActivity : Activity() {
         val page = shared.plain.trim().lineSequence().lastOrNull()?.trim()?.let(HtmlMarkdown::safeLink)
         val prepared = if (shared.formatted && page != null && page.startsWith("http") && !shared.markdown.contains(page))
             shared.copy(markdown = shared.markdown + "\n\n<$page>") else shared
-        if (intent?.action == Intent.ACTION_PROCESS_TEXT) prepareSharedText(prepared, origin)
-        else if (InvitationCodec.find(shared.plain) != null) populateInvitation(shared.plain)
-        else AlertDialog.Builder(this).setTitle(ui("Geteilten Text verwenden", "Use shared text"))
-            .setItems(arrayOf(ui("Als Nachricht vorbereiten", "Prepare as a message"), ui("Als Gruppenpasswort einsetzen", "Use as group password"))) { _, choice ->
-                if (choice == 0) prepareSharedText(prepared, origin)
-                else if (shared.plain.contains('\n') || shared.plain.contains('\r')) toast(ui("Bitte nur das Passwort kopieren oder teilen.", "Please copy or share only the password."))
-                else { fields.getValue("groupPassword").setText(shared.plain); selectTab(2, true) }
-            }.setNegativeButton(ui("Abbrechen", "Cancel"), null).show()
-    }
-
-    private fun prepareSharedText(shared: SharedText, origin: SharedOrigin) {
-        fun apply(append: Boolean) {
-            if (append) {
-                message.append("\n\n" + shared.markdown)
-                sharedOrigin = null // A combined draft must not be attributed to just one source.
-            } else { message.setText(shared.markdown); sharedOrigin = origin }
+        if (BridgeState.enqueueManual(prepared.markdown, origin.app, origin)) {
+            // Sharing is an explicit send action, including after a paused connection.
+            if (!BridgeState.ready && !BridgeState.connecting && ConnectionService.current == null)
+                startConnection(BridgeState.config)
+            selectTab(0, true); dismissMessageEditor()
+            toast(ui("Geteilter Text zum Senden vorgemerkt.", "Shared text queued for sending."))
+        } else {
+            // Keep every unsent character without overwriting an unrelated draft or asking another question.
+            if (message.text.isBlank()) { message.setText(prepared.markdown); sharedOrigin = origin }
+            else { message.append("\n\n" + prepared.markdown); sharedOrigin = null }
             selectTab(0, true); dismissMessageEditor(); renderSharedSource()
-            if (shared.formatted) toast(ui("Formatierung als Markdown übernommen. Prüfen und Senden wählen.", "Formatting imported as Markdown. Review and choose Send."))
+            toast(ui("Nicht gesendet. Einrichtung und Warteschlange prüfen. Der geteilte Text bleibt im Entwurf.",
+                "Not sent. Check setup and outbox capacity. The shared text is retained in the draft."))
         }
-        if (message.text.isBlank()) apply(false)
-        else AlertDialog.Builder(this).setTitle(ui("Vorhandener Textentwurf", "Existing message draft"))
-            .setMessage(ui("Geteilten Text anfügen oder den Entwurf ersetzen?", "Append the shared text or replace the draft?"))
-            .setPositiveButton(ui("Anfügen", "Append")) { _, _ -> apply(true) }
-            .setNeutralButton(ui("Ersetzen", "Replace")) { _, _ -> apply(false) }
-            .setNegativeButton(ui("Abbrechen", "Cancel"), null).show()
+        render()
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -2,21 +2,30 @@
 
 [Deutsch](../de/sharing.md) · [Android guide](android-guide.md)
 
-Connect 0.7.0 accepts selected text from other Android apps and copied text from
-the clipboard. You review the Markdown draft before sending it to the configured
-DotPresso printer connection.
+Choose **Share → DotPresso Connect** to send selected text immediately to the
+configured DotPresso printer connection. Connect 0.7.1 requires no further choice
+or Send button after sharing.
 
 ## Share selected text
 
 1. Select text in the source app and choose **Share → DotPresso Connect**. Expand
    Android's app list if Connect is not among the first suggested targets.
-2. Choose **Prepare as a message**. Where Android offers text-processing actions,
-   Connect is also available directly from the selection toolbar.
-3. Review the text and the source label. Existing drafts offer **Append**,
-   **Replace** or **Cancel**. Appending creates a mixed draft without attributing
-   all its text to one source. Tap the source label to remove it if needed.
-4. Choose **Send**, or **Queue** while disconnected. Nothing is sent merely by
-   opening the share target, importing or pasting.
+2. Connect converts available formatting and immediately accepts the complete
+   text into its encrypted outbox. Sending starts through the saved connection;
+   if disconnected, Connect starts connecting and forwards the waiting text.
+
+Where Android offers text-processing actions, selecting Connect there also sends
+immediately. A short status message confirms queue acceptance. Existing editor
+drafts are left unchanged after a successful share. A new share is an explicit
+send action and resumes a previously paused connection.
+
+Sharing always treats the supplied text as a message. Import DotPresso invitations
+explicitly in **Setup**; paste group passwords into their setup field.
+
+If setup is incomplete or the complete text cannot be queued, Connect reports the
+failure and retains the shared text in the editor. An existing draft is preserved
+with the failed text appended. Complete setup or free outbox space, then send the
+retained draft. There is no password, preview or append/replace question.
 
 The app's supplied text MIME types are supported, including plain text, HTML and
 Markdown. A source must actually supply text; sharing a PDF, image, attachment or
@@ -29,6 +38,9 @@ paste action. Connect prefers supplied HTML, otherwise Android formatting spans,
 otherwise plain text. **Paste as plain text** deliberately uses the plain version.
 The keyboard's own clipboard tool may supply only plain text; Connect's Paste
 button reads the available clipboard formats when you tap it.
+
+Pasting prepares an editable draft; review it and choose **Send**. Clipboard
+pasting alone does not send automatically. Tap a draft's source label to remove it.
 
 The clipboard is read only after your paste action while Connect is in front.
 It is not monitored in the background. Clipboard attribution says **Clipboard**;

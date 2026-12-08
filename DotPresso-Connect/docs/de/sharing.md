@@ -2,22 +2,32 @@
 
 [English](../en/sharing.md) · [Schnellstart](getting-started.md)
 
-Connect 0.7.0 übernimmt markierte Texte anderer Android-Apps und kopierten Text
-aus der Zwischenablage. Den Markdown-Entwurf prüfst du vor dem Senden an die
-eingerichtete DotPresso-Druckerverbindung.
+Wähle **Teilen → DotPresso Connect**, um markierten Text sofort an die eingerichtete
+DotPresso-Druckerverbindung zu senden. Ab Connect 0.7.1 ist danach keine weitere
+Auswahl und kein Senden-Knopf nötig.
 
 ## Markierten Text teilen
 
 1. In der Quell-App Text markieren und **Teilen → DotPresso Connect** wählen.
    Androids vollständige App-Liste öffnen, falls Connect nicht unter den ersten
    vorgeschlagenen Zielen steht.
-2. **Als Nachricht vorbereiten** wählen. Wo Android Textverarbeitungsaktionen
-   anbietet, erscheint Connect auch direkt im Menü der Textauswahl.
-3. Text und Quellenangabe prüfen. Bei vorhandenem Entwurf **Anfügen**, **Ersetzen**
-   oder **Abbrechen** wählen. Anfügen erzeugt einen gemischten Entwurf ohne alleinige
-   Quellenzuordnung. Antippen der Quellenangabe entfernt sie bei Bedarf.
-4. **Senden** beziehungsweise offline **Vormerken** wählen. Teilen, Übernehmen
-   und Einfügen allein senden nichts.
+2. Connect wandelt verfügbare Formatierung um und übernimmt den vollständigen Text
+   sofort in die verschlüsselte Warteschlange. Der Versand läuft über die gespeicherte
+   Verbindung; falls getrennt, verbindet sich Connect und liefert den Text nach.
+
+Wo Android Connect als Aktion bei der Textauswahl anbietet, sendet auch diese sofort.
+Eine kurze Statusmeldung bestätigt die Übernahme. Ein vorhandener Editorentwurf
+bleibt bei erfolgreichem Teilen unverändert. Neues Teilen ist ein ausdrücklicher
+Sendeauftrag und setzt auch eine zuvor pausierte Verbindung fort.
+
+Geteilter Text wird immer als Nachricht behandelt. DotPresso-Einladungen ausdrücklich
+unter **Einrichtung** importieren; Gruppenpasswörter in ihr Einrichtungsfeld einfügen.
+
+Bei fehlender Einrichtung oder fehlgeschlagener vollständiger Übernahme meldet
+Connect den Fehler und erhält den geteilten Text im Editor. Ein vorhandener Entwurf
+bleibt erhalten, der fehlgeschlagene Text wird angefügt. Einrichtung vervollständigen
+oder Platz in der Warteschlange schaffen, dann den erhaltenen Entwurf senden.
+Es gibt keine Passwort-, Vorschau- oder Anfügen-/Ersetzen-Rückfrage.
 
 Unterstützt werden gelieferte Textformate wie Klartext, HTML und Markdown. Die
 Quell-App muss tatsächlich Text übergeben; ein geteiltes PDF, Bild oder ein Anhang
@@ -30,6 +40,9 @@ des Editors verwenden. Connect bevorzugt HTML, dann Android-Textformatierungen u
 sonst Klartext. **Als unformatierten Text einfügen** verwendet bewusst die reine
 Textdarstellung. Die Zwischenablagefunktion einer Tastatur kann nur Klartext liefern;
 Connects Einfügen-Knopf liest die verfügbaren Formate beim Antippen.
+
+Einfügen bereitet einen bearbeitbaren Entwurf vor: prüfen und **Senden** wählen.
+Einfügen allein sendet nichts. Antippen einer Quellenangabe entfernt sie bei Bedarf.
 
 Die Zwischenablage wird nach deiner Einfügeaktion bei geöffneter App gelesen,
 nicht im Hintergrund überwacht. Als Quelle steht **Zwischenablage**, weil diese

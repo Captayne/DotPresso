@@ -8,7 +8,7 @@ forwards the available text to **DotPresso for Windows**, which prints it when
 configured. You can also write directly or build your own connector with the
 included Kotlin/JVM library.
 
-[Download Android APK](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.0/DotPresso-Connect-0.7.0-preview.apk) ·
+[Download Android APK](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.1/DotPresso-Connect-0.7.1-preview.apk) ·
 [Illustrated Android guide](docs/en/android-guide.md) · [Deutsch](README.de.md) ·
 [Build from source](docs/en/build.md)
 
@@ -50,7 +50,7 @@ printing. Configure its printer and any printing schedule on Windows.
 1. Install and configure [DotPresso for Windows](https://github.com/Captayne/DotPresso).
    Create an invitation for your printer connection, or have the matching IRC
    server, TLS port, channel and group password ready.
-2. Install the [Connect 0.7.0 preview APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.0)
+2. Install the [Connect 0.7.1 preview APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.1)
    on **Android 8 or newer**. For updates, install over the existing app using
    an APK with the same signing certificate; uninstalling removes local settings
    and pending messages.
@@ -94,8 +94,8 @@ they are subsequently read on the phone.
   apps and optionally restrict exact notification titles or chats.
 - **See what is ready:** IRC and per-app lights explain blocked, connecting
   and ready states. Tap a light for its reason.
-- **Write directly:** send a message from Connect or prepare shared text from
-  another Android app. Shared text is sent only after you choose to send it.
+- **Send selected text:** choose **Share → DotPresso Connect** in another Android
+  app to send immediately. You can also write or paste into Connect's editor.
 - **Recover after connection loss:** reconnect automatically and forward waiting
   entries from the encrypted persistent outbox.
 - **Keep available formatting:** forward a bold source/sender/time header,
@@ -172,8 +172,8 @@ messages. Read the [security and privacy details](docs/en/security.md).
 | [Delivery and recovery](docs/en/delivery.md) | Reconnection, queue limits and interrupted sends |
 | [Screenshot sources](docs/en/screenshots.md) | Image provenance and reproducible, isolated capture instructions |
 
-Android app: **0.7.0** · transport library: **0.2.0** ·
-[Release notes](docs/en/release-notes-0.7.0.md) · [Changelog](CHANGELOG.md)
+Android app: **0.7.1** · transport library: **0.2.0** ·
+[Release notes](docs/en/release-notes-0.7.1.md) · [Changelog](CHANGELOG.md)
 
 ## License and contact
 

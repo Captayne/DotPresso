@@ -1,5 +1,14 @@
 # Changelog / Änderungen
 
+## Android 0.7.1 / transport unchanged at 0.2.0
+
+- Android sharing and selection actions send immediately, with no group-password,
+  preview or draft-choice dialog. Keep successful shares independent of editor drafts.
+- Start the saved connection for explicit sharing, including after a pause. Preserve
+  failed shared text alongside existing drafts; consume intents to avoid replay.
+- Add native automatic-share, failed-acceptance, recreation and real TLS/DP1 checks.
+- Update English/German guides; clipboard pasting still prepares an editable draft.
+
 ## Android 0.7.0 / transport unchanged at 0.2.0
 
 - Share target for text MIME types and selected-text processing; HTML/style-span

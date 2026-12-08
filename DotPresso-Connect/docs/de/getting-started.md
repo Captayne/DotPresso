@@ -113,11 +113,12 @@ Platzbedarf am unteren Bildschirmrand blendet die Reiter nicht aus.
 
 ## Markierten Text teilen oder einfügen
 
-Text in einer anderen App markieren und **Teilen → DotPresso Connect → Als Nachricht
-vorbereiten** wählen. Wo Android es anbietet, erscheint Connect auch als Aktion
-bei der Textauswahl. Alternativ kopieren und in Connect **Einfügen** wählen.
-Vorhandenes HTML oder Android-Textformatierungen werden lokal in Markdown umgesetzt;
-Klartext bleibt Klartext/Markdown. Entwurf prüfen und **Senden** wählen. Teilen oder
-Einfügen allein sendet nichts. Bilder entfallen; unterstützte Link-Adressen bleiben.
-Lange Texte werden vor der DP1-Fragmentierung als nummerierte Drucknachrichten
-vorgemerkt. Siehe [Teilen und Formatierung](sharing.md).
+Text in einer anderen App markieren und **Teilen → DotPresso Connect** wählen.
+Der Text wird sofort vorgemerkt und gesendet, ohne Passwortfrage oder weiteren
+Senden-Knopf. Wo verfügbar, sendet auch Connects Aktion bei der Textauswahl direkt.
+Bei getrennter Verbindung startet Connect den Verbindungsaufbau und liefert nach.
+
+Alternativ kopieren und in Connect **Einfügen** wählen, um einen Entwurf vorzubereiten;
+anschließend **Senden** wählen. HTML oder Android-Textformatierungen werden lokal
+in Markdown umgesetzt. Bilder entfallen; unterstützte Links bleiben. Lange Texte
+werden nummeriert übertragen. Siehe [Teilen und Formatierung](sharing.md).

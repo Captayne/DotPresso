@@ -241,6 +241,22 @@ class RelayRecoveryTest {
             assertEquals("uncertain-one", bodies.poll(10, TimeUnit.SECONDS))
             await("Reviewed send remained queued") { BridgeState.queuedCount == 0 }
             assertNull("Unexpected duplicate message", bodies.poll(500, TimeUnit.MILLISECONDS))
+
+            // A new share is an explicit send: resume the paused session and deliver over real local TLS/DP1.
+            main { ConnectionService.stop(context) }
+            await("Share precondition did not stop") { ConnectionService.current == null }
+            main {
+                context.startActivity(Intent(context, ShareActivity::class.java).setAction(Intent.ACTION_SEND)
+                    .setType("text/html").putExtra(Intent.EXTRA_TEXT, "Automatic shared text")
+                    .putExtra(Intent.EXTRA_HTML_TEXT, "<h2>Automatic share</h2><p><b>Formatted</b> text</p>")
+                    .putExtra(Intent.EXTRA_SUBJECT, "Synthetic share")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            val shared = checkNotNull(bodies.poll(15, TimeUnit.SECONDS))
+            assertTrue(shared.startsWith("**Shared text · Synthetic share · "))
+            assertTrue(shared.endsWith("## Automatic share\n\n**Formatted** text"))
+            await("Automatic share remained queued") { BridgeState.queuedCount == 0 }
+            assertNull("Automatic share was repeated", bodies.poll(500, TimeUnit.MILLISECONDS))
             assertTrue("Local TLS fixture failed: $failures", failures.isEmpty())
         } finally {
             main { ConnectionService.stop(context); activity.finish() }

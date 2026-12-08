@@ -102,10 +102,12 @@ Reopening the app attempts a new connection.
 
 ## Share or paste selected text
 
-Select text in another app and choose **Share → DotPresso Connect → Prepare as a
-message**. Where available, Android's text-selection action also offers Connect.
-Alternatively, copy text and tap **Paste** in Connect. HTML or Android style spans
-are converted locally to Markdown; plain text remains plain text/Markdown.
-Review the draft and choose **Send**. Receiving or pasting never sends automatically.
-Images are omitted; links retain supported addresses. Long drafts are queued as
-numbered print messages before DP1 fragmentation. See [sharing and formatting](sharing.md).
+Select text in another app and choose **Share → DotPresso Connect**. Text is queued
+and sent immediately, without a password question or another Send button. Where
+available, choosing Connect in Android's text-selection toolbar also sends directly.
+Disconnected routes start connecting; waiting text is forwarded when connected.
+
+Alternatively, copy text and tap **Paste** in Connect to prepare a draft, then
+choose **Send**. HTML or Android style spans become Markdown locally. Images are
+omitted; supported links remain. Long texts use numbered print messages. See
+[sharing and formatting](sharing.md).

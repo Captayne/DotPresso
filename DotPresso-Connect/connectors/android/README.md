@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.7.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.7.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -102,8 +102,9 @@ need an initial download. Paste and text-file import remain available when the
 scanner is unavailable. These are **DotPresso invitation codes**, not Messenger
 account-login QR codes.
 
-Sharing text to DotPresso Connect prepares a message, invitation or explicitly
-selected group password. It never automatically sends shared text.
+Sharing text to DotPresso Connect sends immediately through the saved route.
+There is no password or preview choice. Import invitations explicitly in Setup;
+paste group passwords directly into the setup field.
 
 ## Select notification sources
 
@@ -275,17 +276,21 @@ invitation contracts.
 - [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
 - [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)
 
-## Shared text and app artwork (0.7.0)
+## Shared text and app artwork (0.7.1)
 
 `ShareActivity` is the exported `ACTION_SEND text/*` and `ACTION_PROCESS_TEXT`
 entry point. A fresh entry captures available caller metadata, then routes to the
-existing editor. `SharedTextReader` accepts only supplied text/HTML/style spans;
+main screen for immediate atomic outbox acceptance and sending. The share intent
+is consumed before submission so Activity recreation cannot replay it. A new share
+resumes a paused connection. `SharedTextReader` accepts only supplied text/HTML/style spans;
 it never resolves an attachment URI. `HtmlMarkdown` uses jsoup locally and has no
 resource-fetch path. The message editor's Paste action uses the same conversion.
 
 Shared source/title/time use the existing protected header contract. Attribution
-is display metadata, not an authenticated app identity. Unsent drafts can be kept,
-appended to or replaced. A mixed appended draft loses single-source attribution.
+is display metadata, not an authenticated app identity. Successful shares leave
+editor drafts unchanged. If acceptance fails, retain the shared text in the editor,
+appending to an existing draft without a dialog. Mixed drafts lose single-source
+attribution. Pasting still prepares an editable draft for manual sending.
 `MessageParts` keeps UTF-8 code points intact and closes/reopens fenced code across
 pieces. `DurableOutbox.enqueueAll` accepts a complete logical batch atomically.
 DP1 still fragments and reassembles each print message with unchanged crypto.
