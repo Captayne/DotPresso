@@ -1,12 +1,12 @@
 # DotPresso Connect for Android
 
 [Connect README](../../README.md) · [Deutsch](../../README.de.md) ·
-[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.1)
+[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.0)
 
 Send selected Android notification text or a message you write yourself to a
 printer controlled by DotPresso for Windows.
 
-This guide describes **Connect 0.6.1**. Screenshots show the real English 0.6.0 app
+This guide describes **Connect 0.7.0**. Screenshots show the real English 0.6.0 app
 interface on a Samsung S26 Ultra using an isolated documentation fixture. Names,
 messages and settings are examples; connection and permission states are
 simulated. No live chat or printing is shown. [Screenshot sources](screenshots.md).
@@ -24,8 +24,8 @@ signed in on the same Android phone. Connect does not ask for its account passwo
 
 ## 1. Install Connect and choose English
 
-Download `DotPresso-Connect-0.6.1-preview.apk` from the
-[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.6.1).
+Download `DotPresso-Connect-0.7.0-preview.apk` from the
+[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.0).
 Open it on your phone and allow installation from the app you used to download
 it when Android requests that permission.
 
@@ -162,9 +162,12 @@ The composer and Send button stay above the keyboard; longer drafts scroll withi
 the input field. Connect reduces the header while you type to leave room for the
 conversation. The screenshot shows the expanded layout with the keyboard closed. From 0.6.1, **‹ Back** leaves editing and shows navigation again while retaining an unsent draft. Accepted manual sends close the keyboard automatically. A failed queue acceptance retains the draft and editing focus. Remote keyboard input that occupies no bottom space keeps the tabs visible.
 
-You can also use another Android app's **Share → DotPresso Connect** action for
-plain text and choose **Prepare as a message**. Review the text and send it yourself.
-Sharing does not send automatically.
+Select text in another app and choose **Share → DotPresso Connect → Prepare as a
+message**. Supported apps can also offer Connect in the selection toolbar. **Paste**
+imports copied HTML/style spans as Markdown; **Paste as plain text** uses the plain
+representation. Review the draft, its source label and formatting, then send it.
+Existing drafts offer Append, Replace or Cancel. Sharing/pasting never sends
+automatically. See [sharing and clipboard formats](sharing.md).
 
 Sent history is kept in memory. It is not a persistent chat archive. A successful
 send records the IRC socket write, not a Windows receipt or a completed print.

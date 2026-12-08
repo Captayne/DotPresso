@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.6.1 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.7.0 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -274,3 +274,22 @@ invitation contracts.
 - [Keyboard fullscreen options](https://developer.android.com/reference/android/view/inputmethod/EditorInfo#IME_FLAG_NO_FULLSCREEN)
 - [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
 - [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)
+
+## Shared text and app artwork (0.7.0)
+
+`ShareActivity` is the exported `ACTION_SEND text/*` and `ACTION_PROCESS_TEXT`
+entry point. A fresh entry captures available caller metadata, then routes to the
+existing editor. `SharedTextReader` accepts only supplied text/HTML/style spans;
+it never resolves an attachment URI. `HtmlMarkdown` uses jsoup locally and has no
+resource-fetch path. The message editor's Paste action uses the same conversion.
+
+Shared source/title/time use the existing protected header contract. Attribution
+is display metadata, not an authenticated app identity. Unsent drafts can be kept,
+appended to or replaced. A mixed appended draft loses single-source attribution.
+`MessageParts` keeps UTF-8 code points intact and closes/reopens fenced code across
+pieces. `DurableOutbox.enqueueAll` accepts a complete logical batch atomically.
+DP1 still fragments and reassembles each print message with unchanged crypto.
+
+The owner-supplied PNG is stored unchanged in `drawable-nodpi`; Android XML scales
+it inside the adaptive icon safe area. The status-bar small icon remains a simple
+monochrome glyph. jsoup and NIO desugaring licenses are bundled under assets/licenses.

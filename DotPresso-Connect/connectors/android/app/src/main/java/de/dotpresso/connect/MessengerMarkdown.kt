@@ -5,6 +5,7 @@ package de.dotpresso.connect
 
 /** Text-only Messenger formatting. Never resolves a file, image, URL or provider attachment. */
 object MessengerMarkdown {
+    fun textOnly(text: String): String = protect(clean(text))
     private val pageCommand = Regex("""(?i)(?<!\\)\\(?:newpage|pagebreak)\b""")
     private val pageComment = Regex("""(?is)<!--\s*(?:pagebreak|newpage)\s*-->""")
     private val pageHtml = Regex("""(?is)<(?:div|p|br)\b[^>]*\b(?:page-break-(?:after|before)|break-(?:after|before))\s*:\s*(?:always|page|left|right|recto|verso)\b[^>]*>(?:[ \t]*</(?:div|p)\s*>)?""")

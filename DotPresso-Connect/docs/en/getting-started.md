@@ -99,3 +99,13 @@ bundles or persisted by the switch. Saving the setup remains a separate action.
 A valid saved setup connects automatically when the app is opened. **Disconnect**
 pauses the current opening, including across rotation or a language change.
 Reopening the app attempts a new connection.
+
+## Share or paste selected text
+
+Select text in another app and choose **Share → DotPresso Connect → Prepare as a
+message**. Where available, Android's text-selection action also offers Connect.
+Alternatively, copy text and tap **Paste** in Connect. HTML or Android style spans
+are converted locally to Markdown; plain text remains plain text/Markdown.
+Review the draft and choose **Send**. Receiving or pasting never sends automatically.
+Images are omitted; links retain supported addresses. Long drafts are queued as
+numbered print messages before DP1 fragmentation. See [sharing and formatting](sharing.md).

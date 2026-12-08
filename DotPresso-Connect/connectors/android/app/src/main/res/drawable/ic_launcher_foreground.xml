@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relative insets scale with every launcher/share-sheet icon size. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="26.851852%" android:insetRight="26.851852%"
+    android:insetTop="24.0713%" android:insetBottom="24.0713%">
+    <bitmap android:src="@drawable/dotpresso_connect_logo" android:gravity="fill" android:filter="true" />
+</inset>

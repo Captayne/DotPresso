@@ -107,6 +107,31 @@ object BridgeState {
         }
     }
 
+    fun enqueueManual(text: String, title: String, origin: SharedOrigin? = null): Boolean {
+        if (text.isBlank()) return false
+        val queue = outbox ?: return false
+        return try {
+            config.transport().validate()
+            val payloads = MessageParts.payloads(text, origin?.header(), ui("Teil", "Part"))
+            val now = System.currentTimeMillis()
+            val batch = payloads.map { payload -> OutboxItem(DurableOutbox.id(), config.outboxRoute(),
+                payload, title, payload.take(4000), now) }
+            when (queue.enqueueAll(batch)) {
+                EnqueueResult.FULL -> {
+                    addLog(ui("Warteschlange voll. Der gesamte Textentwurf bleibt erhalten.", "Outbox full. The entire text draft is retained.")); false
+                }
+                else -> {
+                    addLog(ui("$title: ${batch.size} Nachricht(en) verschlüsselt vorgemerkt.", "$title: ${batch.size} message(s) encrypted and queued."))
+                    ConnectionService.current?.requestPump()
+                    true
+                }
+            }
+        } catch (_: Exception) {
+            addLog(ui("Text konnte nicht vollständig vorgemerkt werden. Der Entwurf bleibt erhalten.", "Could not queue the entire text. The draft is retained."))
+            false
+        }
+    }
+
     fun listen(listener: (BridgeEvent) -> Unit) { listeners.add(listener) }
     fun remove(listener: (BridgeEvent) -> Unit) { listeners.remove(listener) }
     fun emit(event: BridgeEvent) { listeners.toList().forEach { it(event) } }

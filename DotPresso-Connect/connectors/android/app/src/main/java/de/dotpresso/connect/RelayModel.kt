@@ -76,10 +76,13 @@ class LiveMessageFilter(private val capacity: Int = 1024) {
     }
 }
 
-fun IncomingText.printableText(): String {
+fun printableHeader(service: String, name: String, timestamp: Long, chat: String = name): String {
     val time = Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault())
         .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
     fun singleLine(value: String) = MessengerMarkdown.metadata(value)
-    val who = if (sender == chat) singleLine(sender) else "${singleLine(sender)} · ${singleLine(chat)}"
-    return "**${singleLine(source.title)} · $who · $time**\n${MessengerMarkdown.body(source, text)}"
+    val who = if (name == chat) singleLine(name) else "${singleLine(name)} · ${singleLine(chat)}"
+    return "**${singleLine(service)} · $who · $time**"
 }
+
+fun IncomingText.printableText(): String = printableHeader(source.title, sender, timestamp, chat) +
+    "\n" + MessengerMarkdown.body(source, text)

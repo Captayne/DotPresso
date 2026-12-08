@@ -51,13 +51,22 @@ class DurableOutbox(read: () -> ByteArray?, private val write: (ByteArray) -> Un
 
     @Synchronized fun snapshot(): List<OutboxItem> = items.toList()
 
-    @Synchronized fun enqueue(item: OutboxItem): EnqueueResult {
-        if (item.fingerprint.isNotEmpty() && item.fingerprint in seen) return EnqueueResult.DUPLICATE
-        require(item.id !in items.map { it.id })
-        require(item.text.toByteArray(Charsets.UTF_8).size in 1..32768)
-        if (items.size >= capacity) return EnqueueResult.FULL
-        val next = items + item
-        val fingerprints = if (item.fingerprint.isEmpty()) seen else (seen + item.fingerprint).takeLast(2048)
+    @Synchronized fun enqueue(item: OutboxItem): EnqueueResult = enqueueAll(listOf(item))
+
+    /** Accept all new pieces in one durable transaction, or leave the entire draft pending. */
+    @Synchronized fun enqueueAll(batch: List<OutboxItem>): EnqueueResult {
+        require(batch.isNotEmpty())
+        val fingerprintsInBatch = seen.toMutableSet()
+        val fresh = batch.filter { it.fingerprint.isEmpty() || fingerprintsInBatch.add(it.fingerprint) }
+        if (fresh.isEmpty()) return EnqueueResult.DUPLICATE
+        val ids = items.map { it.id }.toMutableSet()
+        fresh.forEach { item ->
+            require(ids.add(item.id))
+            require(item.text.toByteArray(Charsets.UTF_8).size in 1..32768)
+        }
+        if (items.size + fresh.size > capacity) return EnqueueResult.FULL
+        val next = items + fresh
+        val fingerprints = (seen + fresh.map { it.fingerprint }.filter(String::isNotEmpty)).takeLast(2048)
         val bytes = encode(next, fingerprints)
         if (bytes.size > maxBytes) return EnqueueResult.FULL
         commit(next, fingerprints, bytes)

@@ -15,16 +15,19 @@ android {
         applicationId = if (isolatedRelayTest) "de.dotpresso.connect.testlab" else "de.dotpresso.connect"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.6.1"
+        versionCode = 11
+        versionName = "0.7.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
+    implementation("org.jsoup:jsoup:1.24.1")
     implementation("de.dotpresso:connect-transport:0.2.0")
     implementation("androidx.core:core:1.15.0")
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")

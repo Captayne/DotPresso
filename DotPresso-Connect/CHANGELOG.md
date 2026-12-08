@@ -1,5 +1,15 @@
 # Changelog / Änderungen
 
+## Android 0.7.0 / transport unchanged at 0.2.0
+
+- Share target for text MIME types and selected-text processing; HTML/style-span
+  clipboard import, local Markdown conversion, source/title/time header and draft review.
+- Ordered, numbered long-message batches accepted atomically into the encrypted outbox;
+  existing DP1 fragmentation, reconnect and uncertain-delivery rules remain unchanged.
+- Owner-supplied coffee/dot artwork as adaptive launcher/share icon; no raster redesign.
+- Teilen/Einfügen mit verfügbarer Formatierung, geschützte Quellkopfzeile, Entwurfsschutz,
+  lange Texte in geordneten Teilen und das neue bereitgestellte Android-Logo.
+
 ## Android 0.6.1 / transport unchanged at 0.2.0
 
 - Reachable Back control while editing; close the keyboard and restore navigation

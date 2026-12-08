@@ -14,6 +14,8 @@ zu einem Binärbuild gehören auch transitive Abhängigkeiten und mitgelieferte 
 | Gradle wrapper/runtime | 9.4.1 | [Gradle license](https://github.com/gradle/gradle/blob/master/LICENSE), Apache-2.0 and bundled notices |
 | Android Gradle Plugin | 9.2.1 | [Android tools](https://android.googlesource.com/platform/tools/base/), Android SDK/build-tool terms also apply |
 | Bouncy Castle bcprov-jdk18on | 1.87 | [Bouncy Castle license](https://www.bouncycastle.org/about/license/), MIT-style license |
+| jsoup | 1.24.1 | [jsoup license](https://github.com/jhy/jsoup/blob/jsoup-1.24.1/LICENSE), MIT; notice bundled in app assets |
+| Desugar JDK libraries NIO | 2.1.5 | [upstream license](https://github.com/google/desugar_jdk_libs/blob/master/LICENSE), bundled in app assets |
 | AndroidX Core | 1.15.0 | [AndroidX](https://android.googlesource.com/platform/frameworks/support/), Apache-2.0 |
 | Google Play services code scanner | 16.1.0 | [Scanner documentation](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner), Google SDK/service terms |
 | JUnit | 4.13.2, tests only | [JUnit license](https://github.com/junit-team/junit4/blob/main/LICENSE-junit.txt), EPL-1.0 |
