@@ -220,8 +220,8 @@
     },
     {
       "path": "connectors/android/app/src/main/java/de/dotpresso/connect/MainActivity.kt",
-      "bytes": 50191,
-      "sha256": "59a06a2b90a1f6e0e3a8a141b0a4d28a31103a7316ce8cca9c3405d0335718b4",
+      "bytes": 50328,
+      "sha256": "49544f312827a7bfe5b037f6c4b52397958029363b76eb2b89071729b6e829e2",
       "git_mode": "100644"
     },
     {

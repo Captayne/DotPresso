@@ -758,7 +758,9 @@ class MainActivity : Activity() {
             if (!BridgeState.ready && !BridgeState.connecting && ConnectionService.current == null)
                 startConnection(BridgeState.config)
             selectTab(0, true); dismissMessageEditor()
-            toast(ui("Geteilter Text zum Senden vorgemerkt.", "Shared text queued for sending."))
+            toast(if (BridgeState.ready) ui("Versand läuft.", "Sending…")
+                else ui("Text gespeichert. Versand startet, sobald die Verbindung steht.",
+                    "Text saved. Sending starts when connected."))
         } else {
             // Keep every unsent character without overwriting an unrelated draft or asking another question.
             if (message.text.isBlank()) { message.setText(prepared.markdown); sharedOrigin = origin }
