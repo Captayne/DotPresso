@@ -54,8 +54,8 @@ class MessengerNotifications : NotificationListenerService() {
             BridgeState.addLog(source.title + ui(": Benachrichtigung konnte nicht gelesen werden.", ": Could not read the notification."))
             return
         }
-        messages.filter { it.timestamp >= maxOf(rule.enabledSince, BridgeState.captureSince) &&
-            it.text.isNotBlank() && rule.allows(it.chat) }
+        messages.filter { it.timestamp >= maxOf(rule.enabledSince, BridgeState.captureSinceFor(source)) &&
+            it.text.isNotBlank() && rule.allows(it.chat, source) }
             .forEach { message ->
                 val accepted = BridgeState.enqueue(message.printableText(), source.title,
                     "${message.sender} · ${message.chat}\n${message.text}", message)
@@ -84,9 +84,9 @@ class MessengerNotifications : NotificationListenerService() {
                     if (!rule.enabled || sbn.notification.flags and
                         (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0)
                         return@flatMap emptyList()
-                    NotificationText.read(source, sbn).filter { it.timestamp < BridgeState.captureSince &&
-                        it.timestamp >= rule.enabledSince && rule.allows(it.chat) && it.text.isNotBlank() }
-                }.distinctBy { it.fingerprint() }.sortedBy { it.timestamp }
+                    NotificationText.read(source, sbn).filter { it.timestamp < BridgeState.captureSinceFor(source) &&
+                        it.timestamp >= rule.enabledSince && rule.allows(it.chat, source) && it.text.isNotBlank() }
+                }.distinctBy { it.deduplicationFingerprint() }.sortedBy { it.timestamp }
             } catch (_: Exception) { emptyList() }
         }
         fun ensureBound(context: Context) {
@@ -119,21 +119,24 @@ object NotificationText {
                 val sender = person.name?.toString()?.trim().orEmpty()
                 val text = message.text?.toString().orEmpty()
                 if (sender.isBlank() || text.isBlank()) return@mapNotNull null
-                IncomingText(source, conversation, chat, sender, text,
-                    message.timestamp.takeIf { it > 0 } ?: sbn.postTime)
+                NotificationRules.prepare(IncomingText(source, conversation, chat, sender, text,
+                    message.timestamp.takeIf { it > 0 } ?: sbn.postTime), notification.shortcutId)
+                    .takeIf { it.sender.isNotBlank() && it.text.isNotBlank() }
             }
         }
-        if (source is Messenger && notification.category != Notification.CATEGORY_MESSAGE) return emptyList()
+        if (source.messenger != null && notification.category != Notification.CATEGORY_MESSAGE) return emptyList()
         val text = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()?.takeIf { it.isNotBlank() }
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.map { it.toString() }
                 ?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }?.joinToString("\n")
             ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.takeIf { it.isNotBlank() }
-        if (text == null && source is Messenger) return emptyList()
+        if (text == null && source.messenger != null) return emptyList()
         val titleOnly = text == null
         val body = text ?: extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
         if (body.isBlank()) return emptyList()
+        if (NotificationRules.isWhatsAppStatus(source, chat, body)) return emptyList()
         val sender = if (titleOnly) ui("Benachrichtigung", "Notification") else chat
-        return listOf(IncomingText(source, conversation, chat, sender, body,
-            notification.`when`.takeIf { it > 0 } ?: sbn.postTime))
+        return listOfNotNull(NotificationRules.prepare(IncomingText(source, conversation, chat, sender, body,
+            notification.`when`.takeIf { it > 0 } ?: sbn.postTime), notification.shortcutId)
+            .takeIf { it.sender.isNotBlank() && it.text.isNotBlank() })
     }
 }

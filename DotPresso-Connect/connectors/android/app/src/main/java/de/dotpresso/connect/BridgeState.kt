@@ -44,6 +44,8 @@ object BridgeState {
     val outboxError: String? get() = outboxErrorText?.resolve()
     var captureSince = Long.MAX_VALUE
         private set
+    private var captureWindows: CaptureWindows? = null
+    fun captureSinceFor(source: NotificationSource): Long = captureWindows?.since(source) ?: captureSince
     val queuedCount: Int get() = outbox?.snapshot()?.size ?: 0
     val uncertainCount: Int get() = outbox?.snapshot()?.count { it.state == DeliveryState.UNCERTAIN } ?: 0
     val log = ArrayDeque<String>()
@@ -58,9 +60,18 @@ object BridgeState {
         }
         try {
             val session = context.getSharedPreferences("connect-session", Context.MODE_PRIVATE)
-            captureSince = session.getLong("capture-since", 0).takeIf { it > 0 } ?: System.currentTimeMillis().also {
-                check(session.edit().putLong("capture-since", it).commit())
-            }
+            val upgradedWhatsAppIdentity = session.getLong(CaptureWindows.ALL_KEY, 0) > 0 &&
+                session.getLong(CaptureWindows.WHATSAPP_KEY, 0) <= 0
+            captureWindows = CaptureWindows.load(System.currentTimeMillis(),
+                read = { session.getLong(it, 0) }, persist = { changes ->
+                    val edit = session.edit()
+                    changes.forEach { (key, value) -> edit.putLong(key, value) }
+                    check(edit.commit())
+                })
+            captureSince = checkNotNull(captureWindows).allSince
+            if (upgradedWhatsAppIdentity) addLog(ui(
+                "WhatsApp-Erkennung aktualisiert. Gespeicherte Sendungen bleiben erhalten. Ältere sichtbare Meldungen bei Bedarf über die Warteschlange prüfen.",
+                "WhatsApp identity updated. Stored sends are retained. Review older visible notifications in the outbox if needed."))
             val storage = OutboxStore(context.applicationContext)
             outbox = DurableOutbox(storage::load, storage::save)
         } catch (_: Exception) {
@@ -82,14 +93,15 @@ object BridgeState {
         if (text.isBlank() || text.toByteArray(Charsets.UTF_8).size > 32768) return false
         if (incoming != null) {
             val rule = config.ruleFor(incoming.source)
-            if (!rule.allows(incoming.chat) || incoming.timestamp < rule.enabledSince) return false
+            if (!rule.allows(incoming.chat, incoming.source) || incoming.timestamp < rule.enabledSince) return false
         }
         try { config.transport().validate() } catch (_: IllegalArgumentException) { return false }
         val queue = outbox ?: return false
         return try {
             when (queue.enqueue(OutboxItem(DurableOutbox.id(), config.outboxRoute(), text, title,
                 preview.take(4000), incoming?.timestamp ?: System.currentTimeMillis(),
-                incoming?.fingerprint().orEmpty(), incoming?.source?.key.orEmpty(), incoming?.chat.orEmpty()))) {
+                incoming?.deduplicationFingerprint().orEmpty(), incoming?.source?.key.orEmpty(), incoming?.chat.orEmpty()),
+                aliases = listOfNotNull(incoming?.legacyFingerprint))) {
                 EnqueueResult.FULL -> {
                     addLog(ui("Warteschlange voll (höchstens 500 Nachrichten / 4 MiB). Nachricht nicht übernommen.", "Outbox full (maximum 500 messages / 4 MiB). Message not accepted."))
                     false

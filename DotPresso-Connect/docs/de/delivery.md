@@ -2,6 +2,33 @@
 
 [English](../en/delivery.md) · [Sicherheit](security.md)
 
+## WhatsApp-Erkennung ab 0.7.3
+
+Wechselnde deutsche/englische Nachrichtenzähler entfallen im WhatsApp-Chatnamen.
+Die Identität strukturierter Einzelmeldungen enthält App-Paket/Konto, Android-
+Chat-Shortcut (ersatzweise bereinigter Chatname), Absender, Text und Zeitpunkt.
+Benachrichtigungsschlüssel und Zähler erzeugen keine neue Nachricht. Alle unbekannten
+Einzelmeldungen werden geprüft; nur die letzte Zeile zu übernehmen könnte neue
+Texte verlieren. Gleicher Text mit neuem Zeitpunkt bleibt eine neue Nachricht.
+Ohne Shortcuts lassen sich sonst identische Meldungen aus gleichnamigen Chats nicht
+unterscheiden. Die begrenzte Duplikaterkennung garantiert keine Einmalzustellung.
+
+Alte Fingerabdrücke können als Alias erkannt werden, ohne gespeicherte Inhalte oder
+unklare Zustände umzuschreiben. Bereits abgeschlossene alte Meldungen hinterlassen
+jedoch nur Hashes. Deshalb setzt die erste Aktivierung von 0.7.3 einmalig einen
+WhatsApp-Erfassungsbeginn. Ältere noch sichtbare freigegebene WhatsApp-Meldungen
+erfordern Auswahl unter **Warteschlange → Ältere prüfen …**, damit alte Ausdrucke
+nicht automatisch wiederholt werden. Gespeicherte Sendungen bleiben unverändert,
+andere Apps behalten ihren Erfassungsbeginn. Spätere Neustarts erhalten diesen
+Zeitpunkt und liefern danach eingegangene erfasste Meldungen wie bisher nach.
+
+Die Text-Fallbacks erkannter Messenger verlangen eine Nachrichtenkategorie. Bestimmte
+deutsche/englische WhatsApp-App-Statushinweise ohne strukturierte Absender entfallen;
+echte strukturierte Personen namens WhatsApp bleiben erhalten. Allgemeine andere
+Apps werden weiter ausgewertet. Unsichtbare Richtungsmarken entfallen vor Übertragung;
+ZWJ/ZWNJ und Emoji-Verbindungen bleiben bestehen. Ein echtes Fragezeichen wird nicht
+auf Verdacht entfernt.
+
 Android 0.4.0 übernimmt Text-Benachrichtigungen gemäß gespeicherter Messenger-/Chat-
 Auswahl auch ohne IRC-Verbindung. Manuelle Nachrichten werden ebenfalls vorgemerkt;
 der Entwurf wird erst nach sicherer Speicherung geleert. Das bestätigt keinen Druck.

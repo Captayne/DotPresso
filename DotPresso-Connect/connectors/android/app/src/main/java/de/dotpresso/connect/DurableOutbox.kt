@@ -51,7 +51,18 @@ class DurableOutbox(read: () -> ByteArray?, private val write: (ByteArray) -> Un
 
     @Synchronized fun snapshot(): List<OutboxItem> = items.toList()
 
-    @Synchronized fun enqueue(item: OutboxItem): EnqueueResult = enqueueAll(listOf(item))
+    @Synchronized fun enqueue(item: OutboxItem, aliases: List<String> = emptyList()): EnqueueResult {
+        if (item.fingerprint.isNotEmpty() && (item.fingerprint in seen || aliases.any { it in seen })) {
+            if (item.fingerprint !in seen) {
+                val fingerprints = (seen + item.fingerprint).takeLast(2048)
+                val bytes = encode(items, fingerprints)
+                if (bytes.size > maxBytes) return EnqueueResult.FULL
+                commit(items, fingerprints, bytes)
+            }
+            return EnqueueResult.DUPLICATE
+        }
+        return enqueueAll(listOf(item))
+    }
 
     /** Accept all new pieces in one durable transaction, or leave the entire draft pending. */
     @Synchronized fun enqueueAll(batch: List<OutboxItem>): EnqueueResult {

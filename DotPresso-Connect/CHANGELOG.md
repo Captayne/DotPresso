@@ -1,5 +1,18 @@
 # Changelog / Änderungen
 
+## Android 0.7.3 / transport unchanged at 0.2.0
+
+- Stable WhatsApp message identities across changing unread counters and notification
+  keys. Preserve every new structured message, repeated text at a new time and distinct shortcuts/accounts.
+- Restore recognized-messenger fallback category checks for general app sources and
+  skip narrowly identified German/English WhatsApp status notices.
+- Remove invisible bidi markers from forwarded names/text while preserving emoji and
+  language joiners. Keep existing queued payloads and uncertain-send states unchanged.
+- One-time WhatsApp capture baseline prevents legacy visible history replay after
+  identity migration; older still-visible approved messages remain selectable in Outbox.
+- WhatsApp-Duplikate/Statusmeldungen gezielt behandeln; Richtungszeichen bereinigen,
+  Emoji-Verbindungen erhalten. Ältere sichtbare WhatsApp-Meldungen nach Update nur nach Auswahl.
+
 ## Android 0.7.2 / transport unchanged at 0.2.0
 
 - Remove success toasts from shared and manually sent text. No queued/sending popup;

@@ -3,7 +3,6 @@
 
 package de.dotpresso.connect
 
-import java.security.MessageDigest
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -44,13 +43,16 @@ data class AppRule(val label: String, val rule: SourceRule = SourceRule(allChats
 
 data class SourceRule(val enabled: Boolean = false, val allChats: Boolean = false,
                       val chats: Set<String> = emptySet(), val enabledSince: Long = 0) {
-    fun allows(chat: String): Boolean = enabled && (allChats || chats.any {
-        it.trim().lowercase(Locale.ROOT) == chat.trim().lowercase(Locale.ROOT)
-    })
+    fun allows(chat: String, source: NotificationSource? = null): Boolean {
+        fun normalized(value: String) = (source?.let { NotificationRules.chat(it, value) } ?: value)
+            .trim().lowercase(Locale.ROOT)
+        return enabled && (allChats || chats.any { normalized(it) == normalized(chat) })
+    }
 }
 
 data class IncomingText(val source: NotificationSource, val conversationId: String, val chat: String,
-                        val sender: String, val text: String, val timestamp: Long)
+                        val sender: String, val text: String, val timestamp: Long,
+                        val legacyFingerprint: String? = null)
 
 /** Deduplicates repeated notification histories; it never creates an offline backlog. */
 class LiveMessageFilter(private val capacity: Int = 1024) {
@@ -60,18 +62,11 @@ class LiveMessageFilter(private val capacity: Int = 1024) {
     @Synchronized fun consume(messages: List<IncomingText>, rule: SourceRule,
                               liveSince: Long): List<IncomingText> {
         return messages.filter { message ->
-            val hash = MessageDigest.getInstance("SHA-256")
-            listOf(message.source.fingerprintSource, message.conversationId, message.chat, message.sender,
-                message.text, message.timestamp.toString()).forEach { field ->
-                val bytes = field.toByteArray(Charsets.UTF_8)
-                hash.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.size).array())
-                hash.update(bytes)
-            }
-            val id = hash.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+            val id = message.deduplicationFingerprint()
             val fresh = seen.add(id)
             while (seen.size > capacity) seen.remove(seen.first())
             fresh && message.timestamp >= maxOf(liveSince, rule.enabledSince) &&
-                message.text.isNotBlank() && rule.allows(message.chat)
+                message.text.isNotBlank() && rule.allows(message.chat, message.source)
         }
     }
 }

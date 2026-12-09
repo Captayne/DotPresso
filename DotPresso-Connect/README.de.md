@@ -8,7 +8,7 @@ DotPresso Connect leitet verfügbare Texte an **DotPresso für Windows** weiter,
 das sie nach deiner Konfiguration ausdruckt. Du kannst auch direkt schreiben
 oder eigene Connectoren mit der enthaltenen Kotlin/JVM-Bibliothek entwickeln.
 
-[Android-APK herunterladen](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.2/DotPresso-Connect-0.7.2-preview.apk) ·
+[Android-APK herunterladen](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.3/DotPresso-Connect-0.7.3-preview.apk) ·
 [Bebilderte Android-Anleitung (Englisch)](docs/en/android-guide.md) ·
 [English](README.md) · [Selbst aus dem Quellcode bauen](docs/de/build.md)
 
@@ -56,7 +56,7 @@ DotPresso Light ist kostenlos; Pro bietet zusätzliche Funktionen.
 1. Installiere und konfiguriere [DotPresso für Windows](https://github.com/Captayne/DotPresso).
    Erstelle eine Einladung für deine Druckerverbindung oder halte den passenden
    IRC-Server, TLS-Port, Kanal und das Gruppenpasswort bereit.
-2. Installiere die [Connect-0.7.2-Vorschau-APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2)
+2. Installiere die [Connect-0.7.3-Vorschau-APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.3)
    auf **Android 8 oder neuer**. Installiere Updates über die vorhandene App mit
    einer APK, die mit demselben Zertifikat signiert wurde. Eine Deinstallation
    entfernt lokale Einstellungen und noch wartende Nachrichten.
@@ -194,8 +194,8 @@ entschlüsseln. Lies die [Details zu Sicherheit und Datenschutz](docs/de/securit
 | [Zustellung und Wiederherstellung](docs/de/delivery.md) | Wiederverbindung, Grenzen der Warteschlange und unterbrochene Sendungen |
 | [Screenshot-Herkunft (Englisch)](docs/en/screenshots.md) | Herkunft der Bilder und nachvollziehbare Aufnahme in einer getrennten Testinstallation |
 
-Android-App: **0.7.2** · Transportbibliothek: **0.2.0** ·
-[Versionshinweise](docs/de/release-notes-0.7.2.md) · [Änderungsprotokoll](CHANGELOG.md)
+Android-App: **0.7.3** · Transportbibliothek: **0.2.0** ·
+[Versionshinweise](docs/de/release-notes-0.7.3.md) · [Änderungsprotokoll](CHANGELOG.md)
 
 ## Lizenz und Kontakt
 

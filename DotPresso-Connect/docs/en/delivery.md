@@ -2,6 +2,31 @@
 
 [Deutsch](../de/delivery.md) · [Security](security.md)
 
+## WhatsApp identities from 0.7.3
+
+Changing German/English unread-count suffixes are removed from WhatsApp chat names.
+Structured message identity includes package/account, conversation shortcut (or
+normalized chat name when absent), sender, text and message timestamp. Notification
+keys and unread counts do not identify a new message. All unseen structured entries
+are considered; keeping only the last entry could lose several new messages.
+Repeated text with a new timestamp remains a new message. Without shortcuts,
+otherwise identical messages from identically named chats cannot be distinguished.
+Deduplication remains bounded and is not an end-to-end exactly-once guarantee.
+
+Legacy fingerprint aliases can be recognized without copying a stored payload or
+changing an uncertain state. Completed legacy history contains hashes rather than
+recoverable chat metadata. To avoid a replay when changing identity, first activation
+of 0.7.3 establishes a one-time WhatsApp capture baseline. Older visible approved
+WhatsApp entries require **Outbox → Review older …** selection. Existing queued
+payloads, capture times for other apps and delivery behavior stay intact. Subsequent
+restarts preserve the baseline and recover eligible messages arriving after it.
+
+Recognized-messenger fallback notices require a message category. Specific German/
+English WhatsApp app-brand status placeholders are ignored in unstructured notices;
+structured people called WhatsApp are retained. Other apps keep general notification
+capture. Invisible bidi markers are removed before forwarding; ZWJ/ZWNJ and emoji
+sequences are retained. A literal question mark is not guessed to be a control mark.
+
 Android captures text notifications allowed by the saved app/title/chat
 rules even while IRC is disconnected. Manual messages also enter the outbox;
 the draft clears only after durable acceptance. This does not confirm printing.

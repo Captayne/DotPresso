@@ -508,7 +508,9 @@ class MainActivity : Activity() {
             ui("Wartende Nachrichten werden automatisch nachgeliefert. Bei unklarem Status könnte die Nachricht bereits angekommen sein. ", "Waiting messages are forwarded automatically. An uncertain message may already have arrived. ") +
             ui("Bitte zuerst auf der Windows-Seite prüfen. Eine erneute Freigabe kann doppelt drucken.\n\n", "Check the Windows host first. Retrying may print a duplicate.\n\n") +
             ui("„Trennen“ pausiert das Senden für diese geöffnete Sitzung. Beim nächsten Öffnen wird automatisch verbunden. ", "“Disconnect” pauses sending for this opening. Reopening the app connects automatically. ") +
-            ui("Freigegebene App-Benachrichtigungen werden weiter lokal gesammelt.", "Approved app notifications continue to be captured locally.")
+            ui("Freigegebene App-Benachrichtigungen werden weiter lokal gesammelt. ", "Approved app notifications continue to be captured locally. ") +
+            ui("Nach dem WhatsApp-Erkennungsupdate werden ältere sichtbare WhatsApp-Meldungen nur über „Ältere prüfen“ nach Auswahl übernommen; gespeicherte Sendungen bleiben erhalten.",
+                "After the WhatsApp identity update, older visible WhatsApp notifications require selection via “Review older”; stored sends are retained.")
         val dialog = AlertDialog.Builder(this).setTitle(ui("Verschlüsselte Warteschlange", "Encrypted outbox"))
             .setMessage(explanation).setPositiveButton(ui("Schließen", "Close"), null)
         if (uncertain > 0) dialog.setNeutralButton(ui("Unklare erneut freigeben", "Retry uncertain messages")) { _, _ ->

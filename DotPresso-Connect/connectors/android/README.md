@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.7.2 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.7.3 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -276,7 +276,7 @@ invitation contracts.
 - [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
 - [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)
 
-## Shared text and app artwork (0.7.2)
+## Shared text and app artwork (0.7.3)
 
 `ShareActivity` is the exported `ACTION_SEND text/*` and `ACTION_PROCESS_TEXT`
 entry point. A fresh entry captures available caller metadata, then routes to the
@@ -298,3 +298,18 @@ DP1 still fragments and reassembles each print message with unchanged crypto.
 The owner-supplied PNG is stored unchanged in `drawable-nodpi`; Android XML scales
 it inside the adaptive icon safe area. The status-bar small icon remains a simple
 monochrome glyph. jsoup and NIO desugaring licenses are bundled under assets/licenses.
+
+## WhatsApp notification identity (0.7.3)
+
+WhatsApp counters and bidi marks are normalized before chat matching and identity.
+Structured messages use conversation shortcuts where available; normalized chat name
+is the fallback. Account package, sender, text and timestamp distinguish messages.
+All unseen MessagingStyle entries are considered. Exact app-brand DE/EN status
+placeholders are skipped only in the unstructured fallback. Recognized-messenger
+category checks use source.messenger, including AppSource instances.
+
+New message identities live in the existing encrypted outbox. Legacy aliases can
+be learned without changing queued payloads/states; storage version stays 1. A fixed
+one-time WhatsApp capture baseline prevents legacy visible history replay on upgrade.
+Older approved visible notices require Outbox review; pending sends remain intact.
+See [upgrade behavior and limits](../../docs/en/delivery.md).

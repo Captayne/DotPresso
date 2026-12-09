@@ -65,6 +65,34 @@ class DurableOutboxTest {
         assertEquals(EnqueueResult.STORED, queue.enqueue(item("b")))
     }
 
+    @Test fun legacyFingerprintAliasLearnsNewIdentityWithoutRequeuingOrRewritingPayloads() {
+        val disk = Disk()
+        val old = item("old", "legacy-hash").copy(text = "Original old payload", state = DeliveryState.UNCERTAIN)
+        disk.open().enqueue(old)
+        val upgraded = disk.open()
+        assertEquals(EnqueueResult.DUPLICATE,
+            upgraded.enqueue(item("new", "wa2:canonical"), aliases = listOf("legacy-hash")))
+        assertEquals(listOf(old), disk.open().snapshot())
+        val restarted = disk.open()
+        restarted.complete("old")
+        assertEquals(EnqueueResult.DUPLICATE,
+            disk.open().enqueue(item("another", "wa2:canonical"), aliases = listOf("different-raw-hash")))
+        assertTrue(disk.open().snapshot().isEmpty())
+    }
+
+    @Test fun failedAliasMigrationDoesNotQueueACopyOrConsumeTheNewIdentity() {
+        val disk = Disk()
+        val queue = disk.open()
+        queue.enqueue(item("old", "legacy-hash")); queue.complete("old")
+        disk.fail = true
+        assertThrows(IOException::class.java) {
+            queue.enqueue(item("new", "wa2:canonical"), aliases = listOf("legacy-hash"))
+        }
+        assertTrue(queue.snapshot().isEmpty())
+        disk.fail = false
+        assertEquals(EnqueueResult.STORED, disk.open().enqueue(item("new", "wa2:canonical")))
+    }
+
     @Test fun byteBudgetIsEnforcedWithoutDroppingPreviouslyStoredMessages() {
         val queue = Disk().open(maxBytes = 500)
         queue.enqueue(item("a"))

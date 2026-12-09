@@ -18,9 +18,10 @@ object MessengerMarkdown {
         return protect(if (source.messenger == Messenger.WHATSAPP) whatsapp(normalized) else normalized)
     }
 
-    /** C0/DEL are not text: in particular, never pass ESC or FF into a raw printer stream. */
+    /** Reject raw printer controls and invisible bidi markers, preserving text/emoji joiners. */
     fun clean(text: String): String = text.replace("\r\n", "\n").replace('\r', '\n').filter {
-        it == '\n' || it == '\t' || it.code >= 32 && it.code !in 127..159
+        (it == '\n' || it == '\t' || it.code >= 32 && it.code !in 127..159) &&
+            !NotificationRules.isDirectionalMark(it)
     }
 
     fun metadata(text: String): String = buildString {
