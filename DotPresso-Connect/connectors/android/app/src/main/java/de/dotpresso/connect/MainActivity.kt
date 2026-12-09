@@ -72,6 +72,7 @@ class MainActivity : Activity() {
     private lateinit var invite: EditText
     private lateinit var invitePin: EditText
     private lateinit var importButton: Button
+    private lateinit var showChatInHeader: CheckBox
     private val tabs = mutableListOf<Button>()
     private val pageViews = mutableListOf<View>()
     private val fields = linkedMapOf<String, EditText>()
@@ -87,7 +88,7 @@ class MainActivity : Activity() {
 
     private data class ScreenDraft(val fields: Map<String, String>, val apps: AppSelectionDraft,
         val invitation: String, val pin: String, val pendingPermission: AppConfig?,
-        val message: String, val tab: Int, val origin: SharedOrigin?) {
+        val message: String, val tab: Int, val origin: SharedOrigin?, val showChat: Boolean) {
         override fun toString() = "ScreenDraft(redacted)"
     }
 
@@ -97,7 +98,7 @@ class MainActivity : Activity() {
     override fun onRetainNonConfigurationInstance(): Any = ScreenDraft(
         fields.mapValues { it.value.text.toString() }, appPicker.snapshot(), if (::invite.isInitialized) invite.text.toString() else "",
         if (::invitePin.isInitialized) invitePin.text.toString() else "", pendingPermissionConfig,
-        message.text.toString(), selectedTab, sharedOrigin)
+        message.text.toString(), selectedTab, sharedOrigin, showChatInHeader.isChecked)
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -248,6 +249,7 @@ class MainActivity : Activity() {
             invite.setText(draft.invitation); invitePin.setText(draft.pin)
             pendingPermissionConfig = draft.pendingPermission
             sharedOrigin = draft.origin
+            showChatInHeader.isChecked = draft.showChat
         }
         pageViews.forEach { pages.addView(it, FrameLayout.LayoutParams(-1, -1)) }
         message.setText(retained?.message ?: savedInstanceState?.getString("draft").orEmpty())
@@ -406,6 +408,14 @@ class MainActivity : Activity() {
         label(content, ui("Optional: eigenes registriertes IRC-Konto", "Optional: your own registered IRC account"))
         field("account", ui("IRC-Kontoname (SASL)", "IRC account name (SASL)"), c.account)
         field("accountPassword", ui("IRC-Kontopasswort", "IRC account password"), c.accountPassword, true)
+        label(content, ui("Herkunft der Nachrichten", "Message source header"), 18f)
+        showChatInHeader = CheckBox(this).apply {
+            text = ui("Chat-/Gruppenname in der Kopfzeile anzeigen", "Show chat/group name in the header")
+            isChecked = c.showChatInHeader; tag = "show-chat-in-header"
+        }
+        content.addView(showChatInHeader, LinearLayout.LayoutParams(-1, -2))
+        label(content, ui("App und Absender stehen in jeder Nachricht. Änderungen gelten nach dem Speichern für neu übernommene Texte.",
+            "Every message includes its app and sender. Save to apply this choice to newly captured text."), 12f)
         button(content, ui("Einrichtung speichern", "Save setup")) {
             if (saveConfiguration()) toast(ui("Einrichtung gespeichert.", "Setup saved."))
         }
@@ -418,7 +428,7 @@ class MainActivity : Activity() {
             host = text("host").trim(), port = text("port").toIntOrNull() ?: 0,
             nick = text("nick").trim(), channel = text("channel").trim(),
             groupPassword = text("groupPassword"), account = text("account").trim(),
-            accountPassword = text("accountPassword"))
+            accountPassword = text("accountPassword"), showChatInHeader = showChatInHeader.isChecked)
             .withAppSelection(appPicker.edits(), System.currentTimeMillis())
     }
 
@@ -543,7 +553,7 @@ class MainActivity : Activity() {
             .setNegativeButton(ui("Abbrechen", "Cancel"), null).setPositiveButton(ui("Auswahl nachholen", "Recover selected")) { _, _ ->
                 var accepted = 0
                 older.forEachIndexed { index, item ->
-                    if (selected[index] && BridgeState.enqueue(item.printableText(), item.source.title,
+                    if (selected[index] && BridgeState.enqueue(item.printableText(BridgeState.config.showChatInHeader), item.source.title,
                         "${item.sender} · ${item.chat}\n${item.text}", item)) accepted++
                 }
                 toast(ui("$accepted ausgewählte Nachrichten übernommen. Bereits gesendete könnten erneut drucken.", "$accepted selected messages accepted. Previously sent messages may print again."))

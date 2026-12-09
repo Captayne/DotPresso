@@ -54,7 +54,7 @@ class RelayModelTest {
 
     @Test fun notificationTextPreservesMarkdownWithoutAnOuterFence() {
         val printable = message(text = "# Heading\n![image](file:///private)\n\n**literal**").printableText()
-        assertTrue(printable.startsWith("**WhatsApp · Alice · "))
+        assertTrue(printable.startsWith("**WhatsApp·Alice · "))
         assertFalse(printable.startsWith("~~~"))
         assertFalse(printable.endsWith("\n~~~"))
         assertTrue(printable.endsWith("\n**literal**"))
@@ -65,5 +65,37 @@ class RelayModelTest {
         val printable = message(text = "~~~\n```\n![image](file:///private)").printableText()
         assertEquals(1, printable.lines().count { it.trimStart().startsWith("~~~") })
         assertTrue(printable.contains("\\[Bild: image\\]"))
+    }
+
+    @Test fun compactHeadersKeepBoldDateAndIndependentOriginsForInterleavedMessages() {
+        val first = message(chat = "Project room").copy(sender = "Alex Example Full Name")
+        val other = message(source = Messenger.SIGNAL, text = "Another device")
+        // The public header contract leaves the date delimiter spaced for existing receivers.
+        val contract = Regex("^\\*\\*(.+?) · (\\d{2}\\.\\d{2}\\.)\\d{4} (\\d{2}:\\d{2})\\*\\*$")
+        val bodies = listOf(first, other, first.copy(text = "Later reply"))
+        val sources = bodies.map { text ->
+            val payload = text.printableText()
+            assertEquals(2, payload.lines().size)
+            checkNotNull(contract.matchEntire(payload.lineSequence().first())).groupValues[1]
+        }
+        assertEquals(listOf("WhatsApp·Alex Example Full Name", "Signal·Alice", "WhatsApp·Alex Example Full Name"), sources)
+        assertTrue(first.printableText(true).startsWith("**WhatsApp·Alex Example Full Name·Project room · "))
+        assertTrue(message().printableText(true).startsWith("**WhatsApp·Alice · "))
+    }
+
+    @Test fun hidingTheGroupDoesNotChangeIdentityOrChatConsent() {
+        val incoming = message(chat = "Project room")
+        val config = AppConfig(rules = mapOf(Messenger.WHATSAPP to SourceRule(true, chats = setOf("Project room"))))
+        val entry = OutboxItem("synthetic", config.outboxRoute(), incoming.printableText(), "WhatsApp", "Hello",
+            incoming.timestamp, incoming.deduplicationFingerprint(), incoming.source.key, incoming.chat)
+        assertFalse(incoming.printableText().contains("Project room"))
+        assertTrue(incoming.printableText(true).contains("Project room"))
+        assertTrue(entry.allowedBy(config))
+        assertTrue(entry.allowedBy(config.copy(showChatInHeader = true)))
+        assertFalse(entry.allowedBy(config.copy(rules = mapOf(Messenger.WHATSAPP to SourceRule(true, chats = setOf("Alice"))))))
+        val queue = DurableOutbox({ null }, {})
+        assertEquals(EnqueueResult.STORED, queue.enqueue(entry))
+        assertEquals(EnqueueResult.DUPLICATE, queue.enqueue(entry.copy(text = incoming.printableText(true))))
+        assertEquals(entry, queue.snapshot().single())
     }
 }

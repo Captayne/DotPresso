@@ -72,7 +72,7 @@ class AppSourceTest {
     @Test fun arbitraryAppTextUsesTheExistingHeaderAndTextGuards() {
         val message = IncomingText(source, "mail-id", "Subject", "Subject", "Hi\u001b\u000c\n![x](file:///private)", 0)
         val body = message.printableText()
-        assertTrue(body.startsWith("**Mail · Subject · "))
+        assertTrue(body.startsWith("**Mail·Subject · "))
         assertTrue(body.contains("**\nHi\n"))
         assertFalse(body.contains("\u001b"))
         assertFalse(body.contains("\u000c"))

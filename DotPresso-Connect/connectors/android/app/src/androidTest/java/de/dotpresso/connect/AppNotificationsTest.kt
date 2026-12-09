@@ -82,7 +82,7 @@ class AppNotificationsTest {
         }
     }
 
-    @Test fun versionOneEncryptedSettingsMigrateWithoutExpandingConsent() {
+    @Test fun olderEncryptedSettingsDefaultToHiddenGroupAndPreserveConsent() {
         isolated()
         main {
             val store = ConfigStore(context)
@@ -95,10 +95,16 @@ class AppNotificationsTest {
             val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply {
                 init(Cipher.ENCRYPT_MODE, key); updateAAD("DotPresso-Connect-Settings-v1".toByteArray())
             }
-            val bytes = cipher.iv + cipher.doFinal(fixture.toString().toByteArray())
-            context.getSharedPreferences("connect-settings", 0).edit().putString("encrypted",
-                android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)).commit()
+            fun writeFixture() {
+                cipher.init(Cipher.ENCRYPT_MODE, key)
+                cipher.updateAAD("DotPresso-Connect-Settings-v1".toByteArray())
+                val bytes = cipher.iv + cipher.doFinal(fixture.toString().toByteArray())
+                context.getSharedPreferences("connect-settings", 0).edit().putString("encrypted",
+                    android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)).commit()
+            }
+            writeFixture()
             val before = store.load()
+            assertFalse(before.showChatInHeader)
             val whatsapp = before.sourceFor("com.whatsapp")
             assertTrue(before.ruleFor(whatsapp).allows("Alex"))
             assertFalse(before.ruleFor(whatsapp).allows("Anyone else"))
@@ -111,6 +117,14 @@ class AppNotificationsTest {
             assertFalse(after.legacyAppFallback)
             assertFalse(after.ruleFor(after.sourceFor("com.whatsapp.w4b")).enabled)
             assertFalse(after.ruleFor(after.sourceFor("example.new.app")).enabled)
+            fixture.put("version", 2).put("legacyAppFallback", true)
+            writeFixture()
+            assertFalse(store.load().showChatInHeader)
+            assertEquals(before.ruleFor(whatsapp), store.load().ruleFor(whatsapp))
+            for (showChat in listOf(true, false)) {
+                store.save(after.copy(showChatInHeader = showChat))
+                assertEquals(after.copy(showChatInHeader = showChat), store.load())
+            }
             store.save(AppConfig())
         }
     }
@@ -129,8 +143,10 @@ class AppNotificationsTest {
         try {
             main {
                 activity.window.decorView.findViewWithTag<CheckBox>("app-enabled:$pkg").isChecked = true
+                activity.window.decorView.findViewWithTag<CheckBox>("show-chat-in-header").isChecked = true
                 activity.window.decorView.findViewWithTag<EditText>("app-search").setText("Demo Mail")
                 assertFalse(ConfigStore(context).load().ruleFor(AppSource(pkg, "Demo Mail")).enabled)
+                assertFalse(ConfigStore(context).load().showChatInHeader)
             }
             val monitor = instrumentation.addMonitor(MainActivity::class.java.name, null, false)
             try {
@@ -140,6 +156,8 @@ class AppNotificationsTest {
             main {
                 val decor = activity.window.decorView
                 assertTrue(decor.findViewWithTag<CheckBox>("app-enabled:$pkg").isChecked)
+                assertTrue(decor.findViewWithTag<CheckBox>("show-chat-in-header").isChecked)
+                assertFalse(ConfigStore(context).load().showChatInHeader)
                 assertEquals("Demo Mail", decor.findViewWithTag<EditText>("app-search").text.toString())
                 assertFalse(ConfigStore(context).load().ruleFor(AppSource(pkg, "Demo Mail")).enabled)
                 val selected = views(decor).filterIsInstance<CheckBox>().single { it.text.toString() == "Nur angehakte Apps anzeigen" }
@@ -147,6 +165,14 @@ class AppNotificationsTest {
                 assertEquals(View.GONE, decor.findViewWithTag<CheckBox>("app-enabled:com.whatsapp").parent.let { (it as View).parent as View }.visibility)
                 decor.findViewWithTag<Button>("save-app-selection").performClick()
                 assertTrue(ConfigStore(context).load().ruleFor(AppSource(pkg, "Demo Mail")).enabled)
+                val saved = ConfigStore(context).load()
+                // Saving only the presentation preference must retain all source activation times.
+                decor.findViewWithTag<CheckBox>("show-chat-in-header").isChecked = !saved.showChatInHeader
+                views(decor).filterIsInstance<Button>().single { it.text.toString() == "Einrichtung speichern" }.performClick()
+                val changed = ConfigStore(context).load()
+                assertEquals(!saved.showChatInHeader, changed.showChatInHeader)
+                assertEquals(saved.appRules, changed.appRules)
+                assertEquals(saved.rules, changed.rules)
                 assertNull(ConnectionService.current)
             }
         } finally {

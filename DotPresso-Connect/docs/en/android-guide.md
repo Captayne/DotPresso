@@ -1,12 +1,12 @@
 # DotPresso Connect for Android
 
 [Connect README](../../README.md) · [Deutsch](../../README.de.md) ·
-[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.3)
+[Download APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.4)
 
 Send selected Android notification text or a message you write yourself to a
 printer controlled by DotPresso for Windows.
 
-This guide describes **Connect 0.7.3**. Screenshots show the real English 0.6.0 app
+This guide describes **Connect 0.7.4**. Screenshots show the real English 0.6.0 app
 interface on a Samsung S26 Ultra using an isolated documentation fixture. Names,
 messages and settings are examples; connection and permission states are
 simulated. No live chat or printing is shown. [Screenshot sources](screenshots.md).
@@ -24,8 +24,8 @@ signed in on the same Android phone. Connect does not ask for its account passwo
 
 ## 1. Install Connect and choose English
 
-Download `DotPresso-Connect-0.7.3-preview.apk` from the
-[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.3).
+Download `DotPresso-Connect-0.7.4-preview.apk` from the
+[Connect release](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.4).
 Open it on your phone and allow installation from the app you used to download
 it when Android requests that permission.
 
@@ -82,6 +82,10 @@ personal IRC account password. `irc.example.invalid`, `PaperPhone` and
 Choose **Save setup**. Wait for the IRC light to turn green. If you have paused
 the connection with **Disconnect**, choose **Connect** to resume it. Opening the
 app again also attempts a connection using a valid saved setup.
+
+For compact headers, group names are hidden by default. In **Setup**, enable
+**Show chat/group name in the header** and choose **Save setup** to include them.
+Every message keeps its own bold source and time; see [formatting](formatting.md).
 
 ## 4. Authorize notification access
 

@@ -74,6 +74,12 @@ No payload is rewritten or silently authorized through another variant. The bina
 outbox format and DP1 are unchanged. Review held entries before discarding them;
 do not retry uncertain deliveries without checking Windows.
 
+Android 0.7.4 adds the optional boolean `showChatInHeader` to encrypted schema 2.
+Missing values in schema 1 or 2 default to `false` (hide the group). Saving the
+header preference preserves source rules and activation times, fingerprints and
+stored payloads. The same Keystore key, AAD and outbox format remain in use.
+Unsaved changes survive language switches/activity recreation in RAM only.
+
 ## Storage, order and limits
 
 The queue, previews and deduplication fingerprints are stored in one atomic

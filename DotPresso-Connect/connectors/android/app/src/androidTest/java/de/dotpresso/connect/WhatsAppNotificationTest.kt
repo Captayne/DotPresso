@@ -70,7 +70,7 @@ class WhatsAppNotificationTest {
             assertEquals(6, queue.size)
             assertEquals(listOf("First", "Second", "Third", "Fourth", "Second", "Second"),
                 queue.map { it.text.substringAfter('\n') })
-            assertTrue(queue.all { it.chat == "Projects" && it.text.startsWith("**WhatsApp · Alex · Projects · ") })
+            assertTrue(queue.all { it.chat == "Projects" && it.text.startsWith("**WhatsApp·Alex · ") })
             assertFalse(queue.any { it.text.any(NotificationRules::isDirectionalMark) })
             val stored = DurableOutbox(OutboxStore(context)::load, {})
             val messages = NotificationText.read(BridgeState.config.sourceFor("com.whatsapp"), updated)
@@ -81,6 +81,28 @@ class WhatsAppNotificationTest {
             }
             assertEquals(6, stored.snapshot().size)
             checkNotNull(BridgeState.outbox).discard(); BridgeState.save(AppConfig())
+        }
+    }
+
+    @Test fun optionalGroupOnlyChangesNewPayloadsWithoutReplayingVisibleMessages() {
+        val now = setup()
+        main {
+            val listener = MessengerNotifications()
+            val first = history(1, "Projects", listOf("First" to now))
+            listener.onNotificationPosted(first)
+            val queue = checkNotNull(BridgeState.outbox)
+            val original = queue.snapshot().single()
+            assertTrue(original.text.startsWith("**WhatsApp·Alex · "))
+            val c = BridgeState.config
+            BridgeState.save(c.copy(showChatInHeader = true))
+            listener.onNotificationPosted(first)
+            listener.onNotificationPosted(history(2, "Projects", listOf("First" to now, "Second" to now + 1)))
+            assertEquals(2, queue.snapshot().size)
+            assertEquals(original, queue.snapshot().first())
+            assertTrue(queue.snapshot().last().text.startsWith("**WhatsApp·Alex·Projects · "))
+            assertEquals(c.appRules, BridgeState.config.appRules)
+            assertNull(ConnectionService.current)
+            queue.discard(); BridgeState.save(AppConfig())
         }
     }
 

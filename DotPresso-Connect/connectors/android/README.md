@@ -3,7 +3,7 @@
 [Illustrated English user guide](../../docs/en/android-guide.md) ·
 [English screenshot sources](../../docs/en/screenshots.md) · [Connect overview](../../README.md)
 
-Version 0.7.3 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
+Version 0.7.4 uses the shared [Kotlin/JVM transport library](../../transport-kotlin/README.md)
 to forward selected text notifications or manually shared text to a DotPresso IRC
 channel. An online Windows receiver with On Air enabled can print those messages.
 
@@ -129,7 +129,10 @@ Individual app formats need validation; generic email/calendar/inbox fixtures ar
 synthetic. WhatsApp/Business, Signal, Threema/Work/Libre and Telegram package
 families retain their existing specialized interpretation and style handling.
 
-Source, sender, chat and time retain the agreed protected bold header. New payloads
+Every message retains its own protected bold source/sender/time header. Android
+0.7.4 compacts source separators to `App·Sender`; the chat/group name is hidden
+by default. Enable **Show chat/group name in the header** in **Setup** and save
+to include it as `App·Sender·Chat`. The spaced date delimiter stays compatible. New payloads
 have no outer fence or header/body blank line. The existing text guard applies
 to every app. No DP1/DPINV1 or Core change is required. Existing outbox payloads
 are not rewritten. See [formatting](../../docs/en/formatting.md) and
@@ -276,7 +279,7 @@ invitation contracts.
 - [Remote messaging foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#remote-messaging)
 - [Google code scanner](https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner)
 
-## Shared text and app artwork (0.7.3)
+## Shared text and app artwork (0.7.4)
 
 `ShareActivity` is the exported `ACTION_SEND text/*` and `ACTION_PROCESS_TEXT`
 entry point. A fresh entry captures available caller metadata, then routes to the

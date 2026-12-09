@@ -3,10 +3,36 @@
 [Deutsch](../de/formatting.md) · [Security](security.md) · [Delivery](delivery.md)
 
 Starting with Android 0.5.0, newly captured Messenger text is sent as Markdown,
-with a bold source/sender/chat/time header, immediately followed by the body on
+with a bold source/sender/time (with optional chat) header, immediately followed by the body on
 the next line with no added blank line. Connect no longer adds an outer
 `~~~` code block. Existing Windows history and already-stored outbox entries keep
 their original text; the update does not rewrite or resend them.
+
+## Compact, independent headers (0.7.4)
+
+Every notification keeps its own bold app, sender and original timestamp, even
+when other devices or sources post between messages. The group/chat name is
+hidden by default. In **Setup**, enable **Show chat/group name in the header**
+and choose **Save setup** to include it. Without a separate sender, an app's
+notification title remains the available sender/title metadata.
+
+Synthetic Markdown payload:
+
+```markdown
+**WhatsApp·Alex Example · 09.12.2026 17:20**
+First message
+```
+
+With the option enabled: `**WhatsApp·Alex Example·Project room · 09.12.2026 17:20**`.
+The dots within the source have no surrounding spaces. The spaced delimiter
+before the full date preserves the existing generic receiver header recognition.
+The `**` markers request bold text; they are Markdown syntax, not printed stars.
+There is no shared section context and no extra blank line before the body.
+
+This preference affects newly captured or explicitly recovered messages only.
+Existing queued text is not rewritten or resent. Chat filters, fingerprints and
+capture activation times still use the full internal chat identity. No change
+to the Core, DP1/DPINV1, encryption or transport library is required.
 
 ## Available formatting
 

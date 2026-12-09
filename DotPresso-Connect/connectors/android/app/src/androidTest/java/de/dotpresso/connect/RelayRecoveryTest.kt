@@ -253,7 +253,7 @@ class RelayRecoveryTest {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             val shared = checkNotNull(bodies.poll(15, TimeUnit.SECONDS))
-            assertTrue(shared.startsWith("**Shared text · Synthetic share · "))
+            assertTrue(shared.startsWith("**Shared text·Synthetic share · "))
             assertTrue(shared.endsWith("## Automatic share\n\n**Formatted** text"))
             await("Automatic share remained queued") { BridgeState.queuedCount == 0 }
             assertNull("Automatic share was repeated", bodies.poll(500, TimeUnit.MILLISECONDS))

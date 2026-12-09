@@ -3,7 +3,7 @@
 [Deutsch](../de/sharing.md) · [Android guide](android-guide.md)
 
 Choose **Share → DotPresso Connect** to send selected text immediately to the
-configured DotPresso printer connection. Connect 0.7.3 requires no further choice
+configured DotPresso printer connection. Connect 0.7.4 requires no further choice
 or Send button after sharing.
 
 ## Share selected text

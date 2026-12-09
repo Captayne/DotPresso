@@ -3,11 +3,40 @@
 [English](../en/formatting.md) · [Sicherheit](security.md) · [Nachlieferung](delivery.md)
 
 Ab Android 0.5.0 werden neu übernommene Messenger-Texte als Markdown gesendet,
-mit fetter Kopfzeile aus Quelle, Absender, Chat und Zeit. Der Nachrichtentext folgt
+mit fetter Kopfzeile aus Quelle, Absender und Zeit (Chat optional). Der Nachrichtentext folgt
 direkt in der nächsten Zeile ohne zusätzliche Leerzeile. Connect setzt keinen
 äußeren `~~~`-Codeblock mehr darum. Vorhandener Windows-Verlauf und bereits
 gespeicherte Outbox-Einträge behalten ihren ursprünglichen Inhalt. Sie werden
 durch das Update weder umgeschrieben noch erneut gesendet.
+
+## Kompakte, eigenständige Kopfzeilen (0.7.4)
+
+Jede Benachrichtigung behält ihre eigene fette Herkunft mit App, Absender und
+ursprünglicher Zeit, auch wenn andere Geräte oder Quellen dazwischen posten.
+Der Chat-/Gruppenname ist standardmäßig ausgeblendet. Unter **Einrichtung** die
+Option **Chat-/Gruppenname in der Kopfzeile anzeigen** aktivieren und
+**Einrichtung speichern** wählen, um ihn einzuschließen. Ohne gesonderten
+Absender bleibt der Benachrichtigungstitel die verfügbare Absender-/Titelangabe.
+
+Synthetischer Markdown-Inhalt:
+
+```markdown
+**WhatsApp·Alex Example · 09.12.2026 17:20**
+Erste Nachricht
+```
+
+Mit aktivierter Option: `**WhatsApp·Alex Example·Projektgruppe · 09.12.2026 17:20**`.
+Die Punkte innerhalb der Herkunft haben keine umgebenden Leerzeichen. Der
+Trenner vor dem vollständigen Datum behält seine Leerzeichen für die vorhandene
+generische Kopfzeilenerkennung des Empfängers. `**` bewirkt Fettdruck; es sind
+Markdown-Zeichen, keine gedruckten Sternchen. Es gibt keinen gemeinsamen
+Abschnittskontext und keine zusätzliche Leerzeile vor dem Text.
+
+Die Option gilt für neu übernommene oder ausdrücklich nachgeholte Nachrichten.
+Bereits gespeicherte Sendungen werden weder umgeschrieben noch erneut gesendet.
+Chatfilter, Fingerabdrücke und Erfassungsbeginn verwenden weiterhin die volle
+interne Chatidentität. Core, DP1/DPINV1, Kryptografie und Transportbibliothek
+benötigen keine Änderung.
 
 ## Verfügbare Formatierung
 

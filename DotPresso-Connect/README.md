@@ -8,7 +8,7 @@ forwards the available text to **DotPresso for Windows**, which prints it when
 configured. You can also write directly or build your own connector with the
 included Kotlin/JVM library.
 
-[Download Android APK](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.3/DotPresso-Connect-0.7.3-preview.apk) ·
+[Download Android APK](https://github.com/Captayne/DotPresso/releases/download/connect-v0.7.4/DotPresso-Connect-0.7.4-preview.apk) ·
 [Illustrated Android guide](docs/en/android-guide.md) · [Deutsch](README.de.md) ·
 [Build from source](docs/en/build.md)
 
@@ -50,7 +50,7 @@ printing. Configure its printer and any printing schedule on Windows.
 1. Install and configure [DotPresso for Windows](https://github.com/Captayne/DotPresso).
    Create an invitation for your printer connection, or have the matching IRC
    server, TLS port, channel and group password ready.
-2. Install the [Connect 0.7.3 preview APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.3)
+2. Install the [Connect 0.7.4 preview APK](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.4)
    on **Android 8 or newer**. For updates, install over the existing app using
    an APK with the same signing certificate; uninstalling removes local settings
    and pending messages.
@@ -100,7 +100,9 @@ they are subsequently read on the phone.
   entries from the encrypted persistent outbox.
 - **Keep available formatting:** forward a bold source/sender/time header,
   preserve available Markdown, and convert WhatsApp text emphasis. New messages
-  have no extra blank line between their header and body.
+  have no extra blank line between their header and body. Group names are hidden
+  by default; enable **Show chat/group name in the header** in **Setup** and save
+  to include them. Each message keeps its own bold source and timestamp.
 - **Use either language:** switch between German and English without losing your
   draft or unsaved setup fields. The composer resizes above the keyboard.
 - **Build other connectors:** reuse the documented transport and cryptography
@@ -172,8 +174,8 @@ messages. Read the [security and privacy details](docs/en/security.md).
 | [Delivery and recovery](docs/en/delivery.md) | Reconnection, queue limits and interrupted sends |
 | [Screenshot sources](docs/en/screenshots.md) | Image provenance and reproducible, isolated capture instructions |
 
-Android app: **0.7.3** · transport library: **0.2.0** ·
-[Release notes](docs/en/release-notes-0.7.3.md) · [Changelog](CHANGELOG.md)
+Android app: **0.7.4** · transport library: **0.2.0** ·
+[Release notes](docs/en/release-notes-0.7.4.md) · [Changelog](CHANGELOG.md)
 
 ## License and contact
 

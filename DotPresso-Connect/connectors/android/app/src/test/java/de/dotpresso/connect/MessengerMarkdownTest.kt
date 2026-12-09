@@ -88,7 +88,7 @@ class MessengerMarkdownTest {
 
     @Test fun protectsMetadataFromMarkupAndNewlines() {
         val text = IncomingText(Messenger.SIGNAL, "test", "**Group**\n![x](file:///p)",
-            "<sup>Alice</sup>\u001b", "**body**", 1700000000000).printableText()
+            "<sup>Alice</sup>\u001b", "**body**", 1700000000000).printableText(includeChat = true)
         assertTrue(text.contains("‹sup›Alice‹/sup›"))
         assertTrue(text.contains("\\*\\*Group\\*\\*"))
         assertEquals(2, text.lines().size)

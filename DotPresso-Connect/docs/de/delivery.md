@@ -80,6 +80,12 @@ mehr belegbar. Kein Text wird umgeschrieben oder durch eine andere Variante
 freigegeben. Binäres Outbox-Format und DP1 bleiben gleich. Zurückgehaltene Einträge
 vor dem Verwerfen prüfen; unklare Sendungen erst nach Prüfung unter Windows wiederholen.
 
+Android 0.7.4 ergänzt das optionale Boolean-Feld `showChatInHeader` im
+verschlüsselten Schema 2. Fehlt es in Schema 1 oder 2, gilt `false` (Gruppe aus).
+Speichern der Anzeigeoption erhält Regeln, Erfassungszeiten, Fingerabdrücke und
+gespeicherte Sendungen. Keystore-Schlüssel, AAD und Outbox-Format bleiben gleich.
+Ungespeicherte Änderungen überstehen Sprachwechsel/Activity-Neuerstellung nur im RAM.
+
 ## Speicherung, Reihenfolge und Grenzen
 
 Warteschlange, Vorschauen und Duplikatfingerabdrücke liegen atomar per AES-GCM

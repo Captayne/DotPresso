@@ -57,7 +57,7 @@ class MessengerNotifications : NotificationListenerService() {
         messages.filter { it.timestamp >= maxOf(rule.enabledSince, BridgeState.captureSinceFor(source)) &&
             it.text.isNotBlank() && rule.allows(it.chat, source) }
             .forEach { message ->
-                val accepted = BridgeState.enqueue(message.printableText(), source.title,
+                val accepted = BridgeState.enqueue(message.printableText(BridgeState.config.showChatInHeader), source.title,
                     "${message.sender} · ${message.chat}\n${message.text}", message)
                 if (!accepted) BridgeState.addLog(ui("${source.title}: Nicht übernommen. Einrichtung und Warteschlange prüfen.", "${source.title}: Not accepted. Check setup and outbox."))
             }

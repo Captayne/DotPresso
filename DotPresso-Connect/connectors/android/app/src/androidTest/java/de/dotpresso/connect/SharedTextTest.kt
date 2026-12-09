@@ -119,7 +119,7 @@ class SharedTextTest {
                 val queued = checkNotNull(BridgeState.outbox).snapshot()
                 assertTrue(queued.first().text.contains("# Example"))
                 assertTrue(queued.first().text.contains("**Bold**"))
-                assertTrue(queued.all { it.text.startsWith("**Shared text · Example selection · ") })
+                assertTrue(queued.all { it.text.startsWith("**Shared text·Example selection · ") })
                 assertTrue(queued.first().text.contains("(Part 1/"))
                 assertTrue(queued.all { it.text.toByteArray(Charsets.UTF_8).size <= 32768 })
                 assertEquals("Existing private draft", activity.window.decorView.findViewWithTag<MessageEditText>("message-draft").text.toString())

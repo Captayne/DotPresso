@@ -1,5 +1,14 @@
 # Changelog / Änderungen
 
+## Android 0.7.4 / transport unchanged at 0.2.0
+
+- Compact `App·Sender` source labels; hide chat/group names by default with a
+  bilingual Setup checkbox to include them. Keep bold headers and per-message time.
+- Retain generic receiver header recognition and each message's independent origin.
+  Existing payloads, fingerprints, filters and capture windows stay unchanged.
+- Kompakte Herkunft, Gruppenname optional; Fettdruck und eigene Herkunft/Zeit je
+  Nachricht bleiben. Keine Core- oder Protokolländerung.
+
 ## Android 0.7.3 / transport unchanged at 0.2.0
 
 - Stable WhatsApp message identities across changing unread counters and notification

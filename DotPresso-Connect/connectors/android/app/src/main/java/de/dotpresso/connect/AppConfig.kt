@@ -23,7 +23,8 @@ data class AppConfig(
     val account: String = "", val accountPassword: String = "",
     val rules: Map<Messenger, SourceRule> = Messenger.entries.associateWith { SourceRule() },
     val appRules: Map<String, AppRule> = emptyMap(),
-    val legacyAppFallback: Boolean = true
+    val legacyAppFallback: Boolean = true,
+    val showChatInHeader: Boolean = false
 ) {
     fun transport(options: TransportOptions = TransportOptions()) = IrcConfig(host, port, nick, channel, groupPassword, account, accountPassword,
         options = options,
@@ -117,6 +118,7 @@ class ConfigStore(context: Context) {
         put("nick", c.nick); put("channel", c.channel); put("groupPassword", c.groupPassword)
         put("account", c.account); put("accountPassword", c.accountPassword)
         put("legacyAppFallback", c.legacyAppFallback)
+        put("showChatInHeader", c.showChatInHeader)
         put("sources", JSONObject().apply {
             c.rules.forEach { (source, rule) -> put(source.name, JSONObject().apply {
                 put("enabled", rule.enabled); put("allChats", rule.allChats)
@@ -150,6 +152,7 @@ class ConfigStore(context: Context) {
                 AppRule(a.optString("label", pkg), SourceRule(a.optBoolean("enabled"),
                     a.optBoolean("allChats", true), (0 until chats.length()).map { chats.getString(it) }.toSet(),
                     a.optLong("enabledSince")))
-            } } ?: emptyMap(), if (j.optInt("version") == 1) true else j.optBoolean("legacyAppFallback", false))
+            } } ?: emptyMap(), if (j.optInt("version") == 1) true else j.optBoolean("legacyAppFallback", false),
+            j.optBoolean("showChatInHeader", false))
     }
 }
