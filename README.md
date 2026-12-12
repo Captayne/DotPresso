@@ -10,32 +10,34 @@
 
 **A Markdown editor that makes dot matrix printers fast again – and even turns them into teleprinters.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.2** · Windows 10/11
+**Version 2.3** · Windows 10/11 · **new: Android**
 
 
 
 ## Downloads
 
 - **Windows 10/11:** [Download DotPresso](https://github.com/Captayne/DotPresso/releases/latest) (current version). Under “Assets”, choose the file `DotPresso-…-Setup.exe`. **Light is free** · Pro with extended features
-- **Android 8 and later:** [Download DotPresso Connect 0.7.2 Preview](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.2). Under “Assets”, choose the APK.
+- **Android 7 and later:** [Download DotPresso for Android 1.0](https://github.com/Captayne/DotPresso/releases/tag/android-v1.0.0) – Markdown editor and reader with the same preview (interface in German for now). Under “Assets”, choose the APK. **Free** · one Pro key for PC and Android
+- **Android 8 and later:** [Download **DotPresso Connect** 0.7.4 Preview](https://github.com/Captayne/DotPresso/releases/tag/connect-v0.7.4). Under “Assets”, choose the APK.
 
-DotPresso for Windows receives and prints. DotPresso Connect forwards selected messenger notifications from your Android phone to DotPresso – and sends selected text straight to the printer via *Share* (Share&Print).
+**DotPresso** for Windows receives and prints. **DotPresso for Android** writes, reads and shows the printout right on your phone. **DotPresso Connect** forwards selected messenger notifications from your Android phone to DotPresso – and sends selected text straight to the printer via *Share* (Share&Print).
 
 </div>
 
 ## An old dot matrix printer. A new idea. And suddenly: DotPresso.
 
-What started as the idea of a fast printer driver for dot matrix printers under Windows has grown into a comprehensive new tool for Windows, dedicated above all to the **things a dot matrix printer is still genuinely good for**. Simple and fast.
+What started as the idea of a fast printer driver for dot matrix printers under Windows has grown into a comprehensive little tool chain for Windows and Android – one that offers far more than the **things a dot matrix printer is still genuinely good for**.
 
 Print, fill in forms and even use it for graphics. Also ideal for logging on real paper with continuous forms. Just like in the good old days, but part of today's working world.
 
-At its heart is what these machines are really good at: **genuine text mode, built-in printer fonts, ESC/P control codes – and speed.**
+At its heart:
+1. A powerful Markdown editor with special extensions to get the best out of dot matrix printers: **genuine text mode, built-in printer fonts, ESC/P control codes – and speed**; in the Pro version also justified text and much more.
+2. A precise layout preview, filling in forms, printing labels and mail merges, creating PDFs.
+3. Exchanging messages over the internet with other DotPresso instances or DotPresso Connect. With **On Air**, an old dot matrix printer even becomes a modern teleprinter. A message arrives? Off it rattles!
 
-DotPresso has since become a surprisingly versatile writing and typesetting program: it formats Markdown, previews layouts precisely, fills in forms, prints labels and mail merges, creates PDFs – and since version 2.0 it exchanges messages over the internet. With **On Air**, an old dot matrix printer even becomes a modern teleprinter. A message arrives? Off it rattles!
+**<u>DotPresso Connect</u>** runs on Android and automatically delivers selected Android notification channels to the printer: a neat way to get WhatsApp messages and others straight onto paper. This feature addresses accessibility and the preferences of older people who would rather read things on paper.
 
-**<u>DotPresso Connect</u>** runs on Android and automatically delivers selected Android notification channels to the printer: a neat way to get WhatsApp messages straight onto paper. This feature addresses accessibility and the preferences of older people.
-
-**So DotPresso is not a nostalgia emulator. It brings back abilities that seemed long forgotten – and turns them into something new.**
+**DotPresso is not a nostalgia emulator. It brings back abilities that seemed long forgotten – and turns them into something new by connecting them with a modern working environment for everyday needs.**
 
 No dot matrix printer yet? Maybe not even a Windows PC? Read on anyway. Chances are you'll know what to search for on eBay next. ;-)
 
@@ -53,17 +55,17 @@ More than you might expect from a program for dot matrix printers:
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
 | **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
-| **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with PDF export. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
-| **Chat and teleprint, WhatsApp included**  | AES-encrypted IRC chat, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
+| **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with **PDF export**. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
+| **Chat and teleprint, WhatsApp included**  | **AES-encrypted IRC chat**, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
 | **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
 | **Mail merge and PDF**                     | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                                                                                                                      |
-| **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface                                                                                                                                |
+| **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface at a click.                                                                                                                               |
 
 **Just try it:** DotPresso Light is free and prints up to four pages per job. **Pro** adds extended typesetting, printing and PDF features and unlimited document length. Exactly what's included is shown in the [comparison table](#light-and-pro--your-choice).
 
 ### Jump to a topic
 
-[Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Online and On Air](#online-chat-and-teleprinter) · [Forms](#filling-in-forms) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -85,19 +87,23 @@ That lets you do a surprising amount:
 - **Task lists** with `[ ]` and `[x]`, open links with a double-click (a single click in the preview and the PDF), and print selected program code unchanged (`</>`).
 - **Drawings and frames (Pro):** design lines, boxes and tables. With **Draw** you can even sketch a floor plan using the cursor keys.
 
-**Yes, really: a floor plan!** The Markdown file [Grundriss.md](bilder/Grundriss.md) (in German) is included for you to try.
+![Columns (Pro): three columns with a rule, set by DotPresso](bilder/Columns_en.png)
+
+**Simple right-angled line drawings with the cursor keys, e.g. a floor plan!** The Markdown file [Grundriss.md](bilder/Grundriss.md) (in German) is included for you to try.
 
 ![Floor plan drawn with Draw](bilder/Grundriss.png)
 
-The everyday handholds are taken care of too: `Ctrl+N` opens another window, and **Open ▾** and **Save ▾** take you to recently used files and folders. Interface, help and settings are available in English and German.
+Everyday needs are taken care of too: **`Ctrl+N`** starts another instance of DotPresso, and **Open ▾** and **Save ▾** take you to recently used files and folders. Interface, help and settings are available in English and German.
+
+**The complete help as PDF – typeset with DotPresso itself (German for now):** [standard](hilfe/DotPresso_Hilfe.pdf) · [with original fonts](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (as the dot matrix printer prints them) · [original fonts, draft and raster graphics](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
 
 ### ESC/P text printing and paper
 
-This is the heart of DotPresso. Instead of sending whole pages to the printer as huge graphics, the program transmits **text together with ESC/P control codes**. The printer uses its own built-in fonts – and, especially with text, becomes properly quick again.
+This is the heart of DotPresso – and where it all began. Instead of sending whole (text) pages to the printer as huge graphics, the program transmits **text together with ESC/P control codes**. The printer uses its own built-in fonts – becomes properly quick again, especially with text, and even gives one or two of today's inkjets a run for their money.
 
 DotPresso talks to supported devices **directly via USB, without an installed Windows printer driver**. Pro additionally handles network print servers on port 9100 and saving or sending `.prn` print data.
 
-And because dot matrix printers know more than just A4, DotPresso takes paper formats seriously: a **calibration sheet** helps you determine the margins your printer can actually print. Custom formats – say, a 90 × 90 mm sticky note – can be saved. Ideal for small notes, pre-printed forms, single sheets and continuous paper.
+And because dot matrix printers know more than just A4, DotPresso takes paper formats seriously: a **calibration sheet** helps you determine the margins your printer can actually print. Custom formats – say, a 90 × 90 mm sticky note – can be saved. Ideal for small notes, pre-printed forms, single sheets and **continuous paper.**
 
 **This is what it looks like on real paper:** a bedtime story with dot graphics, different alignments, pitches, Draft and LQ – printed on my 24-pin OKI Microline 6300FB-SC. The matching [Markdown source](bilder/Okto_Achti_Mopsi.md) (in German) is included as well.
 
@@ -105,31 +111,32 @@ And because dot matrix printers know more than just A4, DotPresso takes paper fo
 
 #### Why a dot matrix printer today?
 
-A fair question – with a surprising number of answers. **Carbon copies on multi-part forms**? It can do that. **Continuous paper without page changes**? That too. **Stop in the middle of a page and later continue exactly there**? No problem on suitable devices. And a ribbon needs neither ink cartridges nor warm-up time.
+A fair question – with a surprising number of answers. **Carbon copies on multi-part forms**? It can do that. **Continuous paper without page changes**? That too. **Stop in the middle of a page and later continue exactly there**? No problem on suitable devices. And a ribbon doesn't dry out like ink cartridges and needs no warm-up time.
 
 Depending on the model, there are also envelopes, card stock, small notes and special pre-printed forms. Delivery notes, workshop orders, forms or running logs are still interesting jobs for them. And many of these printers are remarkably durable.
 
-> **The dot matrix printer can do things many modern printers no longer can. DotPresso makes sure you can use them again.**
+> **The dot matrix printer can do things many modern printers no longer can. DotPresso makes sure you can use them again.** What impressed me about my machine: it is ready to print the moment it is switched on and simply works, without any fuss. Anyone who has spent half an hour with dried-up cartridges knows what I mean.
 
 ### Copy&Print – from any application
 
 There's a recipe in the browser. An address in an e-mail. A few lines you'd rather have on paper. Create a document first and click through the usual print dialog? No need.
 
-**Select the text, press `Ctrl+Alt+N`, done.** DotPresso takes the selection, shows it in the preview and can print it right away. It can even save it as a PDF. For short notes, it's delightfully uncomplicated.
+**Select the text, press <u>Ctrl+Alt+N</u>, done.** DotPresso takes the selection, shows it in the preview and can print it right away. It can even save it as a PDF. For short notes, it's delightfully uncomplicated.
 
 From the browser, text arrives **with its formatting, images and links** – icons and tracking pixels stay out, and images keep the size the page shows them at.
 
 ### Compact – the text press (Pro)
 
-Text from the web is often airy: lots of short paragraphs, blank lines, stacked line breaks. On paper that just takes up space. The button with the **vise** squeezes the text together – a bit further with every click: first surplus line breaks, then blank lines between paragraphs, after and before headings.
+Text from the web is often airy: lots of short paragraphs, multiple blank lines, stacked line breaks. On paper that takes up a lot of space. The button with the **vise** squeezes the text together – a bit further with every click: first surplus line breaks, then blank lines between paragraphs, after and before headings.
 
-With a selection it goes even further: into one paragraph, then away with double width, then with bold and italic, and finally with all formatting. **Keep pressing and you end up with a single block of plain text.** Stages with nothing to do are skipped, the selection stays, and `Ctrl+Z` undoes each click separately. Code, link addresses and placeholders are left alone.
+With a selection it goes even further: into one paragraph, then away with double width, then with bold and italic, and finally with all formatting. **Press often enough and you end up with a single block of plain, compacted text.** The selection stays, and `Ctrl+Z` undoes each click separately. Code, link addresses and placeholders are left alone. *A feature nobody else offers.*
 
-### Online, chat and teleprinter
+### Online, chat and teleprinter (Windows version)
 
 #### Family messages – when digital mail lands on paper
 
-Sound familiar? You send your parents or grandparents a message – and it's only discovered hours later. The phone is lying somewhere, it's on silent, or it simply isn't checked that often. **A note, on the other hand, waits patiently on the table.** You can read it, keep it, file it or pull it out again later.
+Some parents or grandparents print everything out and read it on paper. They don't trust the phone, and what's on it is fleeting. **What's on paper, you have.**
+Or the phone is lying somewhere, on silent, and simply isn't checked that often.
 
 This is exactly where **DotPresso Online turns a dot matrix printer into a modern family teleprinter**. Relatives can exchange greetings, reminders, recipes and little bits of news over a shared IRC channel, even with hundreds of kilometres between them.
 
@@ -144,14 +151,15 @@ Thanks to DotPresso's extended Markdown, **large, easy-to-read fonts** are possi
 Since version 2.0, DotPresso has an IRC client built in. Several DotPresso instances can connect to the same channel and exchange messages from anywhere. The contents are **encrypted with AES and a shared group password**. The IRC server still sees connection data such as user and channel names, but not the decrypted content.
 
 **On Air** is each participant's own decision: should the printer join in or not? With **`Ctrl+Enter`** or **Send** you send your message; with On Air active, it is also printed locally and added to the document. When DotPresso is connected to the configured IRC channel, incoming messages from other participants are printed immediately as well. On continuous paper, a real message log grows bit by bit – instead of a pile of half-empty single sheets.
+This is exactly where the dot matrix printer plays to its strength: printing text line by line like a typewriter, without wasting paper.
 
 #### Continuous paper and upside-down printing
 
-A message has arrived – now what? On supported printers, DotPresso feeds the continuous paper forward a little so you can read it. When the next message comes in, the printer pulls it back and continues **directly below the last text**. That's not only practical, it also saves paper.
+A message has arrived – now what? On supported printers, DotPresso can feed the continuous paper forward by an adjustable amount so you can read it. When the next message comes in, the printer pulls it back and continues **directly below the last text**. That's not only practical, it also saves paper.
 
 And then there's **180° upside-down printing**. On some printers the paper comes out upside down from the reader's point of view. On my OKI I solved this by defining my own characters rotated by 180°, loading them into the printer's memory, reversing the print order and mirroring the horizontal alignment, paper calibration included. The clever part: **the printer still stays in fast text mode.**
 
-What looks like a harmless checkbox in the settings cost me more than a hundred pages of test paper and quite a few headaches. Left was suddenly right, front was back … But now it works!
+What looks like a harmless checkbox in the settings cost me a stack of test paper and quite a few headaches. Left was suddenly right, front was back … But now it works, and it's a great feature nobody else offers.
 
 ![DotPresso in online mode: chat with Anna, On Air and preview](bilder/DotPresso_Online_en.png)
 
@@ -165,13 +173,13 @@ You just want to type something and see it on paper straight away? **On Air work
 
 **Quiet hours:** nothing is printed at night – whatever arrives waits below the red line and goes onto paper in the morning; the On Air button turns yellow meanwhile. **Start with Windows:** DotPresso connects by itself when you log in and switches On Air on. **Invitation by QR code:** just scan it with your phone.
 
-#### New: DotPresso Connect – WhatsApp & co. on paper
+#### New: DotPresso Connect – WhatsApp & co. on paper (Android)
 
-The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end the dot matrix printer starts rattling. Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.7.2](../../releases/tag/connect-v0.7.2).
+The Android app **[DotPresso Connect](DotPresso-Connect/)** forwards selected messenger notifications – for example from WhatsApp or Signal – encrypted into the DotPresso channel. The family writes in their messenger as usual, and at the other end DotPresso prints them on the dot matrix printer in Online/On Air mode. DP-Connect is **open source (Apache 2.0)** and available as a preview release: [connect-v0.7.4](../../releases/tag/connect-v0.7.4).
 
-Technical events or status messages – home automation, sensors – can be printed as a running log the same way.
+Technical events or status messages – home automation, sensors – can be printed as a running log the same way. Other apps can call DP-Connect to send messages, AES-encrypted, into the configured channel.
 
-### Filling in forms
+### Filling in forms, placing text on templates
 
 There's a form in front of you. The boxes are small, the lines tight, and everything has to sit neatly in the right place? **That's exactly what DotPresso is made for, too.**
 
@@ -205,6 +213,10 @@ Paper is lovely. But sometimes it simply has to be a file. That's why DotPresso 
 
 **Light** exports in Courier and up to four pages. **Pro** can embed the recreated printer fonts in the PDF file. The text stays copyable, links can be clicked, and images can go in as originals.
 
+### Screen – the Markdown reader
+
+Below the preview, **Page | Screen** switches the view: *Page* shows the sheets as printed, *Screen* is for reading – the text fills the whole width, without margins and page breaks, and rewraps as you zoom. Columns stay side by side as long as each is at least 30 characters wide – otherwise one fewer, finally stacked; wide tables are set a little smaller so words stay whole. That makes DotPresso a comfortable reader for **any Markdown file** – READMEs, notes, documentation. Printing always follows *Page*.
+
 ### Laser and inkjet printers
 
 No dot matrix printer at hand? Right-click the preview → *Print on a Windows printer …* opens the normal print dialog. What comes out is exactly what the preview shows – pages, margins and lines as on the dot matrix printer. With **Pro**, each printer font can get a fixed-width Windows font such as Consolas or Courier New, with real bold and italic.
@@ -214,6 +226,45 @@ No dot matrix printer at hand? Right-click the preview → *Print on a Windows p
 Light or dark? Under *Settings → General → Dark mode* you can switch at any time: dark controls, black preview background, light text. **Your printouts and PDFs, of course, stay unchanged.**
 
 ![DotPresso in dark mode](bilder/DotPresso_Dark_en.png)
+
+---
+
+## DotPresso for Android – a small ecosystem
+
+Since December 2026, DotPresso is on your phone too: **the same core, the same preview**. Write Markdown, read in *Screen* with pinch zoom, see *Page* as printed, share as PDF in the paper size you choose. The app opens `.md` files straight from the file manager or e-mail. It needs no permissions at all – not even internet.
+
+Together with the other two, that makes a small ecosystem:
+
+| | What it does | Price |
+|---|---|---|
+| **DotPresso for Windows** | writes, designs and prints – on the dot matrix printer without a driver and on any other printer | Light free, Pro €29 |
+| **DotPresso for Android** | writes, designs and reads Markdown with print preview; ☰ → *Print via DotPresso Connect* sends the text to the printer at home | free, Pro with the same key |
+| **DotPresso Connect** | forwards WhatsApp, Signal & Co. encrypted to DotPresso; Share&Print prints selected text from **any** Android app | free, open source |
+
+**One Pro key for PC and Android** – buy once, design everywhere.
+
+### How it all fits together
+
+![Data flow: phone, DotPresso Connect, IRC channel, DotPresso on the PC, dot matrix printer](bilder/DataFlow1.png)
+
+1. Contacts or services send messages.
+2. Your own phone receives them, e.g. in WhatsApp.
+3. **DotPresso Connect** reads the notifications through the Android service – only those from senders you have chosen.
+4. Connect sends them to your own **IRC channel, encrypted with a private key**. Only those with the key can read along – like a secret group chat.
+5. **DotPresso on the PC** fetches the messages in online mode, decrypts them and adds them below the red line.
+6. With **On Air** they go straight to the dot matrix printer – the red line moves below the printed messages.
+
+**i.** Other DotPresso installations can join the channel too: share the password and it becomes a **group chat on paper – no phone needed**. If the password falls into the wrong hands, simply set a new one or a new channel in the settings.
+
+### The Android interface
+
+![DotPresso on Android: menu, editor, divider, preview, keyboard](bilder/Android_Oberflaeche_de.png)
+
+1. Menu bar – tap it to open the settings and formatting options.
+2. Editor – edit the text with its formatting marks.
+3. Divider between editor and preview.
+4. Preview with zoom – wraps to the screen width or to the chosen paper size.
+5. Android keyboard.
 
 ---
 
@@ -248,12 +299,12 @@ Light or dark? Under *Settings → General → Dark mode* you can switch at any 
 
 ### Unlock Pro for €29
 
-A **personal license key** unlocks Pro once and for all. After that you need neither a user account nor an internet connection for it.
+A **personal license key** unlocks Pro once and for all, valid for PC and Android. After that you need neither a user account nor an internet connection for it.
 
 1. In DotPresso, click **★ Unlock Pro…** and choose **★ Buy Pro (PayPal)…** – or [pay via PayPal](https://www.paypal.com/ncp/payment/KR823H4YTJ3QY) directly. With your phone, use the QR code in the same window.
 2. Pay **€29**. Alternatively, send your order by e-mail to **a.keibel@systragon.de**.
 3. Receive your personal license key by e-mail.
-4. Enter the key in DotPresso – and off you go.
+4. Enter the key in DotPresso – and off you go. The same key also unlocks **DotPresso for Android** (☰ → *Pro license…*).
 
 ---
 
