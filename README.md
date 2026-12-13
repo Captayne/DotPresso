@@ -302,7 +302,7 @@ Together with the other two, that makes a small ecosystem:
 A **personal license key** unlocks Pro once and for all, valid for PC and Android. After that you need neither a user account nor an internet connection for it.
 
 1. In DotPresso, click **★ Unlock Pro…** and choose **★ Buy Pro (PayPal)…** – or [pay via PayPal](https://www.paypal.com/ncp/payment/KR823H4YTJ3QY) directly. With your phone, use the QR code in the same window.
-2. Pay **€29**. Alternatively, send your order by e-mail to **a.keibel@systragon.de**.
+2. Pay **€29**. Alternatively, send your order by e-mail to **info@systragon.de**.
 3. Receive your personal license key by e-mail.
 4. Enter the key in DotPresso – and off you go. The same key also unlocks **DotPresso for Android** (☰ → *Pro license…*).
 
