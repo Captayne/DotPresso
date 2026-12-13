@@ -297,7 +297,7 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 Mit einem **persönlichen Lizenzschlüssel** schaltest du Pro einmalig frei, gültig für PC und Android. Danach brauchst du dafür weder ein Benutzerkonto noch eine Internetverbindung.
 
 1. In DotPresso auf **★ Pro freischalten…** klicken und **★ Pro kaufen (PayPal)…** wählen – oder direkt [per PayPal bezahlen](https://www.paypal.com/ncp/payment/KR823H4YTJ3QY). Mit dem Handy geht es über den QR-Code im selben Fenster.
-2. **29 €** bezahlen. Alternativ: Bestellung per E-Mail an **a.keibel@systragon.de**.
+2. **29 €** bezahlen. Alternativ: Bestellung per E-Mail an **info@systragon.de**.
 3. Den persönlichen Lizenzschlüssel per E-Mail erhalten.
 4. Den Schlüssel in DotPresso eingeben – und loslegen. Derselbe Schlüssel schaltet auch **DotPresso für Android** frei (☰ → *Pro-Lizenz…*).
 
