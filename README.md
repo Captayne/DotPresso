@@ -10,7 +10,7 @@
 
 **A Markdown editor that makes dot matrix printers fast again – and even turns them into teleprinters.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.3** · Windows 10/11 · **new: Android**
+**Version 2.4** · Windows 10/11 · Android · **new: read and print web pages**
 
 
 
@@ -57,6 +57,7 @@ More than you might expect from a program for dot matrix printers:
 | **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
 | **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with **PDF export**. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
 | **Chat and teleprint, WhatsApp included**  | **AES-encrypted IRC chat**, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
+| **Read and print web pages**               | Enter an address, read the page as clean text, follow links in the next window – a small, fast text browser that can print, too |
 | **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
 | **Mail merge and PDF**                     | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                                                                                                                      |
 | **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface at a click.                                                                                                                               |
@@ -65,7 +66,7 @@ More than you might expect from a program for dot matrix printers:
 
 ### Jump to a topic
 
-[Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -82,6 +83,8 @@ That lets you do a surprising amount:
 - **Pitches from 10 to 20 cpi**, Draft and Letter Quality (LQ), and depending on the printer Courier, OCR-A, OCR-B or Orator.
 - **Align text the way you want:** centred, right-aligned, justified, and two to six newspaper columns with an optional dividing line (Pro).
 - **Multi-level lists** with `1.`, `a)`, `A)`, `i)`, `-` or `*`: DotPresso keeps counting by itself; `Tab` and `Shift+Tab` change the indentation.
+- **Table of contents at a click:** DotPresso collects the headings (three levels) and adds dots and page numbers. Changed the text? Just choose it again and the old one is replaced.
+- **Page header on every page:** the file name on the left, for example, and the date and page number on the right. The whole line is underlined, so text and rule together take up just **a single printed line**. The header is saved with the document.
 - **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour.
 - **Special characters and emoji:** ★, ✓, € or ½, Greek letters, maths and emoji 😊 – whatever the printer doesn't know, DotPresso prints as dot graphics from the Windows fonts and Noto Emoji.
 - **Task lists** with `[ ]` and `[x]`, open links with a double-click (a single click in the preview and the PDF), and print selected program code unchanged (`</>`).
@@ -217,6 +220,16 @@ Paper is lovely. But sometimes it simply has to be a file. That's why DotPresso 
 
 Below the preview, **Page | Screen** switches the view: *Page* shows the sheets as printed, *Screen* is for reading – the text fills the whole width, without margins and page breaks, and rewraps as you zoom. Columns stay side by side as long as each is at least 30 characters wide – otherwise one fewer, finally stacked; wide tables are set a little smaller so words stay whole. That makes DotPresso a comfortable reader for **any Markdown file** – READMEs, notes, documentation. Printing always follows *Page*.
 
+### Reading web pages – the little text browser
+
+An article, a recipe, a how-to – surrounded by menus, ads and moving pictures. With *Open ▾ → Open address …*, DotPresso fetches the page as **clean text**: headings, lists, tables and links stay, most menus and page footers are dropped. Saved HTML files can be opened the same way or dragged into the window.
+
+**And then simply read on:** `Shift`+double-click a link in the editor – or `Shift`+click it in the preview – and it opens in another DotPresso window, without any images. Together with the *Screen* view, that makes a small, fast text browser. It also works with links to your own `.md`, `.txt` and `.html` files. DotPresso remembers the pages you read last under *Websites*.
+
+Whatever you like, you can edit right away, save as Markdown or PDF – or print. The internet on continuous paper, so to speak.
+
+Some pages only load their text in the browser or require a login. DotPresso then offers to open them in the browser; from there, **Copy&Print** takes over.
+
 ### Laser and inkjet printers
 
 No dot matrix printer at hand? Right-click the preview → *Print on a Windows printer …* opens the normal print dialog. What comes out is exactly what the preview shows – pages, margins and lines as on the dot matrix printer. With **Pro**, each printer font can get a fixed-width Windows font such as Consolas or Courier New, with real bold and italic.
@@ -282,6 +295,8 @@ Together with the other two, that makes a small ecosystem:
 | Scanning and filling in forms, labels                       | ✓                           | ✓                    |
 | PDF export                                                  | Courier, up to 4 pages      | With printer fonts   |
 | Online mode, On Air, invitations                            | ✓ during the trial phase    | ✓                    |
+| Reading web pages and HTML files                            | ✓                           | ✓                    |
+| Table of contents and page header                           | ✓                           | ✓                    |
 | Dark mode                                                   | ✓                           | ✓                    |
 | Special characters and emoji, clickable links               | ✓                           | ✓                    |
 | Printing on Windows printers (laser, inkjet)                | Up to 4 pages               | ✓                    |
