@@ -10,7 +10,7 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.3** · Windows 10/11 · **neu: Android**
+**Version 2.4** · Windows 10/11 · Android · **neu: Webseiten lesen und drucken**
 
 
 
@@ -57,6 +57,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 | **Auch auf Laser und Tinte**                           | Drucken über Windows auf jedem Drucker – genau wie in der Vorschau, wahlweise mit Windows-Schriften; Bilder in Farbe                                                                                                                                                         |
 | **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit **PDF-Export**. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
 | **Chatten und fernschreiben, auch WhatsApp-Meldungen** | **AES-verschlüsselter IRC-Chat**, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine. Mit **DotPresso Connect** auch direkt z. B. WhatsApp-Meldungen automatisch ausdrucken.         |
+| **Webseiten lesen und drucken**                        | Adresse eingeben, Seite als sauberen Text lesen, Links im nächsten Fenster verfolgen – ein kleiner, schneller Textbrowser, der auch drucken kann |
 | **Formulare und Etiketten**                            | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                                                                                                                                                |
 | **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
 | **Die kleinen Dinge im Alltag**                        | **Copy&Print**, **Verdichten**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche per Klick.                                                                                                                                                                     |
@@ -64,7 +65,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
 ### Direkt zum Thema
-[Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
+[Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
 
 ---
 
@@ -81,6 +82,8 @@ Damit kannst du erstaunlich viel anstellen:
 - **Zeichendichten von 10 bis 20 cpi**, Draft und Schönschrift (LQ), je nach Drucker auch Courier, OCR-A, OCR-B oder Orator.
 - **Text nach Wunsch ausrichten:** zentriert, rechtsbündig, Blocksatz und zwei bis sechs Zeitungsspalten mit optionaler Trennlinie (Pro).
 - **Mehrstufige Listen** mit `1.`, `a)`, `A)`, `i)`, `-` oder `*`: DotPresso zählt selbst weiter; `Tab` und `Umschalt+Tab` ändern die Einrückung.
+- **Inhaltsverzeichnis auf Knopfdruck:** DotPresso sammelt die Überschriften (drei Ebenen) und setzt Punkte und Seitenzahlen dazu. Text geändert? Einfach noch einmal wählen, dann wird das alte ersetzt.
+- **Kopfzeile auf jeder Seite:** zum Beispiel links der Dateiname, rechts Datum und Seitenzahl. Die ganze Zeile ist unterstrichen, Text und Trennlinie brauchen also zusammen nur **eine einzige Druckzeile**. Die Kopfzeile wird mit dem Dokument gespeichert.
 - **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe.
 - **Sonderzeichen und Emoji:** ★, ✓, € oder ½, griechische Buchstaben, Mathematik und Emoji 😊 – was der Drucker nicht kennt, holt DotPresso als Punktgrafik aus den Windows-Schriften und Noto Emoji.
 - **Aufgabenlisten** mit `[ ]` und `[x]`, Links per Doppelklick öffnen (in Vorschau und PDF per Klick) und ausgewählten Programmcode unverändert drucken (`</>`).
@@ -111,7 +114,7 @@ Und weil Nadeldrucker nicht nur DIN A4 kennen, nimmt DotPresso Papierformate ern
 #### Wozu heute noch ein Nadeldrucker?
 
 Eine berechtigte Frage – mit erstaunlich vielen Antworten. **Durchschläge auf mehrlagigen Formularen**? Kann er. **Endlospapier ohne Seitenwechsel**? Ebenfalls. **Mitten auf einer Seite anhalten und später exakt dort weiterschreiben**? Bei geeigneten Geräten kein Problem. Und ein Farbband trocknet nicht ein wie Tintenpatronen und braucht keine Aufwärmzeit.
-Dazu kommen, je nach Modell, Umschläge, Karton, kleine Notizzettel und spezielle Vordrucke. Lieferscheine, Werkstattaufträge, Formulare oder fortlaufende Protokolle sind damit nach wie vor interessante Aufgaben. Viele dieser Drucker sind außerdem erstaunlich langlebig. Schnell ein Rezept per Copy&Print auf einem Rest-Zettel ausdrucken und per Magneten an den Kühlschrank heften, statt mit Teig- oder Mett-Fingern zuversuchen, das Smartphone zu entsperren und herumzuscrollen? 
+Dazu kommen, je nach Modell, Umschläge, Karton, kleine Notizzettel und spezielle Vordrucke. Lieferscheine, Werkstattaufträge, Formulare oder fortlaufende Protokolle sind damit nach wie vor interessante Aufgaben. Viele dieser Drucker sind außerdem erstaunlich langlebig. Schnell ein Rezept per Copy&Print auf einem Rest-Zettel ausdrucken und per Magneten an den Kühlschrank heften, statt mit Teig- oder Mett-Fingern zu versuchen, das Smartphone zu entsperren und herumzuscrollen? 
 
 > **Der Nadeldrucker kann Dinge, die viele moderne Drucker nicht mehr können. DotPresso sorgt dafür, dass du sie wieder nutzen kannst.** Mich beeindruckte bei meinem Gerät, dass er nach dem Einschalten sofort druckbereit ist und ohne zu zicken einfach funktioniert. Wer mal eine halbe Stunde mit vertrockneten Patronen beschäftigt war, weiß, was ich meine.
 
@@ -213,6 +216,16 @@ Papier ist schön. Aber manchmal soll es eben eine Datei sein. Deshalb kann DotP
 
 Unter der Vorschau schaltet **Seite | Screen** um: *Seite* zeigt die Blätter wie gedruckt, *Screen* ist zum Lesen – der Text füllt die ganze Breite, ohne Ränder und Seitenumbrüche, und bricht beim Zoomen neu um. Spalten bleiben nebeneinander, solange jede mindestens 30 Zeichen breit ist – sonst eine weniger, zuletzt untereinander; breite Tabellen werden etwas kleiner gesetzt, damit die Wörter ganz bleiben. So wird DotPresso zum bequemen Leser für **beliebige Markdown-Dateien** – README, Notizen, Dokumentation. Gedruckt wird immer nach *Seite*.
 
+### Webseiten lesen – der kleine Textbrowser
+
+Ein Artikel, ein Rezept, eine Anleitung – und drumherum Menüs, Werbung und bewegte Bilder. Unter *Öffnen ▾ → Adresse öffnen …* holt DotPresso die Seite als **sauberen Text**: Überschriften, Listen, Tabellen und Links bleiben, Menüs und Fußbereiche fallen größtenteils weg. Auch gespeicherte HTML-Dateien lassen sich so öffnen oder ins Fenster ziehen.
+
+**Und dann einfach weiterlesen:** `Umschalt`+Doppelklick auf einen Link im Editor – oder `Umschalt`+Klick in der Vorschau – öffnet ihn in einem weiteren DotPresso-Fenster, ganz ohne Bilder. Zusammen mit der Ansicht *Screen* wird daraus ein kleiner, schneller Textbrowser. Das klappt auch mit Links auf eigene `.md`-, `.txt`- und `.html`-Dateien. Die zuletzt gelesenen Seiten merkt sich DotPresso unter *Websites*.
+
+Was dir gefällt, kannst du gleich bearbeiten, als Markdown oder PDF speichern – oder drucken. Das Internet auf Endlospapier, sozusagen.
+
+Manche Seiten laden ihren Text erst im Browser nach oder verlangen eine Anmeldung. Dann bietet DotPresso an, sie im Browser zu öffnen; von dort geht es mit **Copy&Print** weiter.
+
 ### Laser- und Tintenstrahldrucker
 
 Kein Nadeldrucker zur Hand? Rechtsklick auf die Vorschau → *Auf Windows-Drucker drucken …* öffnet den normalen Druckdialog. Heraus kommt genau das, was die Vorschau zeigt – Seiten, Ränder und Zeilen wie auf dem Nadeldrucker. Mit **Pro** bekommt jede Druckerschrift auf Wunsch eine Windows-Festbreitenschrift wie Consolas oder Courier New, mit echtem Fett und Kursiv.
@@ -277,6 +290,8 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 | Formulare scannen und ausfüllen, Etiketten                 | ✓                          | ✓                    |
 | PDF-Export                                                 | Courier, bis zu 4 Seiten   | Mit Druckerschriften |
 | Online-Modus, On Air, Einladungen                          | ✓ während der Testphase    | ✓                    |
+| Webseiten und HTML-Dateien lesen                           | ✓                          | ✓                    |
+| Inhaltsverzeichnis und Kopfzeile                           | ✓                          | ✓                    |
 | Dunkler Modus                                              | ✓                          | ✓                    |
 | Sonderzeichen und Emoji, klickbare Links                   | ✓                          | ✓                    |
 | Druck auf Windows-Druckern (Laser, Tinte)                  | Bis zu 4 Seiten            | ✓                    |
