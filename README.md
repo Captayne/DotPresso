@@ -8,7 +8,7 @@
 
 ## Write. Design. Print. Exchange messages.
 
-**A Markdown editor that makes dot matrix printers fast again – and even turns them into teleprinters.** With a precise preview, direct ESC/P text printing and DotPresso Online.
+**A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
 **Version 2.4** · Windows 10/11 · Android · **new: read and print web pages**
 
