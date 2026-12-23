@@ -10,9 +10,9 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Kein Nadeldrucker? Macht nichts.** DotPresso erstellt auch PDFs: Briefe, ausgefüllte Formulare und persönliche Serienkarten – auf Wunsch eine Datei pro Empfänger, mit dem Namen im Dateinamen.
+**Kein Nadeldrucker? Macht nichts.** Mit DotPresso verschickst du auch persönliche Karten: ein Bild, ein Text, deine Freundesliste – und jeder bekommt seine eigene, mit seinem Namen. Als PDF und als Bild für den Messenger. Briefe und ausgefüllte Formulare gehen natürlich auch.
 
-**Version 2.5** · Windows 10/11 · Android · **neu: Karten und Einladungen als Serien-PDF, Silbentrennung**
+**Version 2.6** · Windows 10/11 · Android · **neu: Karten und Einladungen als PDF und JPG in Serie, Silbentrennung**
 
 
 
@@ -211,17 +211,25 @@ Etikettenbogen schon halb verbraucht? Kein Grund, den Rest wegzuwerfen! DotPress
 
 Beim **Seriendruck** werden Platzhalter wie `{{Vorname}}` mit Daten aus Tabellen oder CSV-Dateien gefüllt – zum Beispiel aus Excel. Damit entstehen Adressetiketten, Karten oder Serienbriefe, ohne jeden Text einzeln anzupassen.
 
-#### Karten und Einladungen für alle – in einem Rutsch
+#### Persönliche Karten für alle, die dir wichtig sind
 
-Weihnachten, Geburtstag, Hochzeit, Vereinsfest: ein Bild, ein paar Textfelder und eine kleine Tabelle mit Namen – fertig sind persönliche Karten für alle. Beim PDF-Export entsteht auf Wunsch **eine Datei pro Empfänger**, etwa `Karte-01-Oma Erna.pdf` und `Karte-02-Onkel Paul.pdf`. So kommt beim Verschicken per Mail oder Messenger nichts durcheinander.
+Ein Rundgruß an alle ist schnell verschickt und schnell vergessen. Eine Karte, auf der **„Lieber Onkel Paul“** steht, nicht.
+
+Such dir ein Bild aus, schreib deinen Text und leg einmal eine Liste deiner Freunde an: Name, Anrede, Gruß. DotPresso macht daraus für jeden eine eigene Karte, als PDF und als JPG:
+
+`Karte-01-Oma Erna.jpg` · `Karte-02-Onkel Paul.jpg` · `Karte-03-Kameraden.jpg`
+
+Verschicken musst du sie noch selbst. Aber das ist ja auch das Persönliche daran.
 
 ![Drei Weihnachtskarten aus einer Serie, jede mit eigener Anrede und eigenem Gruß](bilder/Serienkarten_de.jpg)
 
-**Die Waschbär-Karte ist dabei:** *Neu ▾ → Weihnachtskarte* öffnet genau dieses Beispiel. Mit *Speichern ▾ → Als neues Formular speichern …* machst du daraus dein eigenes: Bild hineinziehen, Felder verschieben, Texte und Namen ändern – und schon ist es deine Einladung. So wurde aus dem Weihnachtswaschbären in Minuten ein Osterwaschbär:
+**Beim nächsten Anlass geht es noch schneller:** Die Liste hast du schon. Neues Bild hineinziehen, zwei Sätze ändern, fertig ist die Einladung zu Geburtstag, Hochzeit oder Vereinsfest.
 
 ![Dieselbe Karte zu Weihnachten und zu Ostern: neues Bild, neuer Text, gleiche Felder](bilder/Weihnachten_Ostern_de.jpg)
 
-In **Light** kannst du die Serie in der Vorschau durchspielen und den ersten Datensatz drucken oder als PDF speichern. **Pro** druckt und exportiert die komplette Serie.
+**Probier es gleich aus:** *Neu ▾ → Weihnachtskarte* öffnet die Waschbär-Karte. Mit *Speichern ▾ → Als neues Formular speichern …* machst du daraus deine eigene. Fünf Karten je Serie sind kostenlos, mit **Pro** werden es beliebig viele.
+
+Deine Freundesliste bleibt dabei auf deinem Rechner.
 
 ### PDF-Export
 
@@ -313,7 +321,7 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 | Dunkler Modus                                              | ✓                          | ✓                    |
 | Sonderzeichen und Emoji, klickbare Links                   | ✓                          | ✓                    |
 | Druck auf Windows-Druckern (Laser, Tinte)                  | Bis zu 4 Seiten            | ✓                    |
-| Seriendruck und Serien-PDFs (eine Datei pro Empfänger)      | Vorschau, erster Datensatz | Vollständig          |
+| Seriendruck und Serien-PDFs (eine Datei pro Empfänger)      | Bis 5 je Serie             | Unbegrenzt           |
 | Zentrierung, rechtsbündige Ausrichtung, Blocksatz          | –                          | ✓                    |
 | Zeichendichte, Draft/LQ und Schriften pro Absatz oder Wort | –                          | ✓                    |
 | Spaltensatz (2–6 Spalten)                                  | –                          | ✓                    |
