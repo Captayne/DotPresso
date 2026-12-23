@@ -10,7 +10,7 @@
 
 **A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.6** · Windows 10/11 · Android · **new: cards and invitations as a PDF and JPG series, hyphenation**
+**Version 2.7** · Windows 10/11 · Android · **new: QR codes in documents, cards and labels; cards and invitations as a PDF and JPG series**
 
 
 
@@ -88,6 +88,7 @@ More than you might expect from a program for dot matrix printers:
 
 | Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Add QR codes** | One line is all it takes: `![QR\|25mm](text or address)`. In documents, form fields, on labels and in mail merges, in **Light** too. [Here's how ↓](#qr-codes) |
 | **Send personal cards** | One picture, one text, your list of friends: everyone gets their own card or invitation, as a PDF and as a JPG for the messenger |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
 | **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
@@ -102,7 +103,7 @@ More than you might expect from a program for dot matrix printers:
 
 ### Jump to a topic
 
-[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [QR codes](#qr-codes) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -242,6 +243,29 @@ And if you need the result digitally: **PDF export** works too – with or witho
 |:-------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------------------------------------------:|
 | [<img src="bilder/Sample_form_text.png" alt="PDF without form background" width="420">](bilder/Sample_form_text.pdf) | [<img src="bilder/Sample_form_with_background.png" alt="PDF with form background" width="420">](bilder/Sample_form_with_background.pdf) |
 | [Open PDF](bilder/Sample_form_text.pdf)                                                                             | [Open PDF](bilder/Sample_form_with_background.pdf)                                                                                     |
+
+### QR codes
+
+In DotPresso, a QR code is one line of text, written just like an image:
+
+```markdown
+![QR|25mm](https://github.com/Captayne/DotPresso)
+![QR|25mm](Greetings from the raccoon!)
+![QR|50mm](WIFI:T:WPA;S:Garden party;P:Barbecue;;)
+```
+
+![A Christmas card with a QR code on the left, a notice with the Wi-Fi for the garden party on the right](bilder/QR_codes_en.jpg)
+
+Anything can go in the brackets: a web address, a greeting, the Wi-Fi for your guests, a phone number (`tel:…`) or a place (`geo:47.5,9.7`). Both codes in the picture are real, try them!
+
+- **The quick way:** click **QR** in the formatting bar and enter the text. A web address you have just copied is already filled in.
+- **Everywhere:** in documents, in form fields (`> ![QR|25mm](…)`) and on labels. The code always sits on its own line.
+- **One for each person:** with `![QR|25mm]({{Link}})`, every recipient in a mail merge gets their own code.
+- **Size:** e.g. `25mm`, `3cm` or `30%`. Without a size, DotPresso picks one that is easy to read. If there isn't enough room, it tells you how many millimetres are needed.
+- **On any background:** the white margin phones need for reading is always included.
+- **In a PDF**, tapping the code opens the address. **In a JPG**, many phones recognise it when you press and hold.
+
+QR codes are available in the Windows version, in **Light** too.
 
 ### Labels and mail merge
 
