@@ -8,9 +8,11 @@
 
 ## Write. Design. Print. Exchange messages.
 
-**A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster** With a precise preview, direct ESC/P text printing and DotPresso Online.
+**A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.4** · Windows 10/11 · Android · **new: read and print web pages**
+**No dot matrix printer? No problem.** DotPresso creates PDFs, too: letters, filled-in forms and personal card series – if you like, one file per recipient with the name in the file name.
+
+**Version 2.5** · Windows 10/11 · Android · **new: cards and invitations as a PDF series, hyphenation**
 
 
 
@@ -55,11 +57,11 @@ More than you might expect from a program for dot matrix printers:
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
 | **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
-| **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, lists, tables, columns, frames and printer fonts, with **PDF export**. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
+| **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, hyphenation, lists, tables, columns, frames and printer fonts, with **PDF export**. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
 | **Chat and teleprint, WhatsApp included**  | **AES-encrypted IRC chat**, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
 | **Read and print web pages**               | Enter an address, read the page as clean text, follow links in the next window – a small, fast text browser that can print, too |
 | **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
-| **Mail merge and PDF**                     | Fill placeholders with table or CSV data; save documents and filled-in forms as PDF                                                                                                                                                      |
+| **Mail merge and PDF**                     | Fill placeholders with table or CSV data; **Christmas cards, invitations and form letters as separate PDFs** with the name in the file name; save documents and filled-in forms as PDF                                                                                                                                                      |
 | **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface at a click.                                                                                                                               |
 
 **Just try it:** DotPresso Light is free and prints up to four pages per job. **Pro** adds extended typesetting, printing and PDF features and unlimited document length. Exactly what's included is shown in the [comparison table](#light-and-pro--your-choice).
@@ -83,6 +85,9 @@ That lets you do a surprising amount:
 - **Pitches from 10 to 20 cpi**, Draft and Letter Quality (LQ), and depending on the printer Courier, OCR-A, OCR-B or Orator.
 - **Align text the way you want:** centred, right-aligned, justified, and two to six newspaper columns with an optional dividing line (Pro).
 - **Multi-level lists** with `1.`, `a)`, `A)`, `i)`, `-` or `*`: DotPresso keeps counting by itself; `Tab` and `Shift+Tab` change the indentation.
+- **Hyphenation for German and English:** DotPresso detects the language of each paragraph by itself, entirely offline. You can add your own hyphenations. Switch it on under *Settings → Document*.
+- **Clean page breaks:** headings never stand alone at the bottom of a page, and long tables repeat their header on the next one.
+- **Quick editing:** `Ctrl+Shift+Down arrow` duplicates the line, `Alt`+mouse selects a block, and whatever you type then goes into all lines at once.
 - **Table of contents at a click:** DotPresso collects the headings (three levels) and adds dots and page numbers. Changed the text? Just choose it again and the old one is replaced.
 - **Page header on every page:** the file name on the left, for example, and the date and page number on the right. The whole line is underlined, so text and rule together take up just **a single printed line**. The header is saved with the document.
 - **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour.
@@ -195,7 +200,9 @@ Of course, field contents can use DotPresso formatting and printer fonts too. Th
 
 ![DotPresso with the filled-in sample form](bilder/DotPresso_Formular_en.png)
 
-And if you need the result digitally: **PDF export** works too – with or without the scanned form background.
+And if you need the result digitally: **PDF export** works too – with or without the scanned form background, in full colour if you like.
+
+**Fancy a different picture?** Just drag it into the open form: the fields stay, and DotPresso fits the picture to the form – or the other way round.
 
 | PDF: only the entered text                                                                                          | PDF: with form background                                                                                                              |
 |:-------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------------------------------------------:|
@@ -208,11 +215,21 @@ Label sheet already half used? No reason to throw away the rest! DotPresso suppo
 
 With **mail merge**, placeholders such as `{{FirstName}}` are filled with data from tables or CSV files – from Excel, for example. That gives you address labels, cards or form letters without adjusting each text by hand.
 
-In **Light** you can step through the series in the preview and print the first record. **Pro** prints the complete series.
+#### Cards and invitations for everyone – in one go
+
+Christmas, a birthday, a wedding, a club party: one picture, a few text fields and a small table of names – and you have personal cards for everyone. The PDF export can create **one file per recipient**, such as `Card-01-Grandma.pdf` and `Card-02-Uncle Paul.pdf`, so nothing gets mixed up when you send them by e-mail or messenger.
+
+![Three Christmas cards from one series, each with its own greeting and signature](bilder/Card_series_en.jpg)
+
+**The raccoon card is included:** *New ▾ → Christmas card* opens exactly this example. *Save ▾ → Save as new form …* turns it into your own: drag in your picture, move the fields, change the texts and names – and it's your invitation. That's how the Christmas raccoon became an Easter raccoon within minutes:
+
+![The same card for Christmas and Easter: new picture, new text, same fields](bilder/Christmas_Easter_en.jpg)
+
+In **Light** you can step through the series in the preview and print the first record or save it as a PDF. **Pro** prints and exports the complete series.
 
 ### PDF export
 
-Paper is lovely. But sometimes it simply has to be a file. That's why DotPresso can also **save the formatted print output as a PDF**. For forms, the scanned original can optionally be added as a background.
+Paper is lovely. But sometimes it simply has to be a file. That's why DotPresso can also **save the formatted print output as a PDF**. For forms, the scanned original can optionally be added as a background. The finished PDF opens by itself after saving (can be switched off).
 
 **Light** exports in Courier and up to four pages. **Pro** can embed the recreated printer fonts in the PDF file. The text stays copyable, links can be clicked, and images can go in as originals.
 
@@ -297,10 +314,11 @@ Together with the other two, that makes a small ecosystem:
 | Online mode, On Air, invitations                            | ✓ during the trial phase    | ✓                    |
 | Reading web pages and HTML files                            | ✓                           | ✓                    |
 | Table of contents and page header                           | ✓                           | ✓                    |
+| Hyphenation, repeated table header                          | ✓                           | ✓                    |
 | Dark mode                                                   | ✓                           | ✓                    |
 | Special characters and emoji, clickable links               | ✓                           | ✓                    |
 | Printing on Windows printers (laser, inkjet)                | Up to 4 pages               | ✓                    |
-| Mail merge                                                  | Preview, first record       | Complete             |
+| Mail merge and PDF series (one file per recipient)          | Preview, first record       | Complete             |
 | Centred, right-aligned, justified                           | –                           | ✓                    |
 | Pitch, Draft/LQ and typefaces per paragraph or word         | –                           | ✓                    |
 | Columns (2–6)                                               | –                           | ✓                    |
@@ -347,9 +365,9 @@ The connection is via **USB**, if needed with a suitable USB-to-parallel cable. 
 4. Print a **font sample** first – then you'll see all the built-in fonts your printer has to offer.
 5. Open and print the included **test page**. If necessary, run the paper calibration afterwards.
 
-**Important for getting started:** DotPresso currently runs on **Windows 10/11** and needs a suitable printer for printing. Because the application is not yet digitally signed, Windows SmartScreen may show a security warning on first launch. Only install software from sources you trust; the current downloads are on the [GitHub release page](../../releases/latest).
+**Important for getting started:** DotPresso currently runs on **Windows 10/11** and needs a suitable printer for printing – but none for PDFs. Because the application is not yet digitally signed, Windows SmartScreen may show a security warning on first launch. Only install software from sources you trust; the current downloads are on the [GitHub release page](../../releases/latest).
 
-**No suitable printer?** DotPresso is still worth it – thanks to PDF export (right-click on the preview), especially for filling in forms. And since version 2.2, DotPresso also prints on laser and inkjet printers – exactly as in the preview.
+**No suitable printer?** DotPresso is still worth it – thanks to PDF export (right-click on the preview), especially for forms, cards and form letters. And since version 2.2, DotPresso also prints on laser and inkjet printers – exactly as in the preview.
 
 ## Questions, bugs, ideas? Bring them on!
 
