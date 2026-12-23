@@ -10,9 +10,9 @@
 
 **A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**No dot matrix printer? No problem.** DotPresso creates PDFs, too: letters, filled-in forms and personal card series – if you like, one file per recipient with the name in the file name.
+**No dot matrix printer? No problem.** DotPresso also lets you send personal cards: one picture, one text, your list of friends – and everyone gets their own, with their name on it. As a PDF and as an image for your messenger. Letters and filled-in forms work too, of course.
 
-**Version 2.5** · Windows 10/11 · Android · **new: cards and invitations as a PDF series, hyphenation**
+**Version 2.6** · Windows 10/11 · Android · **new: cards and invitations as a PDF and JPG series, hyphenation**
 
 
 
@@ -215,17 +215,25 @@ Label sheet already half used? No reason to throw away the rest! DotPresso suppo
 
 With **mail merge**, placeholders such as `{{FirstName}}` are filled with data from tables or CSV files – from Excel, for example. That gives you address labels, cards or form letters without adjusting each text by hand.
 
-#### Cards and invitations for everyone – in one go
+#### Personal cards for everyone who matters to you
 
-Christmas, a birthday, a wedding, a club party: one picture, a few text fields and a small table of names – and you have personal cards for everyone. The PDF export can create **one file per recipient**, such as `Card-01-Grandma.pdf` and `Card-02-Uncle Paul.pdf`, so nothing gets mixed up when you send them by e-mail or messenger.
+A greeting sent to everyone is quickly sent and quickly forgotten. A card that says **“Dear Uncle Paul”** isn't.
+
+Pick a picture, write your text and make a list of your friends once: name, salutation, closing. DotPresso turns it into a separate card for each of them, as a PDF and as a JPG:
+
+`Card-01-Grandma.jpg` · `Card-02-Uncle Paul.jpg` · `Card-03-Team.jpg`
+
+You still have to send them yourself. But then, that's the personal part.
 
 ![Three Christmas cards from one series, each with its own greeting and signature](bilder/Card_series_en.jpg)
 
-**The raccoon card is included:** *New ▾ → Christmas card* opens exactly this example. *Save ▾ → Save as new form …* turns it into your own: drag in your picture, move the fields, change the texts and names – and it's your invitation. That's how the Christmas raccoon became an Easter raccoon within minutes:
+**The next occasion is even quicker:** you already have the list. Drag in a new picture, change two sentences, and the invitation to your birthday, wedding or club party is ready.
 
 ![The same card for Christmas and Easter: new picture, new text, same fields](bilder/Christmas_Easter_en.jpg)
 
-In **Light** you can step through the series in the preview and print the first record or save it as a PDF. **Pro** prints and exports the complete series.
+**Try it right away:** *New ▾ → Christmas card* opens the raccoon card. *Save ▾ → Save as new form …* turns it into your own. Five cards per series are free, with **Pro** it's as many as you like.
+
+Your list of friends stays on your own computer.
 
 ### PDF export
 
@@ -318,7 +326,7 @@ Together with the other two, that makes a small ecosystem:
 | Dark mode                                                   | ✓                           | ✓                    |
 | Special characters and emoji, clickable links               | ✓                           | ✓                    |
 | Printing on Windows printers (laser, inkjet)                | Up to 4 pages               | ✓                    |
-| Mail merge and PDF series (one file per recipient)          | Preview, first record       | Complete             |
+| Mail merge and PDF series (one file per recipient)          | Up to 5 per series          | Unlimited            |
 | Centred, right-aligned, justified                           | –                           | ✓                    |
 | Pitch, Draft/LQ and typefaces per paragraph or word         | –                           | ✓                    |
 | Columns (2–6)                                               | –                           | ✓                    |
