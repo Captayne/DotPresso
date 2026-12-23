@@ -10,8 +10,6 @@
 
 **A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**No dot matrix printer? No problem.** DotPresso also lets you send personal cards: one picture, one text, your list of friends – and everyone gets their own, with their name on it. As a PDF and as an image for your messenger. Letters and filled-in forms work too, of course.
-
 **Version 2.6** · Windows 10/11 · Android · **new: cards and invitations as a PDF and JPG series, hyphenation**
 
 
@@ -26,9 +24,44 @@
 
 </div>
 
-## An old dot matrix printer. A new idea. And suddenly: DotPresso.
+## It started with a dot matrix printer.
 
-What started as the idea of a fast printer driver for dot matrix printers under Windows has grown into a comprehensive little tool chain for Windows and Android – one that offers far more than the **things a dot matrix printer is still genuinely good for**.
+At first there was one clear goal: a really fast printer driver for dot matrix printers under Windows. Mission accomplished. DotPresso prints in genuine text mode with the printer's built-in fonts, as swiftly as in the old days.
+
+But it didn't stop there. **DotPresso has since developed entirely new strengths that don't need a dot matrix printer at all** – and that we haven't seen in this form in any other program:
+
+- **Personal cards for all your friends:** one picture, one text, your list of friends. Everyone gets their own card with their name on it, as a PDF and as an image for the messenger. [Here's how ↓](#personal-cards-for-everyone-who-matters-to-you)
+- **Real dot matrix fonts:** scanned from paper, with all their little irregularities. Looks as if you had typed it yourself, in PDFs and on a laser printer, too (Pro).
+- **Fill in forms:** scan the form, draw the fields, place your text with pinpoint accuracy. [More ↓](#filling-in-forms-placing-text-on-templates)
+- **Write without distraction:** Markdown editor with preview, hyphenation and PDF export. [More ↓](#editor-markdown-and-layout)
+
+**And if there is a dot matrix printer in your basement after all:** bring it up. It can do more than you think. For example, put WhatsApp messages from your phone on paper automatically, ideal for anyone who prefers reading on paper.
+
+## Personal cards for everyone who matters to you
+
+A greeting sent to everyone is quickly sent and quickly forgotten. A card that says **“Dear Uncle Paul”** isn't.
+
+Pick a picture, write your text and make a list of your friends once: name, salutation, closing. DotPresso turns it into a separate card for each of them, as a PDF and as a JPG:
+
+`Card-01-Grandma.jpg` · `Card-02-Uncle Paul.jpg` · `Card-03-Team.jpg`
+
+You still have to send them yourself. But then, that's the personal part.
+
+![Three Christmas cards from one series, each with its own greeting and signature](bilder/Card_series_en.jpg)
+
+**And the lettering? It's the real thing.** DotPresso comes with fonts made from scanned printouts of a real dot matrix printer, with all their little irregularities. Your card doesn't look like it came from a computer, but as if you had typed it yourself. Courier in **Light** on the left, the printer font in **Pro** on the right:
+
+![The same card in two fonts: Courier (Light) on the left, the recreated dot matrix printer font (Pro) on the right](bilder/Font_comparison_en.jpg)
+
+**The next occasion is even quicker:** you already have the list. Drag in a new picture, change two sentences, and the invitation to your birthday, wedding or club party is ready.
+
+![The same card for Christmas and Easter: new picture, new text, same fields](bilder/Christmas_Easter_en.jpg)
+
+**Try it right away:** *New ▾ → Christmas card* opens the raccoon card. *Save ▾ → Save as new form …* turns it into your own. Five cards per series are free, with **Pro** it's as many as you like.
+
+Your list of friends stays on your own computer.
+
+## An old dot matrix printer. A new idea. And suddenly: DotPresso.
 
 Print, fill in forms and even use it for graphics. Also ideal for logging on real paper with continuous forms. Just like in the good old days, but part of today's working world.
 
@@ -55,20 +88,21 @@ More than you might expect from a program for dot matrix printers:
 
 | Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Send personal cards** | One picture, one text, your list of friends: everyone gets their own card or invitation, as a PDF and as a JPG for the messenger |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
 | **Laser and inkjet, too**                  | Print through Windows on any printer – exactly as in the preview, optionally with Windows fonts; images in colour                                                                                                      |
 | **Write and design**                       | Markdown editor with DotPresso's own formatting, live preview, hyphenation, lists, tables, columns, frames and printer fonts, with **PDF export**. Also included: recreated *dot matrix TrueType fonts* that bring the nostalgic dot matrix look to your laser printer. |
 | **Chat and teleprint, WhatsApp included**  | **AES-encrypted IRC chat**, easy invitations and **On Air**: messages land straight on paper – or, if you like, a typewriter without any IRC at all. With **DotPresso Connect**, WhatsApp messages, for example, are printed automatically.    |
 | **Read and print web pages**               | Enter an address, read the page as clean text, follow links in the next window – a small, fast text browser that can print, too |
 | **Forms and labels**                       | Scan pre-printed forms, fill in fields with pinpoint accuracy, use label sheets and address data                                                                                                                                        |
-| **Mail merge and PDF**                     | Fill placeholders with table or CSV data; **Christmas cards, invitations and form letters as separate PDFs** with the name in the file name; save documents and filled-in forms as PDF                                                                                                                                                      |
+| **Mail merge and PDF**                     | Fill placeholders with table or CSV data: form letters, invoices, address labels – one file per recipient if you like; save documents and filled-in forms as PDF                                                                                                                                                      |
 | **The little everyday things**             | **Copy&Print**, **Compact**, sticky notes, continuous paper, task lists, dark mode and an English or German interface at a click.                                                                                                                               |
 
 **Just try it:** DotPresso Light is free and prints up to four pages per job. **Pro** adds extended typesetting, printing and PDF features and unlimited document length. Exactly what's included is shown in the [comparison table](#light-and-pro--your-choice).
 
 ### Jump to a topic
 
-[Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -215,25 +249,7 @@ Label sheet already half used? No reason to throw away the rest! DotPresso suppo
 
 With **mail merge**, placeholders such as `{{FirstName}}` are filled with data from tables or CSV files – from Excel, for example. That gives you address labels, cards or form letters without adjusting each text by hand.
 
-#### Personal cards for everyone who matters to you
-
-A greeting sent to everyone is quickly sent and quickly forgotten. A card that says **“Dear Uncle Paul”** isn't.
-
-Pick a picture, write your text and make a list of your friends once: name, salutation, closing. DotPresso turns it into a separate card for each of them, as a PDF and as a JPG:
-
-`Card-01-Grandma.jpg` · `Card-02-Uncle Paul.jpg` · `Card-03-Team.jpg`
-
-You still have to send them yourself. But then, that's the personal part.
-
-![Three Christmas cards from one series, each with its own greeting and signature](bilder/Card_series_en.jpg)
-
-**The next occasion is even quicker:** you already have the list. Drag in a new picture, change two sentences, and the invitation to your birthday, wedding or club party is ready.
-
-![The same card for Christmas and Easter: new picture, new text, same fields](bilder/Christmas_Easter_en.jpg)
-
-**Try it right away:** *New ▾ → Christmas card* opens the raccoon card. *Save ▾ → Save as new form …* turns it into your own. Five cards per series are free, with **Pro** it's as many as you like.
-
-Your list of friends stays on your own computer.
+**Christmas cards and invitations** for all your friends, each with their own name: see [Personal cards](#personal-cards-for-everyone-who-matters-to-you).
 
 ### PDF export
 
