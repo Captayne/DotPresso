@@ -10,8 +10,6 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Kein Nadeldrucker? Macht nichts.** Mit DotPresso verschickst du auch persönliche Karten: ein Bild, ein Text, deine Freundesliste – und jeder bekommt seine eigene, mit seinem Namen. Als PDF und als Bild für den Messenger. Briefe und ausgefüllte Formulare gehen natürlich auch.
-
 **Version 2.6** · Windows 10/11 · Android · **neu: Karten und Einladungen als PDF und JPG in Serie, Silbentrennung**
 
 
@@ -26,9 +24,44 @@
 
 </div>
 
-## Ein alter Nadeldrucker. Eine neue Idee. Und plötzlich DotPresso.
+## Es begann mit einem Nadeldrucker.
 
-Aus der Idee, einen schnellen Druckertreiber für Nadeldrucker unter Windows zu entwickeln, ist mittlerweile eine umfassende kleine Toolkette für Windows und Android geworden, die viel mehr zu bieten hat, als sich den bestehenden **Nützlichkeiten eines Nadeldruckers** zu widmen.
+Am Anfang stand ein klares Ziel: ein richtig schneller Druckertreiber für Nadeldrucker unter Windows. Das ist gelungen. DotPresso druckt im echten Textmodus mit den eingebauten Schriften des Druckers, so flott wie früher.
+
+Doch dabei ist es nicht geblieben. **Inzwischen hat DotPresso ganz neue Stärken entwickelt, für die du gar keinen Nadeldrucker brauchst** – und die wir in dieser Form von keinem anderen Programm kennen:
+
+- **Persönliche Karten für alle Freunde:** ein Bild, ein Text, deine Freundesliste. Jeder bekommt seine eigene Karte mit seinem Namen, als PDF und als Bild für den Messenger. [So geht’s ↓](#persönliche-karten-für-alle-die-dir-wichtig-sind)
+- **Echte Nadeldruckerschriften:** von Papier eingescannt, mit allen kleinen Unregelmäßigkeiten. Sieht aus wie selbst getippt, auch im PDF und auf dem Laserdrucker (Pro).
+- **Formulare ausfüllen:** Vordruck einscannen, Felder aufziehen, punktgenau beschriften. [Mehr ↓](#formulare-ausfüllen-text-auf-vorlagen-platzieren)
+- **Schreiben ohne Ablenkung:** Markdown-Editor mit Vorschau, Silbentrennung und PDF-Export. [Mehr ↓](#editor-markdown-und-layout)
+
+**Und wenn doch ein Nadeldrucker im Keller steht:** Hol ihn hoch. Er kann mehr, als du denkst. Zum Beispiel WhatsApp-Nachrichten vom Handy automatisch auf Papier bringen, ideal für alle, die lieber auf Papier lesen.
+
+## Persönliche Karten für alle, die dir wichtig sind
+
+Ein Rundgruß an alle ist schnell verschickt und schnell vergessen. Eine Karte, auf der **„Lieber Onkel Paul“** steht, nicht.
+
+Such dir ein Bild aus, schreib deinen Text und leg einmal eine Liste deiner Freunde an: Name, Anrede, Gruß. DotPresso macht daraus für jeden eine eigene Karte, als PDF und als JPG:
+
+`Karte-01-Oma Erna.jpg` · `Karte-02-Onkel Paul.jpg` · `Karte-03-Kameraden.jpg`
+
+Verschicken musst du sie noch selbst. Aber das ist ja auch das Persönliche daran.
+
+![Drei Weihnachtskarten aus einer Serie, jede mit eigener Anrede und eigenem Gruß](bilder/Serienkarten_de.jpg)
+
+**Und die Schrift? Die ist echt.** DotPresso bringt Schriften mit, die nach gescannten Ausdrucken eines echten Nadeldruckers entstanden sind, mit allen kleinen Unregelmäßigkeiten. Deine Karte sieht damit nicht nach Computer aus, sondern wie selbst getippt. Links Courier in **Light**, rechts die Druckerschrift in **Pro**:
+
+![Dieselbe Karte mit zwei Schriften: links Courier (Light), rechts die nachgebildete Nadeldruckerschrift (Pro)](bilder/Schriftvergleich_de.jpg)
+
+**Beim nächsten Anlass geht es noch schneller:** Die Liste hast du schon. Neues Bild hineinziehen, zwei Sätze ändern, fertig ist die Einladung zu Geburtstag, Hochzeit oder Vereinsfest.
+
+![Dieselbe Karte zu Weihnachten und zu Ostern: neues Bild, neuer Text, gleiche Felder](bilder/Weihnachten_Ostern_de.jpg)
+
+**Probier es gleich aus:** *Neu ▾ → Weihnachtskarte* öffnet die Waschbär-Karte. Mit *Speichern ▾ → Als neues Formular speichern …* machst du daraus deine eigene. Fünf Karten je Serie sind kostenlos, mit **Pro** werden es beliebig viele.
+
+Deine Freundesliste bleibt dabei auf deinem Rechner.
+
+## Ein alter Nadeldrucker. Eine neue Idee. Und plötzlich DotPresso.
 
 Drucken, Formulare ausfüllen und sogar für Grafiken nutzen. Ideal auch für Protokollierungszwecke auf echtem Papier mit Endlosformularen. Wie in den guten alten Zeiten, aber integriert in die heutige Arbeitswelt.
 
@@ -55,19 +88,20 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 
 | Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Persönliche Karten verschicken** | Ein Bild, ein Text, deine Freundesliste: Jeder bekommt seine eigene Karte oder Einladung, als PDF und als JPG für den Messenger |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
 | **Auch auf Laser und Tinte**                           | Drucken über Windows auf jedem Drucker – genau wie in der Vorschau, wahlweise mit Windows-Schriften; Bilder in Farbe                                                                                                                                                         |
 | **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Silbentrennung, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit **PDF-Export**. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
 | **Chatten und fernschreiben, auch WhatsApp-Meldungen** | **AES-verschlüsselter IRC-Chat**, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine. Mit **DotPresso Connect** auch direkt z. B. WhatsApp-Meldungen automatisch ausdrucken.         |
 | **Webseiten lesen und drucken**                        | Adresse eingeben, Seite als sauberen Text lesen, Links im nächsten Fenster verfolgen – ein kleiner, schneller Textbrowser, der auch drucken kann |
 | **Formulare und Etiketten**                            | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                                                                                                                                                |
-| **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; **Weihnachtskarten, Einladungen und Serienbriefe als einzelne PDFs** mit dem Namen im Dateinamen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
+| **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen: Serienbriefe, Rechnungen, Adressetiketten – auf Wunsch eine Datei pro Empfänger; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
 | **Die kleinen Dinge im Alltag**                        | **Copy&Print**, **Verdichten**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche per Klick.                                                                                                                                                                     |
 
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
 ### Direkt zum Thema
-[Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
+[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
 
 ---
 
@@ -211,25 +245,7 @@ Etikettenbogen schon halb verbraucht? Kein Grund, den Rest wegzuwerfen! DotPress
 
 Beim **Seriendruck** werden Platzhalter wie `{{Vorname}}` mit Daten aus Tabellen oder CSV-Dateien gefüllt – zum Beispiel aus Excel. Damit entstehen Adressetiketten, Karten oder Serienbriefe, ohne jeden Text einzeln anzupassen.
 
-#### Persönliche Karten für alle, die dir wichtig sind
-
-Ein Rundgruß an alle ist schnell verschickt und schnell vergessen. Eine Karte, auf der **„Lieber Onkel Paul“** steht, nicht.
-
-Such dir ein Bild aus, schreib deinen Text und leg einmal eine Liste deiner Freunde an: Name, Anrede, Gruß. DotPresso macht daraus für jeden eine eigene Karte, als PDF und als JPG:
-
-`Karte-01-Oma Erna.jpg` · `Karte-02-Onkel Paul.jpg` · `Karte-03-Kameraden.jpg`
-
-Verschicken musst du sie noch selbst. Aber das ist ja auch das Persönliche daran.
-
-![Drei Weihnachtskarten aus einer Serie, jede mit eigener Anrede und eigenem Gruß](bilder/Serienkarten_de.jpg)
-
-**Beim nächsten Anlass geht es noch schneller:** Die Liste hast du schon. Neues Bild hineinziehen, zwei Sätze ändern, fertig ist die Einladung zu Geburtstag, Hochzeit oder Vereinsfest.
-
-![Dieselbe Karte zu Weihnachten und zu Ostern: neues Bild, neuer Text, gleiche Felder](bilder/Weihnachten_Ostern_de.jpg)
-
-**Probier es gleich aus:** *Neu ▾ → Weihnachtskarte* öffnet die Waschbär-Karte. Mit *Speichern ▾ → Als neues Formular speichern …* machst du daraus deine eigene. Fünf Karten je Serie sind kostenlos, mit **Pro** werden es beliebig viele.
-
-Deine Freundesliste bleibt dabei auf deinem Rechner.
+**Weihnachtskarten und Einladungen** für alle Freunde, jede mit eigenem Namen: siehe [Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind).
 
 ### PDF-Export
 
