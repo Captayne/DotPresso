@@ -10,7 +10,7 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.6** · Windows 10/11 · Android · **neu: Karten und Einladungen als PDF und JPG in Serie, Silbentrennung**
+**Version 2.7** · Windows 10/11 · Android · **neu: QR-Codes in Dokumenten, Karten und Etiketten; Karten und Einladungen als PDF und JPG in Serie**
 
 
 
@@ -88,6 +88,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 
 | Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **QR-Codes einbauen** | Eine Zeile genügt: `![QR\|25mm](Text oder Adresse)`. In Dokumenten, Formularfeldern, auf Etiketten und in Serien, auch in **Light**. [So geht’s ↓](#qr-codes) |
 | **Persönliche Karten verschicken** | Ein Bild, ein Text, deine Freundesliste: Jeder bekommt seine eigene Karte oder Einladung, als PDF und als JPG für den Messenger |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
 | **Auch auf Laser und Tinte**                           | Drucken über Windows auf jedem Drucker – genau wie in der Vorschau, wahlweise mit Windows-Schriften; Bilder in Farbe                                                                                                                                                         |
@@ -101,7 +102,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
 ### Direkt zum Thema
-[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
+[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [QR-Codes](#qr-codes) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
 
 ---
 
@@ -238,6 +239,29 @@ Und falls du das Ergebnis digital brauchst: **PDF-Export** funktioniert ebenso �
 |:---------------------------------------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------:|
 | [<img src="bilder/Musterformular_ohne.png" alt="PDF ohne Formularhintergrund" width="420">](bilder/Musterformular_ohne.pdf) | [<img src="bilder/Musterformular_mit_Hintergrund.png" alt="PDF mit Formularhintergrund" width="420">](bilder/Musterformular_mit_Hintergrund.pdf) |
 | [PDF öffnen](bilder/Musterformular_ohne.pdf)                                                                                | [PDF öffnen](bilder/Musterformular_mit_Hintergrund.pdf)                                                                                          |
+
+### QR-Codes
+
+Ein QR-Code ist in DotPresso eine Zeile Text, geschrieben wie ein Bild:
+
+```markdown
+![QR|25mm](https://github.com/Captayne/DotPresso)
+![QR|25mm](Schöne Grüße vom Waschbären!)
+![QR|50mm](WIFI:T:WPA;S:Gartenparty;P:Bratwurst;;)
+```
+
+![Links eine Weihnachtskarte mit QR-Code, rechts ein Aushang mit dem WLAN für die Gartenparty](bilder/QR-Codes_de.jpg)
+
+In die Klammer darf alles: eine Webadresse, ein Gruß, das WLAN für deine Gäste, eine Telefonnummer (`tel:…`) oder ein Ort (`geo:47.5,9.7`). Die beiden Codes im Bild sind echt, probier sie aus!
+
+- **Am schnellsten:** Klick in der Leiste auf **QR** und gib den Text ein. Eine gerade kopierte Webadresse steht schon da.
+- **Überall:** in Dokumenten, in Formularfeldern (`> ![QR|25mm](…)`) und auf Etiketten. Der Code steht immer in einer eigenen Zeile.
+- **Für jeden ein eigener:** Mit `![QR|25mm]({{Link}})` bekommt in einer Serie jeder Empfänger seinen persönlichen Code.
+- **Größe:** z. B. `25mm`, `3cm` oder `30%`. Ohne Angabe wählt DotPresso eine gut lesbare. Ist der Platz zu klein, sagt es dir, wie viele Millimeter nötig sind.
+- **Auf jedem Hintergrund:** Der weiße Rand, den Handys zum Lesen brauchen, ist immer dabei.
+- **Im PDF** öffnet ein Tipp auf den Code die Adresse. **Im JPG** erkennen ihn viele Handys, wenn man lange darauf drückt.
+
+QR-Codes gibt es in der Windows-Version, auch in **Light**.
 
 ### Etiketten und Seriendruck
 
