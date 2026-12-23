@@ -10,7 +10,9 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.4** · Windows 10/11 · Android · **neu: Webseiten lesen und drucken**
+**Kein Nadeldrucker? Macht nichts.** DotPresso erstellt auch PDFs: Briefe, ausgefüllte Formulare und persönliche Serienkarten – auf Wunsch eine Datei pro Empfänger, mit dem Namen im Dateinamen.
+
+**Version 2.5** · Windows 10/11 · Android · **neu: Karten und Einladungen als Serien-PDF, Silbentrennung**
 
 
 
@@ -55,11 +57,11 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
 | **Auch auf Laser und Tinte**                           | Drucken über Windows auf jedem Drucker – genau wie in der Vorschau, wahlweise mit Windows-Schriften; Bilder in Farbe                                                                                                                                                         |
-| **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit **PDF-Export**. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
+| **Schreiben und gestalten**                            | Markdown-Editor mit eigenen DotPresso-Formatierungen, Live-Vorschau, Silbentrennung, Listen, Tabellen, Spalten, Rahmen und Druckerschriften, mit **PDF-Export**. Enthalten sind auch nachempfundene *Nadeldrucker-TrueType-Fonts*, mit denen das nostalgische Nadeldruck-Flair auf den Laserdrucker kommt. |
 | **Chatten und fernschreiben, auch WhatsApp-Meldungen** | **AES-verschlüsselter IRC-Chat**, einfache Einladungen und **On Air**: Nachrichten landen direkt auf Papier – auf Wunsch auch ganz ohne IRC als Schreibmaschine. Mit **DotPresso Connect** auch direkt z. B. WhatsApp-Meldungen automatisch ausdrucken.         |
 | **Webseiten lesen und drucken**                        | Adresse eingeben, Seite als sauberen Text lesen, Links im nächsten Fenster verfolgen – ein kleiner, schneller Textbrowser, der auch drucken kann |
 | **Formulare und Etiketten**                            | Vordrucke einscannen, Felder punktgenau ausfüllen, Etikettenbögen und Adressdaten nutzen                                                                                                                                                                                                |
-| **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
+| **Seriendruck und PDF**                                | Platzhalter mit Tabellen- oder CSV-Daten füllen; **Weihnachtskarten, Einladungen und Serienbriefe als einzelne PDFs** mit dem Namen im Dateinamen; Dokumente und ausgefüllte Formulare als PDF speichern                                                                                                                                                                                  |
 | **Die kleinen Dinge im Alltag**                        | **Copy&Print**, **Verdichten**, Notizzettel, Endlospapier, Aufgabenlisten, dunkler Modus und eine deutsche oder englische Oberfläche per Klick.                                                                                                                                                                     |
 
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
@@ -82,6 +84,9 @@ Damit kannst du erstaunlich viel anstellen:
 - **Zeichendichten von 10 bis 20 cpi**, Draft und Schönschrift (LQ), je nach Drucker auch Courier, OCR-A, OCR-B oder Orator.
 - **Text nach Wunsch ausrichten:** zentriert, rechtsbündig, Blocksatz und zwei bis sechs Zeitungsspalten mit optionaler Trennlinie (Pro).
 - **Mehrstufige Listen** mit `1.`, `a)`, `A)`, `i)`, `-` oder `*`: DotPresso zählt selbst weiter; `Tab` und `Umschalt+Tab` ändern die Einrückung.
+- **Silbentrennung für Deutsch und Englisch:** Die Sprache erkennt DotPresso je Absatz selbst, ganz ohne Internet. Eigene Trennungen lassen sich ergänzen. Einschalten unter *Einstellungen → Dokument*.
+- **Saubere Seitenumbrüche:** Überschriften stehen nie allein unten auf der Seite, und lange Tabellen wiederholen ihren Kopf auf der nächsten.
+- **Schnell bearbeiten:** `Strg+Umschalt+Pfeil runter` verdoppelt die Zeile, `Alt`+Maus markiert einen Block, und getippt wird dann in allen Zeilen gleichzeitig.
 - **Inhaltsverzeichnis auf Knopfdruck:** DotPresso sammelt die Überschriften (drei Ebenen) und setzt Punkte und Seitenzahlen dazu. Text geändert? Einfach noch einmal wählen, dann wird das alte ersetzt.
 - **Kopfzeile auf jeder Seite:** zum Beispiel links der Dateiname, rechts Datum und Seitenzahl. Die ganze Zeile ist unterstrichen, Text und Trennlinie brauchen also zusammen nur **eine einzige Druckzeile**. Die Kopfzeile wird mit dem Dokument gespeichert.
 - **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe.
@@ -191,7 +196,9 @@ Natürlich dürfen die Feldinhalte auch DotPresso-Formatierungen und Druckerschr
 
 ![DotPresso mit ausgefülltem Musterformular](bilder/DotPresso_Formular_de.png)
 
-Und falls du das Ergebnis digital brauchst: **PDF-Export** funktioniert ebenso – mit oder ohne gescannten Formularhintergrund.
+Und falls du das Ergebnis digital brauchst: **PDF-Export** funktioniert ebenso – mit oder ohne gescannten Formularhintergrund, auf Wunsch in voller Farbe.
+
+**Anderes Bild gefällig?** Einfach ins offene Formular ziehen: Die Felder bleiben, und DotPresso passt das Bild an das Formular an – oder umgekehrt.
 
 | PDF: nur der eingetragene Text                                                                                              | PDF: mit Formularhintergrund                                                                                                                     |
 |:---------------------------------------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------:|
@@ -204,11 +211,21 @@ Etikettenbogen schon halb verbraucht? Kein Grund, den Rest wegzuwerfen! DotPress
 
 Beim **Seriendruck** werden Platzhalter wie `{{Vorname}}` mit Daten aus Tabellen oder CSV-Dateien gefüllt – zum Beispiel aus Excel. Damit entstehen Adressetiketten, Karten oder Serienbriefe, ohne jeden Text einzeln anzupassen.
 
-In **Light** kannst du die Serie in der Vorschau durchspielen und den ersten Datensatz drucken. **Pro** druckt die komplette Serie.
+#### Karten und Einladungen für alle – in einem Rutsch
+
+Weihnachten, Geburtstag, Hochzeit, Vereinsfest: ein Bild, ein paar Textfelder und eine kleine Tabelle mit Namen – fertig sind persönliche Karten für alle. Beim PDF-Export entsteht auf Wunsch **eine Datei pro Empfänger**, etwa `Karte-01-Oma Erna.pdf` und `Karte-02-Onkel Paul.pdf`. So kommt beim Verschicken per Mail oder Messenger nichts durcheinander.
+
+![Drei Weihnachtskarten aus einer Serie, jede mit eigener Anrede und eigenem Gruß](bilder/Serienkarten_de.jpg)
+
+**Die Waschbär-Karte ist dabei:** *Neu ▾ → Weihnachtskarte* öffnet genau dieses Beispiel. Mit *Speichern ▾ → Als neues Formular speichern …* machst du daraus dein eigenes: Bild hineinziehen, Felder verschieben, Texte und Namen ändern – und schon ist es deine Einladung. So wurde aus dem Weihnachtswaschbären in Minuten ein Osterwaschbär:
+
+![Dieselbe Karte zu Weihnachten und zu Ostern: neues Bild, neuer Text, gleiche Felder](bilder/Weihnachten_Ostern_de.jpg)
+
+In **Light** kannst du die Serie in der Vorschau durchspielen und den ersten Datensatz drucken oder als PDF speichern. **Pro** druckt und exportiert die komplette Serie.
 
 ### PDF-Export
 
-Papier ist schön. Aber manchmal soll es eben eine Datei sein. Deshalb kann DotPresso die formatierte Druckausgabe auch **als PDF speichern**. Bei Formularen lässt sich der gescannte Vordruck optional als Hintergrund hinzufügen.
+Papier ist schön. Aber manchmal soll es eben eine Datei sein. Deshalb kann DotPresso die formatierte Druckausgabe auch **als PDF speichern**. Bei Formularen lässt sich der gescannte Vordruck optional als Hintergrund hinzufügen. Das fertige PDF öffnet sich nach dem Speichern von selbst (abschaltbar).
 
 **Light** exportiert mit Courier und bis zu vier Seiten. **Pro** kann die nachgebildeten Druckerschriften in die PDF-Datei einbetten. Der Text bleibt kopierbar, Links sind anklickbar, und Bilder kommen auf Wunsch im Original hinein.
 
@@ -292,10 +309,11 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 | Online-Modus, On Air, Einladungen                          | ✓ während der Testphase    | ✓                    |
 | Webseiten und HTML-Dateien lesen                           | ✓                          | ✓                    |
 | Inhaltsverzeichnis und Kopfzeile                           | ✓                          | ✓                    |
+| Silbentrennung, wiederholter Tabellenkopf                  | ✓                          | ✓                    |
 | Dunkler Modus                                              | ✓                          | ✓                    |
 | Sonderzeichen und Emoji, klickbare Links                   | ✓                          | ✓                    |
 | Druck auf Windows-Druckern (Laser, Tinte)                  | Bis zu 4 Seiten            | ✓                    |
-| Seriendruck                                                | Vorschau, erster Datensatz | Vollständig          |
+| Seriendruck und Serien-PDFs (eine Datei pro Empfänger)      | Vorschau, erster Datensatz | Vollständig          |
 | Zentrierung, rechtsbündige Ausrichtung, Blocksatz          | –                          | ✓                    |
 | Zeichendichte, Draft/LQ und Schriften pro Absatz oder Wort | –                          | ✓                    |
 | Spaltensatz (2–6 Spalten)                                  | –                          | ✓                    |
@@ -342,9 +360,9 @@ Der Anschluss erfolgt über **USB**, bei Bedarf mit einem geeigneten USB-auf-Par
 4. Erst eine **Schriftprobe** drucken – dann siehst du, was dein Drucker alles an eingebauten Schriften beherrscht.
 5. Die mitgelieferte **Testseite** öffnen und drucken. Falls nötig, anschließend die Papierkalibrierung durchführen.
 
-**Wichtig für den Start:** DotPresso läuft derzeit unter **Windows 10/11** und benötigt zum Drucken einen geeigneten Drucker. Weil die Anwendung noch nicht digital signiert ist, kann Windows SmartScreen beim ersten Start eine Sicherheitsmeldung zeigen. Installiere Software nur aus Quellen, denen du vertraust; die aktuellen Downloads findest du auf der [GitHub-Release-Seite](../../releases/latest). 
+**Wichtig für den Start:** DotPresso läuft derzeit unter **Windows 10/11** und benötigt zum Drucken einen geeigneten Drucker – für PDFs keinen. Weil die Anwendung noch nicht digital signiert ist, kann Windows SmartScreen beim ersten Start eine Sicherheitsmeldung zeigen. Installiere Software nur aus Quellen, denen du vertraust; die aktuellen Downloads findest du auf der [GitHub-Release-Seite](../../releases/latest). 
 
-**Kein passender Drucker?** DotPresso lohnt sich trotzdem – dank PDF-Export (rechte Maustaste auf die Vorschau), gerade beim Ausfüllen von Formularen. Und seit Version 2.2 druckt DotPresso auch auf Laser- und Tintenstrahldruckern – genau wie in der Vorschau.
+**Kein passender Drucker?** DotPresso lohnt sich trotzdem – dank PDF-Export (rechte Maustaste auf die Vorschau), gerade für Formulare, Karten und Serienbriefe. Und seit Version 2.2 druckt DotPresso auch auf Laser- und Tintenstrahldruckern – genau wie in der Vorschau.
 
 ## Fragen, Fehler, Ideen? Immer her damit!
 
