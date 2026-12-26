@@ -10,7 +10,7 @@
 
 **A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.7** · Windows 10/11 · Android · **new: QR codes in documents, cards and labels; cards and invitations as a PDF and JPG series**
+**Version 2.8** · Windows 10/11 · Android · **new: documents that calculate – with units, formulas, tables and charts; table of contents with chapter numbers**
 
 
 
@@ -32,6 +32,7 @@ But it didn't stop there. **DotPresso has since developed entirely new strengths
 
 - **Personal cards for all your friends:** one picture, one text, your list of friends. Everyone gets their own card with their name on it, as a PDF and as an image for the messenger. [Here's how ↓](#personal-cards-for-everyone-who-matters-to-you)
 - **Real dot matrix fonts:** scanned from paper, with all their little irregularities. Looks as if you had typed it yourself, in PDFs and on a laser printer, too (Pro).
+- **Documents that calculate:** write a formula into your text, put `=` after it, and there is the result. With units, tables and charts. [More ↓](#calculations-formulas-and-charts)
 - **Fill in forms:** scan the form, draw the fields, place your text with pinpoint accuracy. [More ↓](#filling-in-forms-placing-text-on-templates)
 - **Write without distraction:** Markdown editor with preview, hyphenation and PDF export. [More ↓](#editor-markdown-and-layout)
 
@@ -88,6 +89,7 @@ More than you might expect from a program for dot matrix printers:
 
 | Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Calculate in your text** | `[$ E = 3 kW * 2 h in kWh = $]` prints E = 3 kW · 2 h = 6 kWh. Plus textbook-style formulas, tables that calculate, and charts, in **Light** too. [Here's how ↓](#calculations-formulas-and-charts) |
 | **Add QR codes** | One line is all it takes: `![QR\|25mm](text or address)`. In documents, form fields, on labels and in mail merges, in **Light** too. [Here's how ↓](#qr-codes) |
 | **Send personal cards** | One picture, one text, your list of friends: everyone gets their own card or invitation, as a PDF and as a JPG for the messenger |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
@@ -103,7 +105,7 @@ More than you might expect from a program for dot matrix printers:
 
 ### Jump to a topic
 
-[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [QR codes](#qr-codes) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [Calculations and charts](#calculations-formulas-and-charts) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [QR codes](#qr-codes) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -122,10 +124,11 @@ That lets you do a surprising amount:
 - **Multi-level lists** with `1.`, `a)`, `A)`, `i)`, `-` or `*`: DotPresso keeps counting by itself; `Tab` and `Shift+Tab` change the indentation.
 - **Hyphenation for German and English:** DotPresso detects the language of each paragraph by itself, entirely offline. You can add your own hyphenations. Switch it on under *Settings → Document*.
 - **Clean page breaks:** headings never stand alone at the bottom of a page, and long tables repeat their header on the next one.
+- **Tidy tables:** *H ▾ → Align table* lines up all the vertical bars in the editor. Long column headings wrap, so narrow columns stay narrow.
 - **Quick editing:** `Ctrl+Shift+Down arrow` duplicates the line, `Alt`+mouse selects a block, and whatever you type then goes into all lines at once.
-- **Table of contents at a click:** DotPresso collects the headings (three levels) and adds dots and page numbers. Changed the text? Just choose it again and the old one is replaced.
+- **Table of contents at a click:** DotPresso collects the headings and adds dots and page numbers. You choose how many levels go in and whether your chapters are numbered: 1. / 1.1 / 1.1.1. Changed the text? Just choose it again, and page and chapter numbers are right again.
 - **Page header on every page:** the file name on the left, for example, and the date and page number on the right. The whole line is underlined, so text and rule together take up just **a single printed line**. The header is saved with the document.
-- **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour.
+- **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour. Small images can also sit in the middle of a sentence or in a table.
 - **Special characters and emoji:** ★, ✓, € or ½, Greek letters, maths and emoji 😊 – whatever the printer doesn't know, DotPresso prints as dot graphics from the Windows fonts and Noto Emoji.
 - **Task lists** with `[ ]` and `[x]`, open links with a double-click (a single click in the preview and the PDF), and print selected program code unchanged (`</>`).
 - **Drawings and frames (Pro):** design lines, boxes and tables. With **Draw** you can even sketch a floor plan using the cursor keys.
@@ -138,7 +141,35 @@ That lets you do a surprising amount:
 
 Everyday needs are taken care of too: **`Ctrl+N`** starts another instance of DotPresso, and **Open ▾** and **Save ▾** take you to recently used files and folders. Interface, help and settings are available in English and German.
 
-**The complete help as PDF – typeset with DotPresso itself (German for now):** [standard](hilfe/DotPresso_Hilfe.pdf) · [with original fonts](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (as the dot matrix printer prints them) · [original fonts, draft and raster graphics](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
+**The complete help as PDF (version 2.8) – typeset with DotPresso itself:** [standard](hilfe/DotPresso_Help.pdf) · [with original fonts](hilfe/DotPresso_Help_Original_fonts.pdf) (as the dot matrix printer prints them) · [original fonts, draft and raster graphics](hilfe/DotPresso_Help_Draft_Raster.pdf)
+
+### Calculations, formulas and charts
+
+**Change a number at the top, and everything below is right again.** Put a formula between square brackets with dollar signs and an `=` at the end, and DotPresso works it out. No detour through a spreadsheet, no copying results by hand.
+
+| You write | What gets printed |
+|---|---|
+| `[$ E = 3 kW * 2 h in kWh = $]` | E = 3 kW · 2 h = 6 kWh |
+| `[$ = 100 € * 119% :2 $]` | 119.00 € |
+| `[$ = 3/4 l * 1.5 in ml $]` | 1125 ml |
+
+Tables calculate in the same way. Here is the cash box from the summer party: the text on the left, the finished printout on the right.
+
+![The typed text with a table and formulas on the left, the printout with a calculated column, total and pie chart on the right](bilder/Calculating_en.png)
+
+- **Units are part of the calculation and are checked:** `23 GW + 500 MW` gives 23.5 GW. `23 GW + 5 GWh` doesn't fit together, and DotPresso tells you so.
+- **Your own functions:** with `P(t) = 44 GW * sin(180° * t / 24 h)`, the document knows the function P from here on, and `P(6 h) =` works it out.
+- **Charts from a single line:** `plot` draws curves and surfaces, `bar`, `stack` and `pie` turn table columns into bars and pies.
+- **Textbook-style formulas:** fraction bars, roots, sums, integrals and matrices, in LaTeX notation too. So you can usually paste formulas from an AI chat as they are.
+- **Sharp on paper, too:** in Letter Quality, 24-pin printers print formulas and charts at 360 dpi.
+- **The right total for everyone:** in a mail merge, DotPresso calculates with each recipient's own data, for example with `[$ b = {{Amount}} €; $]`.
+- **No guesswork:** whatever can't be calculated is printed as typed. Click the status line to see the reason and the place.
+
+![Formulas with fraction bar, root and integral and two curves on the left, a surface and stacked bars from a table on the right](bilder/Formulas_charts_en.png)
+
+The quick way is `Ctrl+M`, which sets the brackets for you. Numbers are written with a decimal point, as in `2.5`, in tables and mail merge data as well. Everything else is on the **formula cheat sheet** in the help: typed on the left, printed on the right.
+
+Calculations are available in the Windows version, in **Light** too. **Pro** also calculates with vectors and matrices: rotate points, solve systems of equations, find determinants.
 
 ### ESC/P text printing and paper
 
@@ -146,7 +177,7 @@ This is the heart of DotPresso – and where it all began. Instead of sending wh
 
 DotPresso talks to supported devices **directly via USB, without an installed Windows printer driver**. Pro additionally handles network print servers on port 9100 and saving or sending `.prn` print data.
 
-And because dot matrix printers know more than just A4, DotPresso takes paper formats seriously: a **calibration sheet** helps you determine the margins your printer can actually print. Custom formats – say, a 90 × 90 mm sticky note – can be saved. Ideal for small notes, pre-printed forms, single sheets and **continuous paper.**
+And because dot matrix printers know more than just A4, DotPresso takes paper formats seriously: a **calibration sheet** helps you determine the margins your printer can actually print. Many sizes are built in, from A3 down to small A7 slips, and custom formats – say, a 90 × 90 mm sticky note – can be saved. Ideal for small notes, pre-printed forms, single sheets and **continuous paper.**
 
 **This is what it looks like on real paper:** a bedtime story with dot graphics, different alignments, pitches, Draft and LQ – printed on my 24-pin OKI Microline 6300FB-SC. The matching [Markdown source](bilder/Okto_Achti_Mopsi.md) (in German) is included as well.
 
@@ -259,7 +290,7 @@ In DotPresso, a QR code is one line of text, written just like an image:
 Anything can go in the brackets: a web address, a greeting, the Wi-Fi for your guests, a phone number (`tel:…`) or a place (`geo:47.5,9.7`). Both codes in the picture are real, try them!
 
 - **The quick way:** click **QR** in the formatting bar and enter the text. A web address you have just copied is already filled in.
-- **Everywhere:** in documents, in form fields (`> ![QR|25mm](…)`) and on labels. The code always sits on its own line.
+- **Everywhere:** in documents, in form fields (`> ![QR|25mm](…)`) and on labels. In a document, the code sits on its own line, in the middle of the text or in a table.
 - **One for each person:** with `![QR|25mm]({{Link}})`, every recipient in a mail merge gets their own code.
 - **Size:** e.g. `25mm`, `3cm` or `30%`. Without a size, DotPresso picks one that is easy to read. If there isn't enough room, it tells you how many millimetres are needed.
 - **On any background:** the white margin phones need for reading is always included.
@@ -361,14 +392,16 @@ Together with the other two, that makes a small ecosystem:
 | PDF export                                                  | Courier, up to 4 pages      | With printer fonts   |
 | Online mode, On Air, invitations                            | ✓ during the trial phase    | ✓                    |
 | Reading web pages and HTML files                            | ✓                           | ✓                    |
-| Table of contents and page header                           | ✓                           | ✓                    |
+| Table of contents, chapter numbers and page header          | ✓                           | ✓                    |
 | Hyphenation, repeated table header                          | ✓                           | ✓                    |
+| Calculating with units and tables, formulas, charts         | ✓                           | ✓                    |
 | Dark mode                                                   | ✓                           | ✓                    |
 | Special characters and emoji, clickable links               | ✓                           | ✓                    |
 | Printing on Windows printers (laser, inkjet)                | Up to 4 pages               | ✓                    |
 | Mail merge and PDF series (one file per recipient)          | Up to 5 per series          | Unlimited            |
 | Centred, right-aligned, justified                           | –                           | ✓                    |
 | Pitch, Draft/LQ and typefaces per paragraph or word         | –                           | ✓                    |
+| Calculating with vectors and matrices                       | –                           | ✓                    |
 | Columns (2–6)                                               | –                           | ✓                    |
 | Frames, drawing tables, CSV → framed table                  | –                           | ✓                    |
 | Compact (line breaks, blank lines, formatting)              | –                           | ✓                    |
