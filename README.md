@@ -304,6 +304,8 @@ Label sheet already half used? No reason to throw away the rest! DotPresso suppo
 
 With **mail merge**, placeholders such as `{{FirstName}}` are filled with data from tables or CSV files – from Excel, for example. That gives you address labels, cards or form letters without adjusting each text by hand.
 
+**Adjust numbers from Excel first:** if DotPresso is to calculate with the values, they need a decimal point and no thousands separators, as in `1234.56`. If your Excel writes numbers differently, go to *File → Options → Advanced* and clear “Use system separators”, enter the point as the decimal separator (and, for example, the comma as the thousands separator), format the column without thousands separators and then save as CSV.
+
 **Christmas cards and invitations** for all your friends, each with their own name: see [Personal cards](#personal-cards-for-everyone-who-matters-to-you).
 
 ### PDF export
