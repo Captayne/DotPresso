@@ -10,7 +10,7 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.7** · Windows 10/11 · Android · **neu: QR-Codes in Dokumenten, Karten und Etiketten; Karten und Einladungen als PDF und JPG in Serie**
+**Version 2.8** · Windows 10/11 · Android · **neu: Dokumente, die rechnen – mit Einheiten, Formeln, Tabellen und Diagrammen; Inhaltsverzeichnis mit Kapitelnummern**
 
 
 
@@ -32,6 +32,7 @@ Doch dabei ist es nicht geblieben. **Inzwischen hat DotPresso ganz neue Stärken
 
 - **Persönliche Karten für alle Freunde:** ein Bild, ein Text, deine Freundesliste. Jeder bekommt seine eigene Karte mit seinem Namen, als PDF und als Bild für den Messenger. [So geht’s ↓](#persönliche-karten-für-alle-die-dir-wichtig-sind)
 - **Echte Nadeldruckerschriften:** von Papier eingescannt, mit allen kleinen Unregelmäßigkeiten. Sieht aus wie selbst getippt, auch im PDF und auf dem Laserdrucker (Pro).
+- **Dokumente, die rechnen:** Formel in den Text schreiben, `=` dahinter, und das Ergebnis steht da. Mit Einheiten, Tabellen und Diagrammen. [Mehr ↓](#rechnen-formeln-und-diagramme)
 - **Formulare ausfüllen:** Vordruck einscannen, Felder aufziehen, punktgenau beschriften. [Mehr ↓](#formulare-ausfüllen-text-auf-vorlagen-platzieren)
 - **Schreiben ohne Ablenkung:** Markdown-Editor mit Vorschau, Silbentrennung und PDF-Export. [Mehr ↓](#editor-markdown-und-layout)
 
@@ -88,6 +89,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 
 | Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Im Text rechnen** | `[$ E = 3 kW * 2 h in kWh = $]` druckt E = 3 kW · 2 h = 6 kWh. Dazu Formeln wie im Lehrbuch, rechnende Tabellen und Diagramme, auch in **Light**. [So geht’s ↓](#rechnen-formeln-und-diagramme) |
 | **QR-Codes einbauen** | Eine Zeile genügt: `![QR\|25mm](Text oder Adresse)`. In Dokumenten, Formularfeldern, auf Etiketten und in Serien, auch in **Light**. [So geht’s ↓](#qr-codes) |
 | **Persönliche Karten verschicken** | Ein Bild, ein Text, deine Freundesliste: Jeder bekommt seine eigene Karte oder Einladung, als PDF und als JPG für den Messenger |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
@@ -102,7 +104,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
 ### Direkt zum Thema
-[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [QR-Codes](#qr-codes) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
+[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [Rechnen und Diagramme](#rechnen-formeln-und-diagramme) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [QR-Codes](#qr-codes) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
 
 ---
 
@@ -121,10 +123,11 @@ Damit kannst du erstaunlich viel anstellen:
 - **Mehrstufige Listen** mit `1.`, `a)`, `A)`, `i)`, `-` oder `*`: DotPresso zählt selbst weiter; `Tab` und `Umschalt+Tab` ändern die Einrückung.
 - **Silbentrennung für Deutsch und Englisch:** Die Sprache erkennt DotPresso je Absatz selbst, ganz ohne Internet. Eigene Trennungen lassen sich ergänzen. Einschalten unter *Einstellungen → Dokument*.
 - **Saubere Seitenumbrüche:** Überschriften stehen nie allein unten auf der Seite, und lange Tabellen wiederholen ihren Kopf auf der nächsten.
+- **Ordentliche Tabellen:** *H ▾ → Tabelle ausrichten* stellt im Editor alle Striche untereinander. Lange Spaltenköpfe brechen um, damit schmale Spalten schmal bleiben.
 - **Schnell bearbeiten:** `Strg+Umschalt+Pfeil runter` verdoppelt die Zeile, `Alt`+Maus markiert einen Block, und getippt wird dann in allen Zeilen gleichzeitig.
-- **Inhaltsverzeichnis auf Knopfdruck:** DotPresso sammelt die Überschriften (drei Ebenen) und setzt Punkte und Seitenzahlen dazu. Text geändert? Einfach noch einmal wählen, dann wird das alte ersetzt.
+- **Inhaltsverzeichnis auf Knopfdruck:** DotPresso sammelt die Überschriften und setzt Punkte und Seitenzahlen dazu. Du wählst, wie viele Ebenen hineinkommen und ob deine Kapitel nummeriert werden: 1. / 1.1 / 1.1.1. Text geändert? Einfach noch einmal wählen, und Seitenzahlen und Kapitelnummern stimmen wieder.
 - **Kopfzeile auf jeder Seite:** zum Beispiel links der Dateiname, rechts Datum und Seitenzahl. Die ganze Zeile ist unterstrichen, Text und Trennlinie brauchen also zusammen nur **eine einzige Druckzeile**. Die Kopfzeile wird mit dem Dokument gespeichert.
-- **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe.
+- **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe. Kleine Bilder dürfen auch mitten im Satz oder in einer Tabelle stehen.
 - **Sonderzeichen und Emoji:** ★, ✓, € oder ½, griechische Buchstaben, Mathematik und Emoji 😊 – was der Drucker nicht kennt, holt DotPresso als Punktgrafik aus den Windows-Schriften und Noto Emoji.
 - **Aufgabenlisten** mit `[ ]` und `[x]`, Links per Doppelklick öffnen (in Vorschau und PDF per Klick) und ausgewählten Programmcode unverändert drucken (`</>`).
 - **Zeichnungen und Rahmen (Pro):** Linien, Kästen und Tabellen gestalten. Mit **Draw** kannst du sogar per Cursortasten einen Grundriss zeichnen.
@@ -137,7 +140,35 @@ Damit kannst du erstaunlich viel anstellen:
 
 Auch an die alltäglichen Bedürfnisse ist gedacht: **`Strg+N`** startet eine weitere Instanz von DotPresso, und über **Öffnen ▾** beziehungsweise **Speichern ▾** erreichst du zuletzt verwendete Dateien und Ordner. Oberfläche, Hilfe und Einstellungen gibt es auf Deutsch und Englisch.
 
-**Die komplette Hilfe als PDF – selbst mit DotPresso gesetzt:** [normal](hilfe/DotPresso_Hilfe.pdf) · [mit Originalschriften](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (so, wie der Nadeldrucker sie druckt) · [Originalschriften, Draft und Rastergrafiken](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
+**Die komplette Hilfe als PDF (Stand 2.8) – selbst mit DotPresso gesetzt:** [normal](hilfe/DotPresso_Hilfe.pdf) · [mit Originalschriften](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (so, wie der Nadeldrucker sie druckt) · [Originalschriften, Draft und Rastergrafiken](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
+
+### Rechnen, Formeln und Diagramme
+
+**Ändere oben eine Zahl, und unten stimmt alles wieder.** Setz eine Formel zwischen eckige Klammern mit Dollarzeichen und ein `=` ans Ende, und DotPresso rechnet sie aus. Ohne Umweg über eine Tabellenkalkulation und ohne Ergebnisse abzutippen.
+
+| Du schreibst | Gedruckt wird |
+|---|---|
+| `[$ E = 3 kW * 2 h in kWh = $]` | E = 3 kW · 2 h = 6 kWh |
+| `[$ = 100 € * 119% :2 $]` | 119.00 € |
+| `[$ = 3/4 l * 1.5 in ml $]` | 1125 ml |
+
+Tabellen rechnen genauso mit. Hier die Kasse vom Sommerfest: links der Text, rechts der fertige Druck.
+
+![Links der getippte Text mit Tabelle und Formeln, rechts der Ausdruck mit berechneter Spalte, Summe und Tortendiagramm](bilder/Rechnen_de.png)
+
+- **Einheiten rechnen mit und werden geprüft:** `23 GW + 500 MW` ergibt 23.5 GW. `23 GW + 5 GWh` passt nicht zusammen, und DotPresso sagt dir das auch.
+- **Eigene Funktionen:** Mit `P(t) = 44 GW * sin(180° * t / 24 h)` kennt das Dokument ab hier die Funktion P, und `P(6 h) =` rechnet sie aus.
+- **Diagramme aus einer Zeile:** `plot` zeichnet Kurven und Gebirge, `bar`, `stack` und `pie` machen aus Tabellenspalten Balken und Torten.
+- **Formeln wie im Lehrbuch:** Bruchstriche, Wurzeln, Summen, Integrale und Matrizen, auch in LaTeX-Schreibweise. Formeln aus einem KI-Chat kannst du also meist einfach übernehmen.
+- **Auch auf Papier scharf:** In Schönschrift drucken 24-Nadel-Drucker Formeln und Diagramme mit 360 dpi.
+- **Für jeden die richtige Summe:** Im Seriendruck rechnet DotPresso mit den Daten jedes Empfängers, etwa mit `[$ b = {{Betrag}} €; $]`.
+- **Nichts wird geraten:** Was sich nicht rechnen lässt, wird gedruckt wie getippt. Ein Klick auf die Statuszeile zeigt den Grund und die Stelle.
+
+![Links Formeln mit Bruchstrich, Wurzel und Integral und zwei Kurven, rechts ein Gebirge und gestapelte Balken aus einer Tabelle](bilder/Formeln_Diagramme_de.png)
+
+Am schnellsten geht es mit `Strg+M`: Das setzt die Klammern. Zahlen schreibst du mit Dezimalpunkt, also `2.5`, auch in Tabellen und in den Daten für den Seriendruck. Alles Weitere steht im **Formel-Spickzettel** in der Hilfe, links getippt, rechts gedruckt.
+
+Gerechnet wird in der Windows-Version, auch in **Light**. Mit Vektoren und Matrizen rechnet **Pro**: Punkte drehen, Gleichungssysteme lösen, Determinanten bestimmen.
 
 ### ESC/P-Textdruck und Papier
 
@@ -145,7 +176,7 @@ Hier schlägt das Herz von DotPresso, bzw. war dies der Ausgangspunkt. Statt gan
 
 Unterstützte Geräte spricht DotPresso **direkt über USB an, ohne installierten Windows-Druckertreiber**. Pro beherrscht zusätzlich Netzwerk-Printserver auf Port 9100 und das Speichern oder Ausgeben von `.prn`-Druckdaten.
 
-Und weil Nadeldrucker nicht nur DIN A4 kennen, nimmt DotPresso Papierformate ernst: Ein **Kalibrierungsblatt** hilft dir, die tatsächlich bedruckbaren Ränder deines Druckers zu bestimmen. Eigene Formate – etwa ein Notizzettel mit 90 × 90 mm – kannst du speichern. Ideal für kleine Zettel, Vordrucke, Einzelblätter und **Endlospapier.**
+Und weil Nadeldrucker nicht nur DIN A4 kennen, nimmt DotPresso Papierformate ernst: Ein **Kalibrierungsblatt** hilft dir, die tatsächlich bedruckbaren Ränder deines Druckers zu bestimmen. Von A3 bis zum kleinen Zettel in A7 ist vieles schon eingebaut, und eigene Formate – etwa einen Notizzettel mit 90 × 90 mm – kannst du speichern. Ideal für kleine Zettel, Vordrucke, Einzelblätter und **Endlospapier.**
 
 **So sieht das auf echtem Papier aus:** eine Gutenachtgeschichte mit Punktgrafik, verschiedenen Ausrichtungen, Zeichendichten, Draft und LQ – gedruckt auf meinem OKI Microline 6300FB-SC mit 24 Nadeln. Die passende [Markdown-Vorlage](bilder/Okto_Achti_Mopsi.md) ist ebenfalls dabei.
 
@@ -255,7 +286,7 @@ Ein QR-Code ist in DotPresso eine Zeile Text, geschrieben wie ein Bild:
 In die Klammer darf alles: eine Webadresse, ein Gruß, das WLAN für deine Gäste, eine Telefonnummer (`tel:…`) oder ein Ort (`geo:47.5,9.7`). Die beiden Codes im Bild sind echt, probier sie aus!
 
 - **Am schnellsten:** Klick in der Leiste auf **QR** und gib den Text ein. Eine gerade kopierte Webadresse steht schon da.
-- **Überall:** in Dokumenten, in Formularfeldern (`> ![QR|25mm](…)`) und auf Etiketten. Der Code steht immer in einer eigenen Zeile.
+- **Überall:** in Dokumenten, in Formularfeldern (`> ![QR|25mm](…)`) und auf Etiketten. Im Dokument steht der Code in einer eigenen Zeile, mitten im Text oder in einer Tabelle.
 - **Für jeden ein eigener:** Mit `![QR|25mm]({{Link}})` bekommt in einer Serie jeder Empfänger seinen persönlichen Code.
 - **Größe:** z. B. `25mm`, `3cm` oder `30%`. Ohne Angabe wählt DotPresso eine gut lesbare. Ist der Platz zu klein, sagt es dir, wie viele Millimeter nötig sind.
 - **Auf jedem Hintergrund:** Der weiße Rand, den Handys zum Lesen brauchen, ist immer dabei.
@@ -356,14 +387,16 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 | PDF-Export                                                 | Courier, bis zu 4 Seiten   | Mit Druckerschriften |
 | Online-Modus, On Air, Einladungen                          | ✓ während der Testphase    | ✓                    |
 | Webseiten und HTML-Dateien lesen                           | ✓                          | ✓                    |
-| Inhaltsverzeichnis und Kopfzeile                           | ✓                          | ✓                    |
+| Inhaltsverzeichnis, Kapitelnummern und Kopfzeile           | ✓                          | ✓                    |
 | Silbentrennung, wiederholter Tabellenkopf                  | ✓                          | ✓                    |
+| Rechnen mit Einheiten und Tabellen, Formeln, Diagramme     | ✓                          | ✓                    |
 | Dunkler Modus                                              | ✓                          | ✓                    |
 | Sonderzeichen und Emoji, klickbare Links                   | ✓                          | ✓                    |
 | Druck auf Windows-Druckern (Laser, Tinte)                  | Bis zu 4 Seiten            | ✓                    |
 | Seriendruck und Serien-PDFs (eine Datei pro Empfänger)      | Bis 5 je Serie             | Unbegrenzt           |
 | Zentrierung, rechtsbündige Ausrichtung, Blocksatz          | –                          | ✓                    |
 | Zeichendichte, Draft/LQ und Schriften pro Absatz oder Wort | –                          | ✓                    |
+| Rechnen mit Vektoren und Matrizen                          | –                          | ✓                    |
 | Spaltensatz (2–6 Spalten)                                  | –                          | ✓                    |
 | Rahmen, Tabellen zeichnen, CSV → Rahmentabelle             | –                          | ✓                    |
 | Verdichten (Umbrüche, Leerzeilen, Formatierungen)          | –                          | ✓                    |
