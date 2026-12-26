@@ -300,6 +300,8 @@ Etikettenbogen schon halb verbraucht? Kein Grund, den Rest wegzuwerfen! DotPress
 
 Beim **Seriendruck** werden Platzhalter wie `{{Vorname}}` mit Daten aus Tabellen oder CSV-Dateien gefüllt – zum Beispiel aus Excel. Damit entstehen Adressetiketten, Karten oder Serienbriefe, ohne jeden Text einzeln anzupassen.
 
+**Zahlen aus Excel vorher anpassen:** Soll DotPresso mit den Werten rechnen, brauchen sie einen Dezimalpunkt und keine Tausenderpunkte, also `1234.56`. In Excel unter *Datei → Optionen → Erweitert* „Trennzeichen vom Betriebssystem verwenden“ abschalten, als Dezimaltrennzeichen den Punkt eintragen (als Tausendertrennzeichen z. B. das Komma), die Spalte ohne Tausenderpunkte formatieren und dann als CSV speichern.
+
 **Weihnachtskarten und Einladungen** für alle Freunde, jede mit eigenem Namen: siehe [Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind).
 
 ### PDF-Export
