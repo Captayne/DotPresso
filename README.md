@@ -10,7 +10,7 @@
 
 **A Markdown editor with preview and PDF export, communication program, teleprinter, dot matrix printer booster.** With a precise preview, direct ESC/P text printing and DotPresso Online.
 
-**Version 2.8** · Windows 10/11 · Android · **new: documents that calculate – with units, formulas, tables and charts; table of contents with chapter numbers**
+**Version 2.16** · Windows 10/11 · Android · **new: small programs in the text, drawings in millimetres, charts side by side and points you set with the mouse**
 
 
 
@@ -90,6 +90,7 @@ More than you might expect from a program for dot matrix printers:
 | Area                                       | What DotPresso does for you                                                                                                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Calculate in your text** | `[$ E = 3 kW * 2 h in kWh = $]` prints E = 3 kW · 2 h = 6 kWh. Plus textbook-style formulas, tables that calculate, and charts, in **Light** too. [Here's how ↓](#calculations-formulas-and-charts) |
+| **Program in your text (Pro)** | A small Lua program in the document evaluates CSV files, writes tables, draws and hands the results back to the text. [Here's how ↓](#programs-in-the-text-pro) |
 | **Add QR codes** | One line is all it takes: `![QR\|25mm](text or address)`. In documents, form fields, on labels and in mail merges, in **Light** too. [Here's how ↓](#qr-codes) |
 | **Send personal cards** | One picture, one text, your list of friends: everyone gets their own card or invitation, as a PDF and as a JPG for the messenger |
 | **Print really fast**                      | Direct ESC/P text mode, Draft and Letter Quality (LQ), 10–20 cpi, USB without a Windows printer driver and precise paper calibration                                                                                                     |
@@ -105,7 +106,7 @@ More than you might expect from a program for dot matrix printers:
 
 ### Jump to a topic
 
-[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [Calculations and charts](#calculations-formulas-and-charts) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [QR codes](#qr-codes) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
+[Personal cards](#personal-cards-for-everyone-who-matters-to-you) · [Editor and Markdown](#editor-markdown-and-layout) · [Calculations and charts](#calculations-formulas-and-charts) · [Programs in the text](#programs-in-the-text-pro) · [ESC/P printing](#escp-text-printing-and-paper) · [Reading web pages](#reading-web-pages--the-little-text-browser) · [Online and On Air](#online-chat-and-teleprinter-windows-version) · [Forms](#filling-in-forms-placing-text-on-templates) · [QR codes](#qr-codes) · [Labels and mail merge](#labels-and-mail-merge) · [PDF](#pdf-export) · [Light and Pro](#light-and-pro--your-choice) · [Installation](#your-first-printout-in-five-steps)
 
 ---
 
@@ -126,6 +127,7 @@ That lets you do a surprising amount:
 - **Clean page breaks:** headings never stand alone at the bottom of a page, and long tables repeat their header on the next one.
 - **Tidy tables:** *H ▾ → Align table* lines up all the vertical bars in the editor. Long column headings wrap, so narrow columns stay narrow.
 - **Quick editing:** `Ctrl+Shift+Down arrow` duplicates the line, `Alt`+mouse selects a block, and whatever you type then goes into all lines at once.
+- **Long texts under control:** collapse chapters and blocks you have named yourself with a click in the editor. They are still printed. On small screens the toolbars can be collapsed, too.
 - **Table of contents at a click:** DotPresso collects the headings and adds dots and page numbers. You choose how many levels go in and whether your chapters are numbered: 1. / 1.1 / 1.1.1. Changed the text? Just choose it again, and page and chapter numbers are right again.
 - **Page header on every page:** the file name on the left, for example, and the date and page number on the right. The whole line is underlined, so text and rule together take up just **a single printed line**. The header is saved with the document.
 - **Print images as dot graphics**, with adjustable brightness and dot density. In the preview, the PDF and Windows printing, optionally as originals in colour. Small images can also sit in the middle of a sentence or in a table.
@@ -141,7 +143,7 @@ That lets you do a surprising amount:
 
 Everyday needs are taken care of too: **`Ctrl+N`** starts another instance of DotPresso, and **Open ▾** and **Save ▾** take you to recently used files and folders. Interface, help and settings are available in English and German.
 
-**The complete help as PDF (version 2.8) – typeset with DotPresso itself:** [standard](hilfe/DotPresso_Help.pdf) · [with original fonts](hilfe/DotPresso_Help_Original_fonts.pdf) (as the dot matrix printer prints them) · [original fonts, draft and raster graphics](hilfe/DotPresso_Help_Draft_Raster.pdf)
+**The complete help as PDF (version 2.16) – typeset with DotPresso itself:** [standard](hilfe/DotPresso_Help.pdf) · [with original fonts](hilfe/DotPresso_Help_Original_fonts.pdf) (as the dot matrix printer prints them) · [original fonts, draft and raster graphics](hilfe/DotPresso_Help_Draft_Raster.pdf)
 
 ### Calculations, formulas and charts
 
@@ -159,8 +161,9 @@ Tables calculate in the same way. Here is the cash box from the summer party: th
 
 - **Units are part of the calculation and are checked:** `23 GW + 500 MW` gives 23.5 GW. `23 GW + 5 GWh` doesn't fit together, and DotPresso tells you so.
 - **Your own functions:** with `P(t) = 44 GW * sin(180° * t / 24 h)`, the document knows the function P from here on, and `P(6 h) =` works it out.
-- **Charts from a single line:** `plot` draws curves and surfaces, `bar`, `stack` and `pie` turn table columns into bars and pies.
-- **Textbook-style formulas:** fraction bars, roots, sums, integrals and matrices, in LaTeX notation too. So you can usually paste formulas from an AI chat as they are.
+- **Charts from a single line:** `plot` draws curves and surfaces, `bar`, `stack` and `pie` turn table columns into bars and pies. Several on one line stand side by side.
+- **Charts you can click:** hold down Shift to set a point in the chart, right in the preview. Its values then stand in the text as variables, ready for further calculations.
+- **Textbook-style formulas:** fraction bars, roots, sums, integrals and matrices, in LaTeX notation too. Formulas from an AI chat or Wikipedia are converted when you paste them.
 - **Sharp on paper, too:** in Letter Quality, 24-pin printers print formulas and charts at 360 dpi.
 - **The right total for everyone:** in a mail merge, DotPresso calculates with each recipient's own data, for example with `[$ b = {{Amount}} €; $]`.
 - **No guesswork:** whatever can't be calculated is printed as typed. Click the status line to see the reason and the place.
@@ -170,6 +173,34 @@ Tables calculate in the same way. Here is the cash box from the summer party: th
 The quick way is `Ctrl+M`, which sets the brackets for you. Numbers are written with a decimal point, as in `2.5`, in tables and mail merge data as well. Everything else is on the **formula cheat sheet** in the help: typed on the left, printed on the right.
 
 Calculations are available in the Windows version, in **Light** too. **Pro** also calculates with vectors and matrices: rotate points, solve systems of equations, find determinants.
+
+### Programs in the text (Pro)
+
+**When a formula isn't enough, a small program helps.** It stands between `::: lua` and `:::` right in the document, fetches values from the text and hands its results back. Only the outcome is printed:
+
+```
+[$ K = 20000 €; $]
+::: lua
+local rest, years = get("K", "€"), 0
+while rest > 1000 do
+  rest, years = rest * 0.6, years + 1
+end
+set("n", years)
+:::
+After [$ = n $] years less than 1000 € is left.
+```
+
+This becomes: *After 6 years less than 1000 € is left.* Change the amount at the top, and the sentence is right again.
+
+![Calculated and drawn with Lua: temperature curve with a filled area, ring in 3D, flange with dimensions, trees and a 3D maze](bilder/Lua_en.png)
+
+- **Evaluate:** read CSV files with thousands of rows and turn them into tables or charts.
+- **Draw:** at a scale of 1:1 in millimetres, with dimensions or in 3D.
+- **Your own functions in a sentence:** whatever a program defines as a `function` can be used anywhere below it, for example `[$ = light(95) $]`.
+- **Move and play:** with `loop(50ms)`, a program keeps running at the press of a button. Snake and a 3D maze are included as examples.
+- **Shielded:** programs cannot reach the internet and only read CSV files next to the document.
+
+Six examples are included to learn from, from a first two-liner to drawings and games.
 
 ### ESC/P text printing and paper
 
@@ -404,6 +435,7 @@ Together with the other two, that makes a small ecosystem:
 | Centred, right-aligned, justified                           | –                           | ✓                    |
 | Pitch, Draft/LQ and typefaces per paragraph or word         | –                           | ✓                    |
 | Calculating with vectors and matrices                       | –                           | ✓                    |
+| Programs in the text (Lua), drawings, animations            | –                           | ✓                    |
 | Columns (2–6)                                               | –                           | ✓                    |
 | Frames, drawing tables, CSV → framed table                  | –                           | ✓                    |
 | Compact (line breaks, blank lines, formatting)              | –                           | ✓                    |
