@@ -10,7 +10,7 @@
 
 **Ein Markdown-Editor, der Nadeldrucker wieder schnell macht – und sie sogar zum Fernschreiber werden lässt.** Mit präziser Vorschau, direktem ESC/P-Textdruck und DotPresso-Online.
 
-**Version 2.8** · Windows 10/11 · Android · **neu: Dokumente, die rechnen – mit Einheiten, Formeln, Tabellen und Diagrammen; Inhaltsverzeichnis mit Kapitelnummern**
+**Version 2.16** · Windows 10/11 · Android · **neu: kleine Programme im Text, Zeichnungen in Millimetern, Diagramme nebeneinander und Punkte, die du mit der Maus hineinsetzt**
 
 
 
@@ -90,6 +90,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 | Bereich                                                | Das macht DotPresso für dich                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Im Text rechnen** | `[$ E = 3 kW * 2 h in kWh = $]` druckt E = 3 kW · 2 h = 6 kWh. Dazu Formeln wie im Lehrbuch, rechnende Tabellen und Diagramme, auch in **Light**. [So geht’s ↓](#rechnen-formeln-und-diagramme) |
+| **Im Text programmieren (Pro)** | Ein kleines Lua-Programm im Dokument wertet CSV-Dateien aus, schreibt Tabellen, zeichnet und gibt die Ergebnisse an den Text zurück. [So geht’s ↓](#programme-im-text-pro) |
 | **QR-Codes einbauen** | Eine Zeile genügt: `![QR\|25mm](Text oder Adresse)`. In Dokumenten, Formularfeldern, auf Etiketten und in Serien, auch in **Light**. [So geht’s ↓](#qr-codes) |
 | **Persönliche Karten verschicken** | Ein Bild, ein Text, deine Freundesliste: Jeder bekommt seine eigene Karte oder Einladung, als PDF und als JPG für den Messenger |
 | **Richtig schnell drucken**                            | Direkter ESC/P-Textmodus, Draft und Schönschrift (LQ), 10–20 cpi, USB ohne Windows-Druckertreiber und genaue Papierkalibrierung                                                                                                                                                         |
@@ -104,7 +105,7 @@ Mehr, als man einem Programm für Nadeldrucker zunächst zutrauen würde:
 **Einfach ausprobieren:** DotPresso Light ist kostenlos und druckt bis zu vier Seiten pro Auftrag. Mit **Pro** kommen erweiterte Satz-, Druck- und PDF-Funktionen sowie unbegrenzte Dokumentlänge hinzu. Was genau enthalten ist, steht in der [Vergleichstabelle](#light-und-pro--du-entscheidest).
 
 ### Direkt zum Thema
-[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [Rechnen und Diagramme](#rechnen-formeln-und-diagramme) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [QR-Codes](#qr-codes) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
+[Persönliche Karten](#persönliche-karten-für-alle-die-dir-wichtig-sind) · [Editor und Markdown](#editor-markdown-und-layout) · [Rechnen und Diagramme](#rechnen-formeln-und-diagramme) · [Programme im Text](#programme-im-text-pro) · [ESC/P-Druck](#escp-textdruck-und-papier) · [Webseiten lesen](#webseiten-lesen--der-kleine-textbrowser) · [Online und On Air](#online-chat-und-fernschreiber-windows-version) · [Formulare](#formulare-ausfüllen-text-auf-vorlagen-platzieren) · [QR-Codes](#qr-codes) · [Etiketten und Seriendruck](#etiketten-und-seriendruck) · [PDF](#pdf-export) · [Light und Pro](#light-und-pro--du-entscheidest) · [Installation](#in-fünf-schritten-zum-ersten-ausdruck)
 
 ---
 
@@ -125,6 +126,7 @@ Damit kannst du erstaunlich viel anstellen:
 - **Saubere Seitenumbrüche:** Überschriften stehen nie allein unten auf der Seite, und lange Tabellen wiederholen ihren Kopf auf der nächsten.
 - **Ordentliche Tabellen:** *H ▾ → Tabelle ausrichten* stellt im Editor alle Striche untereinander. Lange Spaltenköpfe brechen um, damit schmale Spalten schmal bleiben.
 - **Schnell bearbeiten:** `Strg+Umschalt+Pfeil runter` verdoppelt die Zeile, `Alt`+Maus markiert einen Block, und getippt wird dann in allen Zeilen gleichzeitig.
+- **Lange Texte im Griff:** Kapitel und selbst benannte Blöcke klappst du im Editor mit einem Klick zu. Gedruckt werden sie trotzdem. Auf kleinen Bildschirmen lassen sich auch die Leisten einklappen.
 - **Inhaltsverzeichnis auf Knopfdruck:** DotPresso sammelt die Überschriften und setzt Punkte und Seitenzahlen dazu. Du wählst, wie viele Ebenen hineinkommen und ob deine Kapitel nummeriert werden: 1. / 1.1 / 1.1.1. Text geändert? Einfach noch einmal wählen, und Seitenzahlen und Kapitelnummern stimmen wieder.
 - **Kopfzeile auf jeder Seite:** zum Beispiel links der Dateiname, rechts Datum und Seitenzahl. Die ganze Zeile ist unterstrichen, Text und Trennlinie brauchen also zusammen nur **eine einzige Druckzeile**. Die Kopfzeile wird mit dem Dokument gespeichert.
 - **Bilder als Punktgrafik** ausgeben, mit einstellbarer Helligkeit und Punktdichte. In Vorschau, PDF und Windows-Druck auf Wunsch im Original und in Farbe. Kleine Bilder dürfen auch mitten im Satz oder in einer Tabelle stehen.
@@ -140,7 +142,7 @@ Damit kannst du erstaunlich viel anstellen:
 
 Auch an die alltäglichen Bedürfnisse ist gedacht: **`Strg+N`** startet eine weitere Instanz von DotPresso, und über **Öffnen ▾** beziehungsweise **Speichern ▾** erreichst du zuletzt verwendete Dateien und Ordner. Oberfläche, Hilfe und Einstellungen gibt es auf Deutsch und Englisch.
 
-**Die komplette Hilfe als PDF (Stand 2.8) – selbst mit DotPresso gesetzt:** [normal](hilfe/DotPresso_Hilfe.pdf) · [mit Originalschriften](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (so, wie der Nadeldrucker sie druckt) · [Originalschriften, Draft und Rastergrafiken](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
+**Die komplette Hilfe als PDF (Stand 2.16) – selbst mit DotPresso gesetzt:** [normal](hilfe/DotPresso_Hilfe.pdf) · [mit Originalschriften](hilfe/DotPresso_Hilfe_Originalschriften.pdf) (so, wie der Nadeldrucker sie druckt) · [Originalschriften, Draft und Rastergrafiken](hilfe/DotPresso_Hilfe_Draft_Raster.pdf)
 
 ### Rechnen, Formeln und Diagramme
 
@@ -158,8 +160,9 @@ Tabellen rechnen genauso mit. Hier die Kasse vom Sommerfest: links der Text, rec
 
 - **Einheiten rechnen mit und werden geprüft:** `23 GW + 500 MW` ergibt 23.5 GW. `23 GW + 5 GWh` passt nicht zusammen, und DotPresso sagt dir das auch.
 - **Eigene Funktionen:** Mit `P(t) = 44 GW * sin(180° * t / 24 h)` kennt das Dokument ab hier die Funktion P, und `P(6 h) =` rechnet sie aus.
-- **Diagramme aus einer Zeile:** `plot` zeichnet Kurven und Gebirge, `bar`, `stack` und `pie` machen aus Tabellenspalten Balken und Torten.
-- **Formeln wie im Lehrbuch:** Bruchstriche, Wurzeln, Summen, Integrale und Matrizen, auch in LaTeX-Schreibweise. Formeln aus einem KI-Chat kannst du also meist einfach übernehmen.
+- **Diagramme aus einer Zeile:** `plot` zeichnet Kurven und Gebirge, `bar`, `stack` und `pie` machen aus Tabellenspalten Balken und Torten. Mehrere in einer Zeile stehen nebeneinander.
+- **Diagramme zum Anklicken:** Mit gedrückter Umschalttaste setzt du in der Vorschau einen Punkt ins Diagramm. Seine Werte stehen danach als Variablen im Text, und du kannst mit ihnen weiterrechnen.
+- **Formeln wie im Lehrbuch:** Bruchstriche, Wurzeln, Summen, Integrale und Matrizen, auch in LaTeX-Schreibweise. Formeln aus einem KI-Chat oder aus Wikipedia wandelt DotPresso beim Einfügen um.
 - **Auch auf Papier scharf:** In Schönschrift drucken 24-Nadel-Drucker Formeln und Diagramme mit 360 dpi.
 - **Für jeden die richtige Summe:** Im Seriendruck rechnet DotPresso mit den Daten jedes Empfängers, etwa mit `[$ b = {{Betrag}} €; $]`.
 - **Nichts wird geraten:** Was sich nicht rechnen lässt, wird gedruckt wie getippt. Ein Klick auf die Statuszeile zeigt den Grund und die Stelle.
@@ -169,6 +172,36 @@ Tabellen rechnen genauso mit. Hier die Kasse vom Sommerfest: links der Text, rec
 Am schnellsten geht es mit `Strg+M`: Das setzt die Klammern. Zahlen schreibst du mit Dezimalpunkt, also `2.5`, auch in Tabellen und in den Daten für den Seriendruck. Alles Weitere steht im **Formel-Spickzettel** in der Hilfe, links getippt, rechts gedruckt.
 
 Gerechnet wird in der Windows-Version, auch in **Light**. Mit Vektoren und Matrizen rechnet **Pro**: Punkte drehen, Gleichungssysteme lösen, Determinanten bestimmen.
+
+### Programme im Text (Pro)
+
+**Wo eine Formel nicht reicht, hilft ein kleines Programm.** Es steht zwischen `::: lua` und `:::` mitten im Dokument, holt sich Werte aus dem Text und gibt seine Ergebnisse zurück. Gedruckt wird nur, was dabei herauskommt:
+
+```
+[$ K = 20000 €; $]
+::: lua
+local rest, jahre = get("K", "€"), 0
+while rest > 1000 do
+  rest, jahre = rest * 0.6, jahre + 1
+end
+set("n", jahre)
+:::
+Nach [$ = n $] Jahren ist weniger als 1000 € übrig.
+```
+
+Daraus wird: *Nach 6 Jahren ist weniger als 1000 € übrig.* Ändere oben den Betrag, und der Satz stimmt wieder.
+
+![Mit Lua gerechnet und gezeichnet: Jahresverlauf mit gefüllter Fläche, Ring in 3D, bemaßter Flansch, Bäume und ein Labyrinth in 3D](bilder/Lua_de.png)
+
+*Stromdaten im Bild: Bundesnetzagentur | SMARD.de, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)*
+
+- **Auswerten:** CSV-Dateien mit Tausenden Zeilen lesen und als Tabelle oder Diagramm ausgeben.
+- **Zeichnen:** im Maßstab 1:1 in Millimetern, mit Bemaßung oder in 3D.
+- **Eigene Funktionen im Satz:** Was ein Programm als `function` festlegt, kannst du darunter überall benutzen, etwa `[$ = ampel(95) $]`.
+- **Bewegen und spielen:** Mit `loop(50ms)` läuft ein Programm auf Knopfdruck weiter. Snake, Tetris und ein Labyrinth in 3D sind als Beispiele dabei.
+- **Abgeschirmt:** Programme kommen nicht ins Internet und lesen nur CSV-Dateien neben dem Dokument.
+
+Zum Lernen liegen elf Beispiele bei, vom ersten Zweizeiler bis zur Auswertung eines ganzen Jahres.
 
 ### ESC/P-Textdruck und Papier
 
@@ -399,6 +432,7 @@ Zusammen mit den beiden anderen ergibt das ein kleines Ökosystem:
 | Zentrierung, rechtsbündige Ausrichtung, Blocksatz          | –                          | ✓                    |
 | Zeichendichte, Draft/LQ und Schriften pro Absatz oder Wort | –                          | ✓                    |
 | Rechnen mit Vektoren und Matrizen                          | –                          | ✓                    |
+| Programme im Text (Lua), Zeichnungen, Animationen          | –                          | ✓                    |
 | Spaltensatz (2–6 Spalten)                                  | –                          | ✓                    |
 | Rahmen, Tabellen zeichnen, CSV → Rahmentabelle             | –                          | ✓                    |
 | Verdichten (Umbrüche, Leerzeilen, Formatierungen)          | –                          | ✓                    |
